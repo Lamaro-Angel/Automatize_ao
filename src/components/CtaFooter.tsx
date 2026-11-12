@@ -1,0 +1,52 @@
+import { useI18n } from "../i18n";
+import { WHATSAPP_NUMBER, whatsappLink } from "../config";
+
+export function Cta() {
+  const { t } = useI18n();
+  return (
+    <section id="contacto" className="cta" data-theme="dark" aria-labelledby="cta-title">
+      <div className="wrap cta-grid">
+        <div>
+          <h2 id="cta-title" className="display h2-xl reveal">{t.cta.title}</h2>
+          <p className="lead reveal">{t.cta.text}</p>
+          {!WHATSAPP_NUMBER && <p className="note">{t.cta.noNumber}</p>}
+        </div>
+        <a className="cta-circle reveal" href={whatsappLink(t.cta.waMessage)} target="_blank" rel="noopener">
+          <span>{t.cta.button}</span>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        </a>
+      </div>
+    </section>
+  );
+}
+
+export function Footer() {
+  const { t } = useI18n();
+  return (
+    <footer className="footer" data-theme="dark">
+      <div className="wrap footer-grid">
+        <div className="footer-brand">
+          <img src="/brand/automatize-ao-lado-amarelo.svg" alt="Automatize" width="300" height="73" loading="lazy" />
+          <p>{t.footer.tagline}</p>
+        </div>
+        <div>
+          <h4>{t.footer.nav}</h4>
+          <ul>
+            <li><a href="#servicos">{t.nav.services}</a></li>
+            <li><a href="#agendamento">{t.nav.schedule}</a></li>
+            <li><a href="#para-quem">{t.nav.audience}</a></li>
+            <li><a href="#faq">{t.nav.faq}</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>{t.footer.services}</h4>
+          <ul>{t.footer.list.map((l) => <li key={l}>{l}</li>)}</ul>
+        </div>
+      </div>
+      <div className="wrap footer-base">
+        <span>© {new Date().getFullYear()} Automatize. {t.footer.rights}</span>
+        <span>{t.footer.country}</span>
+      </div>
+    </footer>
+  );
+}

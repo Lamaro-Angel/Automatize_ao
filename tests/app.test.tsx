@@ -1,0 +1,65 @@
+import { describe, expect, it, beforeEach } from "vitest";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import App from "../src/App";
+
+beforeEach(() => {
+  localStorage.clear();
+});
+
+describe("página", () => {
+  it("mostra o título principal em português por defeito", () => {
+    render(<App lang="pt" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("O seu negócio atende, agenda e lembra. Sozinho.");
+  });
+
+  it("muda de idioma e atualiza o atributo lang do documento", async () => {
+    render(<App lang="pt" />);
+    const nav = screen.getByRole("navigation", { name: "Principal" });
+    await userEvent.click(within(nav).getByRole("button", { name: "FR" }));
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Votre entreprise répond");
+    expect(document.documentElement.lang).toBe("fr");
+    await userEvent.click(within(nav).getByRole("button", { name: "EN" }));
+    expect(document.documentElement.lang).toBe("en");
+    expect(localStorage.getItem("automatize.lang")).toBe("en");
+  });
+
+  it("o botão de WhatsApp aponta para o contacto quando não há número configurado", () => {
+    render(<App lang="pt" />);
+    const links = screen.getAllByRole("link", { name: /WhatsApp/i });
+    expect(links.length).toBeGreaterThan(0);
+    for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
+  });
+
+  it("tem os dois carrosséis (serviços e para quem)", () => {
+    render(<App lang="pt" />);
+    expect(screen.getAllByRole("region", { name: /./ }).filter((r) => r.getAttribute("aria-roledescription") === "carousel")).toHaveLength(2);
+  });
+
+  it("lista os 6 serviços, 3 deles marcados como em breve", () => {
+    render(<App lang="pt" />);
+    expect(screen.getAllByText("Em breve")).toHaveLength(3);
+    expect(screen.getByRole("heading", { name: "Agentes de IA no WhatsApp" })).toBeInTheDocument();
+  });
+
+  it("o FAQ abre e fecha as respostas", async () => {
+    render(<App lang="pt" />);
+    const q1 = screen.getByRole("button", { name: /número de WhatsApp/i });
+    const q2 = screen.getByRole("button", { name: /português de Angola/i });
+    expect(q1).toHaveAttribute("aria-expanded", "true");
+    expect(q2).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(q2);
+    expect(q2).toHaveAttribute("aria-expanded", "true");
+    expect(q1).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(q2);
+    expect(q2).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("o menu móvel abre e fecha", async () => {
+    render(<App lang="pt" />);
+    const burger = screen.getByRole("button", { name: "Abrir menu" });
+    expect(burger).toHaveAttribute("aria-expanded", "false");
+    await userEvent.click(burger);
+    expect(screen.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
+  });
+});
