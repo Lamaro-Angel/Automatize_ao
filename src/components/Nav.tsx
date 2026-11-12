@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
 import { whatsappLink } from "../config";
+import { useFullSite } from "../siteMode";
 
 export function Nav() {
   const { t, lang, setLang } = useI18n();
+  const full = useFullSite();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -19,13 +21,15 @@ export function Nav() {
     return () => document.body.classList.remove("menu-open");
   }, [open]);
 
-  const links = [
-    { href: "#servicos", label: t.nav.services },
-    { href: "#setores", label: t.nav.sectors },
-    { href: "#agendamento", label: t.nav.schedule },
-    { href: "#para-quem", label: t.nav.audience },
-    { href: "#faq", label: t.nav.faq },
-  ];
+  const links = full
+    ? [
+        { href: "#servicos", label: t.nav.services },
+        { href: "#setores", label: t.nav.sectors },
+        { href: "#agendamento", label: t.nav.schedule },
+        { href: "#para-quem", label: t.nav.audience },
+        { href: "#faq", label: t.nav.faq },
+      ]
+    : [{ href: "#setores", label: t.nav.sectors }];
 
   return (
     <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>

@@ -1,5 +1,6 @@
 import { useI18n } from "../i18n";
 import { WHATSAPP_NUMBER, whatsappLink } from "../config";
+import { useFullSite } from "../siteMode";
 
 export function Cta() {
   const { t } = useI18n();
@@ -26,6 +27,7 @@ export function Cta() {
 
 export function Footer() {
   const { t } = useI18n();
+  const full = useFullSite();
   return (
     <footer className="footer" data-theme="dark">
       <div className="wrap footer-grid">
@@ -36,10 +38,21 @@ export function Footer() {
         <div>
           <h4>{t.footer.nav}</h4>
           <ul>
-            <li><a href="#servicos">{t.nav.services}</a></li>
-            <li><a href="#agendamento">{t.nav.schedule}</a></li>
-            <li><a href="#para-quem">{t.nav.audience}</a></li>
-            <li><a href="#faq">{t.nav.faq}</a></li>
+            {full ? (
+              <>
+                <li><a href="#servicos">{t.nav.services}</a></li>
+                <li><a href="#setores">{t.nav.sectors}</a></li>
+                <li><a href="#agendamento">{t.nav.schedule}</a></li>
+                <li><a href="#para-quem">{t.nav.audience}</a></li>
+                <li><a href="#faq">{t.nav.faq}</a></li>
+              </>
+            ) : (
+              <>
+                <li><a href="#topo">{t.footer.home}</a></li>
+                <li><a href="#setores">{t.nav.sectors}</a></li>
+                <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
+              </>
+            )}
           </ul>
         </div>
         <div>

@@ -108,7 +108,7 @@ export function initAnimations() {
     const img = el.querySelector("img");
     if (img) gsap.fromTo(img, { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
   });
-  gsap.from(".notif", {
+  if (document.querySelector(".notif")) gsap.from(".notif", {
     x: 60, opacity: 0, duration: 1, ease: "expo.out",
     scrollTrigger: { trigger: ".schedule-visual", start: "center 75%" },
   });

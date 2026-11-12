@@ -19,6 +19,7 @@ export const fr: Dict = {
     text: "Nous créons des agents IA pour WhatsApp qui répondent à vos clients, vendent, prennent des rendez-vous et envoient des rappels, à toute heure. Et nous construisons le site et l'application que votre entreprise mérite.",
     primary: "Je veux un agent WhatsApp",
     secondary: "Voir les services",
+    secondarySectors: "Voir les secteurs",
     waMessage: "Bonjour ! Je voudrais en savoir plus sur un agent IA WhatsApp pour mon entreprise.",
     checks: ["Service 24 h sur 24", "En portugais, anglais et français", "Rendez-vous et rappels automatiques"],
     trust: [
@@ -136,6 +137,7 @@ export const fr: Dict = {
     noNumber: "Contact en préparation. Nous serons bientôt sur WhatsApp.",
   },
   footer: {
+    home: "Accueil",
     photos: "Photos : Unsplash",
     tagline: "Intelligence artificielle et automatisation, faites en Angola.",
     nav: "Navigation",

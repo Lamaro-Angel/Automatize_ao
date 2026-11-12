@@ -22,25 +22,13 @@ test("troca de idioma para francês", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Votre entreprise répond");
 });
 
-test("o carrossel de serviços avança com a seta", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/#servicos");
-  const track = page.locator("#servicos .track");
-  const before = await track.evaluate((e) => e.scrollLeft);
-  await page.locator("#servicos").getByRole("button", { name: "Seguinte" }).click();
-  await expect.poll(() => track.evaluate((e) => e.scrollLeft)).toBeGreaterThan(before);
-});
-
-test("o scroll horizontal da secção 'Como funciona' desloca os cartões", async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
+test("o site publicado mostra só o topo, os setores e o rodapé", async ({ page }) => {
   await page.goto("/");
-  const how = page.locator(".how");
-  const top = await how.evaluate((e) => e.getBoundingClientRect().top + scrollY);
-  const h = await how.evaluate((e) => (e as HTMLElement).offsetHeight);
-  await page.evaluate((y) => window.scrollTo(0, y), top);
-  const start = await page.locator(".how-track").evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41);
-  await page.evaluate((y) => window.scrollTo(0, y), top + h - 800);
-  await expect.poll(() => page.locator(".how-track").evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41)).toBeLessThan(start - 100);
+  await expect(page.locator("main > section")).toHaveCount(2);
+  await expect(page.locator("#setores")).toBeVisible();
+  await expect(page.locator("footer")).toHaveCount(1);
+  await page.getByRole("tab", { name: "Oficinas" }).click();
+  await expect(page.getByRole("tabpanel")).toContainText("Entradas organizadas");
 });
 
 test("todas as fotos existem e carregam", async ({ page }) => {
@@ -48,7 +36,7 @@ test("todas as fotos existem e carregam", async ({ page }) => {
   page.on("response", (r) => { if (r.url().includes("/img/") && r.status() >= 400) failed.push(r.url()); });
   await page.goto("/");
   const srcs = await page.locator("img[src^='/img/']").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src));
-  expect(srcs.length).toBeGreaterThanOrEqual(9);
+  expect(srcs.length).toBeGreaterThanOrEqual(1);
   for (const s of srcs) {
     const r = await page.request.get(s);
     expect(r.status(), s).toBe(200);

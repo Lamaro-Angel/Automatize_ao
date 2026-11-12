@@ -19,6 +19,7 @@ export const en: Dict = {
     text: "We build WhatsApp AI agents that reply to your customers, sell, book appointments and send reminders, at any hour of the day. And we build the website and app your business deserves.",
     primary: "I want a WhatsApp agent",
     secondary: "See services",
+    secondarySectors: "See sectors",
     waMessage: "Hello! I'd like to know more about a WhatsApp AI agent for my business.",
     checks: ["24-hour support", "In Portuguese, English and French", "Automatic bookings and reminders"],
     trust: [
@@ -136,6 +137,7 @@ export const en: Dict = {
     noNumber: "Contact details coming soon. We'll be on WhatsApp shortly.",
   },
   footer: {
+    home: "Home",
     photos: "Photos: Unsplash",
     tagline: "Artificial intelligence and automation, made in Angola.",
     nav: "Navigation",

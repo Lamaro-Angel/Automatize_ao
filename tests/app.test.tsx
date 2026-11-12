@@ -9,12 +9,12 @@ beforeEach(() => {
 
 describe("página", () => {
   it("mostra o título principal em português por defeito", () => {
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("O seu negócio atende, agenda e lembra. Sozinho.");
   });
 
   it("muda de idioma e atualiza o atributo lang do documento", async () => {
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
     await userEvent.click(within(nav).getByRole("button", { name: "FR" }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Votre entreprise répond");
@@ -25,14 +25,14 @@ describe("página", () => {
   });
 
   it("o botão de WhatsApp aponta para o contacto quando não há número configurado", () => {
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     const links = screen.getAllByRole("link", { name: /WhatsApp/i });
     expect(links.length).toBeGreaterThan(0);
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
   it("o topo tem o vídeo (mudo, em ciclo) com imagem de capa e os selos de confiança", () => {
-    const { container } = render(<App lang="pt" />);
+    const { container } = render(<App lang="pt" full />);
     const v = container.querySelector("video.hero-video") as HTMLVideoElement;
     expect(v).not.toBeNull();
     expect(v.muted).toBe(true);
@@ -43,14 +43,14 @@ describe("página", () => {
   });
 
   it("tem o carrossel de serviços, a galeria de fotos e os 3 cartões empilhados", () => {
-    const { container } = render(<App lang="pt" />);
+    const { container } = render(<App lang="pt" full />);
     expect(screen.getAllByRole("region", { name: /./ }).filter((r) => r.getAttribute("aria-roledescription") === "carousel")).toHaveLength(1);
     expect(container.querySelectorAll(".gallery-item img")).toHaveLength(5);
     expect(container.querySelectorAll(".stack-card")).toHaveLength(3);
   });
 
   it("todas as fotos de conteúdo têm texto alternativo e carregam versões otimizadas", () => {
-    const { container } = render(<App lang="pt" />);
+    const { container } = render(<App lang="pt" full />);
     container.querySelectorAll(".gallery-item img").forEach((img) => {
       expect(img.getAttribute("alt")?.length).toBeGreaterThan(5);
       expect(img.getAttribute("srcset")).toMatch(/-640\.webp 640w/);
@@ -58,14 +58,14 @@ describe("página", () => {
   });
 
   it("lista os 6 serviços, 3 deles marcados como em breve", () => {
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     expect(screen.getAllByText("Em breve")).toHaveLength(3);
     expect(screen.getByRole("heading", { name: "Agentes de IA no WhatsApp" })).toBeInTheDocument();
   });
 
   it("os separadores por setor mudam o conteúdo e o pedido de WhatsApp", async () => {
     const user = userEvent.setup();
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     const tabs = within(screen.getByRole("tablist", { name: "Por setor" })).getAllByRole("tab");
     expect(tabs).toHaveLength(6);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
@@ -80,7 +80,7 @@ describe("página", () => {
   });
 
   it("o FAQ abre e fecha as respostas", async () => {
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     const q1 = screen.getByRole("button", { name: /número de WhatsApp/i });
     const q2 = screen.getByRole("button", { name: /português de Angola/i });
     expect(q1).toHaveAttribute("aria-expanded", "true");
@@ -93,10 +93,22 @@ describe("página", () => {
   });
 
   it("o menu móvel abre e fecha", async () => {
-    render(<App lang="pt" />);
+    render(<App lang="pt" full />);
     const burger = screen.getByRole("button", { name: "Abrir menu" });
     expect(burger).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(burger);
     expect(screen.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
+  });
+
+  it("no modo reduzido mostra só o menu, o topo, os setores e o rodapé", () => {
+    const { container } = render(<App lang="pt" full={false} />);
+    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
+    expect(screen.getByRole("tablist", { name: "Por setor" })).toBeInTheDocument();
+    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+    for (const id of ["servicos", "agendamento", "para-quem", "faq"]) expect(container.querySelector(`#${id}`)).toBeNull();
+    const nav = screen.getByRole("navigation", { name: "Principal" });
+    expect(within(nav).queryByRole("link", { name: "Serviços" })).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Setores" })).toHaveAttribute("href", "#setores");
+    expect(screen.getByRole("link", { name: "Ver setores" })).toHaveAttribute("href", "#setores");
   });
 });

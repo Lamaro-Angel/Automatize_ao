@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
 import { whatsappLink } from "../config";
+import { useFullSite } from "../siteMode";
 
 function HeroVideo() {
   const ref = useRef<HTMLVideoElement>(null);
@@ -47,6 +48,7 @@ const TRUST_ICONS = [
 
 export function Hero() {
   const { t } = useI18n();
+  const full = useFullSite();
   const c = t.chat;
   return (
     <section id="topo" className="hero" data-theme="dark">
@@ -83,7 +85,7 @@ export function Hero() {
           <p className="lead hero-fade">{t.hero.text}</p>
           <div className="actions hero-fade">
             <a className="btn btn-accent btn-lg" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.hero.primary}</a>
-            <a className="btn btn-ghost btn-lg" href="#servicos">{t.hero.secondary}</a>
+            <a className="btn btn-ghost btn-lg" href={full ? "#servicos" : "#setores"}>{full ? t.hero.secondary : t.hero.secondarySectors}</a>
           </div>
           <ul className="checks hero-fade">
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}

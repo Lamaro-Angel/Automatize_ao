@@ -13,9 +13,12 @@ import { Faq } from "./components/Faq";
 import { Cta, Footer } from "./components/CtaFooter";
 import { useI18n } from "./i18n";
 import { useEffect } from "react";
+import { FULL_SITE } from "./config";
+import { SiteModeContext, useFullSite } from "./siteMode";
 
 function Page() {
   const { lang } = useI18n();
+  const full = useFullSite();
   useReveal();
   // re-observar os .reveal quando o idioma muda (novos nós)
   useEffect(() => {
@@ -26,29 +29,35 @@ function Page() {
   }, [lang]);
   return (
     <>
-      <a className="skip" href="#servicos">Saltar para o conteúdo</a>
+      <a className="skip" href={full ? "#servicos" : "#setores"}>Saltar para o conteúdo</a>
       <Nav />
       <main>
         <Hero />
-        <Strip />
-        <How />
-        <Services />
+        {full && <Strip />}
+        {full && <How />}
+        {full && <Services />}
         <Sectors />
-        <Gallery />
-        <Schedule />
-        <Audience />
-        <Faq />
-        <Cta />
+        {full && (
+          <>
+            <Gallery />
+            <Schedule />
+            <Audience />
+            <Faq />
+            <Cta />
+          </>
+        )}
       </main>
       <Footer />
     </>
   );
 }
 
-export default function App({ lang }: { lang?: Lang }) {
+export default function App({ lang, full = FULL_SITE }: { lang?: Lang; full?: boolean }) {
   return (
-    <I18nProvider initial={lang}>
-      <Page />
-    </I18nProvider>
+    <SiteModeContext.Provider value={full}>
+      <I18nProvider initial={lang}>
+        <Page />
+      </I18nProvider>
+    </SiteModeContext.Provider>
   );
 }

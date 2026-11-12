@@ -17,6 +17,7 @@ export const pt = {
     text: "Criamos agentes de IA para o WhatsApp que respondem aos seus clientes, vendem, marcam horários e enviam lembretes, a qualquer hora do dia. E construímos o site e a aplicação que o seu negócio merece.",
     primary: "Quero um agente no WhatsApp",
     secondary: "Ver serviços",
+    secondarySectors: "Ver setores",
     waMessage: "Olá! Quero saber mais sobre um agente de IA no WhatsApp para o meu negócio.",
     checks: ["Atendimento 24 horas", "Em português, inglês e francês", "Marcações e lembretes automáticos"],
     trust: [
@@ -134,6 +135,7 @@ export const pt = {
     noNumber: "Contacto em preparação. Em breve estaremos disponíveis no WhatsApp.",
   },
   footer: {
+    home: "Início",
     photos: "Fotos: Unsplash",
     tagline: "Inteligência artificial e automação, feitas em Angola.",
     nav: "Navegação",
