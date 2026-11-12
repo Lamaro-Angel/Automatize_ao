@@ -2,6 +2,7 @@ export const pt = {
   meta: { lang: "pt", title: "Automatize | Inteligência artificial e automação em Angola" },
   nav: {
     services: "Serviços",
+    sectors: "Setores",
     schedule: "Agendamento",
     audience: "Para quem",
     faq: "Perguntas",
@@ -19,8 +20,8 @@ export const pt = {
     waMessage: "Olá! Quero saber mais sobre um agente de IA no WhatsApp para o meu negócio.",
     checks: ["Atendimento 24 horas", "Em português, inglês e francês", "Marcações e lembretes automáticos"],
     trust: [
-      { title: "No WhatsApp do seu negócio", text: "Os clientes falam consigo no número que já conhecem." },
-      { title: "Uma pessoa quando é preciso", text: "Se o agente não souber, passa a conversa à sua equipa." },
+      { title: "Feito à medida", text: "Cada agente é preparado com os serviços, os preços e as regras do seu negócio." },
+      { title: "A agenda gere-se sozinha", text: "Marcações, confirmações e lembretes, sem trabalho manual." },
       { title: "Feito em Angola", text: "Pensado para empresas e profissionais angolanos." },
     ],
   },
@@ -61,6 +62,22 @@ export const pt = {
       { tag: "Em breve", title: "Agentes de voz", text: "Assistentes que atendem chamadas telefónicas com uma voz natural e marcam horários por si." },
       { tag: "Em breve", title: "API de voz", text: "Para empresas que querem oferecer assistentes de IA com voz natural aos seus próprios clientes." },
       { tag: "Em breve", title: "Assistente pessoal", text: "Uma aplicação que conversa consigo, ouve o que diz e responde com voz natural." },
+    ],
+  },
+  sectors: {
+    eyebrow: "Por setor",
+    title: "Cada negócio tem a sua rotina. O agente aprende a sua.",
+    text: "Escolha o seu setor e veja o trabalho que o agente faz por si, do primeiro olá até ao lembrete.",
+    cta: "Quero isto no meu negócio",
+    waMessage: "Olá! Tenho um negócio na área de {setor} e quero saber como o agente funcionaria para mim.",
+    more: "Também preparamos agentes para imobiliárias, hotéis, ginásios, escritórios de advogados, igrejas e associações.",
+    items: [
+      { key: "saude", tab: "Saúde", name: "Clínicas e consultórios", role: "Enche a agenda e reduz as faltas.", text: "Informa as especialidades e os preços, marca a consulta no horário livre e lembra o paciente na véspera.", tasks: ["Consultas marcadas por especialidade e por médico", "Lembrete na véspera e no próprio dia", "Remarcação quando o paciente não pode ir"], chat: ["Têm pediatra no sábado?", "Temos, às 09h00 ou às 11h30. Qual fica melhor para si?"], alt: "Médica sorridente de bata branca com estetoscópio" },
+      { key: "beleza", tab: "Beleza", name: "Salões, barbearias e estética", role: "Cadeiras ocupadas, sem atender o telemóvel.", text: "Apresenta os serviços e quanto tempo demora cada um, reserva com o profissional certo e preenche as vagas que ficam livres.", tasks: ["Reservas por serviço e por profissional", "Fotos dos trabalhos e tabela de preços", "Aviso aos clientes quando abre uma vaga"], chat: ["Dá para fazer tranças amanhã à tarde?", "Dá sim. A Joana tem vaga às 14h00. Reservo em seu nome?"], alt: "Barbeiro a cortar o cabelo de um cliente" },
+      { key: "restauracao", tab: "Restauração", name: "Restaurantes e take-away", role: "Pedidos e reservas, mesmo à hora de ponta.", text: "Partilha o prato do dia, anota o pedido e o ponto de entrega, e guarda mesa para o jantar de grupo enquanto a cozinha trabalha.", tasks: ["Prato do dia sempre atualizado", "Pedidos para levantar ou entregar", "Reservas de mesa e de eventos"], chat: ["Ainda há muamba de galinha hoje?", "Há sim! Prefere levantar ou que levemos a casa?"], alt: "Cliente sorridente à mesa de um restaurante" },
+      { key: "ensino", tab: "Ensino", name: "Colégios, centros de formação e explicadores", role: "Inscrições tratadas, aulas lembradas.", text: "Responde sobre cursos, horários e propinas, inscreve os alunos e avisa as famílias antes das aulas e dos prazos.", tasks: ["Inscrições e matrículas pelo WhatsApp", "Lembretes de aulas e de pagamentos", "Respostas rápidas às dúvidas dos pais"], chat: ["Quando começa o curso de Excel?", "A próxima turma começa a 2 de dezembro, às 18h00. Guardo-lhe uma vaga?"], alt: "Professora a dar aula a uma turma de crianças" },
+      { key: "oficinas", tab: "Oficinas", name: "Oficinas e serviços técnicos", role: "Entradas organizadas, cliente avisado.", text: "Marca revisões e reparações, pede os dados do carro, da mota ou do equipamento e avisa o cliente quando já pode levantar.", tasks: ["Marcação de revisões e diagnósticos", "Aviso de trabalho concluído", "Lembrete da próxima revisão"], chat: ["Preciso de mudar o óleo esta semana.", "Tenho quarta às 08h00. Qual é a marca e o modelo do carro?"], alt: "Mecânico a reparar uma mota" },
+      { key: "comercio", tab: "Comércio", name: "Lojas e venda online", role: "Vende a qualquer hora, até de madrugada.", text: "Responde a quem pergunta pelo preço, sugere alternativas quando falta um artigo e fecha a encomenda com a morada certa.", tasks: ["Catálogo com fotos e preços", "Encomendas e entregas organizadas", "Novidades e promoções para os seus clientes"], chat: ["Esse vestido tem no tamanho M?", "Tem, em azul e em preto. Envio-lhe as fotos?"], alt: "Comerciante a receber um pagamento ao balcão" },
     ],
   },
   gallery: {

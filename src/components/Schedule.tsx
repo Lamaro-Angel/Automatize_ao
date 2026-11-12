@@ -1,6 +1,9 @@
 import { useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { Img } from "./Img";
+import { Icon } from "./icons";
+
+const FEATURE_ICONS = ["calendar", "bell", "refresh", "team"];
 
 export function Schedule() {
   const { t } = useI18n();
@@ -33,7 +36,7 @@ export function Schedule() {
         <ul className="feature-list">
           {s.features.map((f, i) => (
             <li key={f.title} className="feature reveal" style={{ transitionDelay: `${i * 90}ms` }}>
-              <span className="feature-n">{String(i + 1).padStart(2, "0")}</span>
+              <span className="feature-icon"><Icon name={FEATURE_ICONS[i]} size={22} /></span>
               <div>
                 <h3>{f.title}</h3>
                 <p>{f.text}</p>

@@ -21,6 +21,7 @@ export function Nav() {
 
   const links = [
     { href: "#servicos", label: t.nav.services },
+    { href: "#setores", label: t.nav.sectors },
     { href: "#agendamento", label: t.nav.schedule },
     { href: "#para-quem", label: t.nav.audience },
     { href: "#faq", label: t.nav.faq },

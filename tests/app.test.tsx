@@ -63,6 +63,22 @@ describe("página", () => {
     expect(screen.getByRole("heading", { name: "Agentes de IA no WhatsApp" })).toBeInTheDocument();
   });
 
+  it("os separadores por setor mudam o conteúdo e o pedido de WhatsApp", async () => {
+    const user = userEvent.setup();
+    render(<App lang="pt" />);
+    const tabs = within(screen.getByRole("tablist", { name: "Por setor" })).getAllByRole("tab");
+    expect(tabs).toHaveLength(6);
+    expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+    const panel = screen.getByRole("tabpanel");
+    expect(within(panel).getByRole("heading", { level: 3 })).toHaveTextContent("Enche a agenda");
+    await user.click(tabs[1]);
+    expect(tabs[1]).toHaveAttribute("aria-selected", "true");
+    expect(within(screen.getByRole("tabpanel")).getByRole("heading", { level: 3 })).toHaveTextContent("Cadeiras ocupadas");
+    await user.keyboard("{ArrowRight}");
+    expect(tabs[2]).toHaveFocus();
+    expect(within(screen.getByRole("tabpanel")).getByRole("img")).toHaveAttribute("src", "/img/setor-restauracao-1200.webp");
+  });
+
   it("o FAQ abre e fecha as respostas", async () => {
     render(<App lang="pt" />);
     const q1 = screen.getByRole("button", { name: /número de WhatsApp/i });

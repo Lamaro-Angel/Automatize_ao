@@ -4,6 +4,7 @@ export const en: Dict = {
   meta: { lang: "en", title: "Automatize | Artificial intelligence and automation in Angola" },
   nav: {
     services: "Services",
+    sectors: "Sectors",
     schedule: "Scheduling",
     audience: "Who it's for",
     faq: "FAQ",
@@ -21,8 +22,8 @@ export const en: Dict = {
     waMessage: "Hello! I'd like to know more about a WhatsApp AI agent for my business.",
     checks: ["24-hour support", "In Portuguese, English and French", "Automatic bookings and reminders"],
     trust: [
-      { title: "On your business WhatsApp", text: "Customers talk to you on the number they already know." },
-      { title: "A person when it matters", text: "If the agent doesn't know, it hands the chat to your team." },
+      { title: "Tailor-made", text: "Every agent is set up with your services, prices and business rules." },
+      { title: "A diary that runs itself", text: "Bookings, confirmations and reminders, with no manual work." },
       { title: "Made in Angola", text: "Designed for Angolan businesses and professionals." },
     ],
   },
@@ -63,6 +64,22 @@ export const en: Dict = {
       { tag: "Coming soon", title: "Voice agents", text: "Assistants that answer phone calls with a natural voice and book appointments for you." },
       { tag: "Coming soon", title: "Voice API", text: "For companies that want to offer natural-voice AI assistants to their own customers." },
       { tag: "Coming soon", title: "Personal assistant", text: "An app that talks with you, listens to what you say and answers in a natural voice." },
+    ],
+  },
+  sectors: {
+    eyebrow: "By sector",
+    title: "Every business has its own routine. The agent learns yours.",
+    text: "Pick your sector and see the work the agent does for you, from the first hello to the reminder.",
+    cta: "I want this for my business",
+    waMessage: "Hello! I run a business in {setor} and I'd like to know how the agent would work for me.",
+    more: "We also set up agents for real estate, hotels, gyms, law firms, churches and associations.",
+    items: [
+      { key: "saude", tab: "Health", name: "Clinics and practices", role: "A full diary and fewer no-shows.", text: "It shares specialties and prices, books the appointment in a free slot and reminds the patient the day before.", tasks: ["Appointments by specialty and by doctor", "Reminder the day before and on the day", "Rescheduling when the patient can't come"], chat: ["Do you have a paediatrician on Saturday?", "We do, at 9:00 am or 11:30 am. Which suits you best?"], alt: "Smiling doctor in a white coat with a stethoscope" },
+      { key: "beleza", tab: "Beauty", name: "Salons, barbers and aesthetics", role: "Chairs filled, phone untouched.", text: "It presents your services and how long each takes, books with the right professional and fills the gaps that open up.", tasks: ["Bookings by service and by professional", "Photos of your work and a price list", "Alerts to customers when a slot opens"], chat: ["Can I get braids tomorrow afternoon?", "Yes. Joana is free at 2:00 pm. Shall I book it for you?"], alt: "Barber cutting a customer's hair" },
+      { key: "restauracao", tab: "Food", name: "Restaurants and take-away", role: "Orders and bookings, even at rush hour.", text: "It shares the dish of the day, takes the order and delivery point, and holds a table for the group dinner while the kitchen works.", tasks: ["Dish of the day always up to date", "Orders for pick-up or delivery", "Table and event bookings"], chat: ["Is there still chicken muamba today?", "Yes! Would you like to pick it up or have it delivered?"], alt: "Smiling customer at a restaurant table" },
+      { key: "ensino", tab: "Education", name: "Schools, training centres and tutors", role: "Enrolments handled, classes remembered.", text: "It answers about courses, timetables and fees, enrols students and reminds families before classes and deadlines.", tasks: ["Enrolment through WhatsApp", "Class and payment reminders", "Quick answers to parents' questions"], chat: ["When does the Excel course start?", "The next class starts on 2 December at 6:00 pm. Shall I save you a place?"], alt: "Teacher in front of a class of children" },
+      { key: "oficinas", tab: "Workshops", name: "Workshops and technical services", role: "Organised drop-offs, customers kept informed.", text: "It books services and repairs, asks for the car, motorbike or equipment details and tells the customer when it's ready.", tasks: ["Service and diagnosis bookings", "Job-done notifications", "Next service reminder"], chat: ["I need an oil change this week.", "I have Wednesday at 8:00 am. What's the make and model of the car?"], alt: "Mechanic repairing a motorbike" },
+      { key: "comercio", tab: "Retail", name: "Shops and online sales", role: "Sells at any hour, even after midnight.", text: "It answers price questions, suggests alternatives when an item is out and closes the order with the right address.", tasks: ["Catalogue with photos and prices", "Organised orders and deliveries", "News and offers for your customers"], chat: ["Do you have that dress in size M?", "Yes, in blue and in black. Shall I send you the photos?"], alt: "Shopkeeper taking a payment at the counter" },
     ],
   },
   gallery: {

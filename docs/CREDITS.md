@@ -13,3 +13,9 @@ Todas as fotos vêm do [Unsplash](https://unsplash.com) com a Licença Unsplash 
 | loja-pagamento | Ali Mkumbwa | https://unsplash.com/photos/H1KbBGUs4bM |
 | profissional-portatil | Daniel Thomas | https://unsplash.com/photos/HA-0i0E7sq4 |
 | cliente-sorriso | Hassan Kibwana | https://unsplash.com/photos/pkrVTwflG-E |
+| setor-saude | Ato Aikins | https://unsplash.com/photos/TPT4pevJEmQ |
+| setor-beleza | Ato Aikins | https://unsplash.com/photos/9ORXOd7g01s |
+| setor-restauracao | Ophélie Bonavita | https://unsplash.com/photos/IoQr7epXYTo |
+| setor-ensino | Elise Gaumier | https://unsplash.com/photos/NXGwIabbhSk |
+| setor-oficinas | Kay Asante | https://unsplash.com/photos/nMwwf7BOuzM |
+| setor-comercio | Ali Mkumbwa (cópia de loja-pagamento) | https://unsplash.com/photos/H1KbBGUs4bM |

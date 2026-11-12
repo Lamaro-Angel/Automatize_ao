@@ -4,6 +4,7 @@ export const fr: Dict = {
   meta: { lang: "fr", title: "Automatize | Intelligence artificielle et automatisation en Angola" },
   nav: {
     services: "Services",
+    sectors: "Secteurs",
     schedule: "Rendez-vous",
     audience: "Pour qui",
     faq: "Questions",
@@ -21,8 +22,8 @@ export const fr: Dict = {
     waMessage: "Bonjour ! Je voudrais en savoir plus sur un agent IA WhatsApp pour mon entreprise.",
     checks: ["Service 24 h sur 24", "En portugais, anglais et français", "Rendez-vous et rappels automatiques"],
     trust: [
-      { title: "Sur le WhatsApp de votre entreprise", text: "Vos clients vous écrivent au numéro qu'ils connaissent déjà." },
-      { title: "Un humain quand il le faut", text: "Si l'agent ne sait pas, il transmet la conversation à votre équipe." },
+      { title: "Sur mesure", text: "Chaque agent est préparé avec vos services, vos tarifs et vos règles." },
+      { title: "Un agenda qui se gère seul", text: "Réservations, confirmations et rappels, sans travail manuel." },
       { title: "Fait en Angola", text: "Pensé pour les entreprises et les professionnels angolais." },
     ],
   },
@@ -63,6 +64,22 @@ export const fr: Dict = {
       { tag: "Bientôt", title: "Agents vocaux", text: "Des assistants qui répondent au téléphone avec une voix naturelle et prennent les rendez-vous pour vous." },
       { tag: "Bientôt", title: "API vocale", text: "Pour les entreprises qui veulent offrir des assistants IA à voix naturelle à leurs propres clients." },
       { tag: "Bientôt", title: "Assistant personnel", text: "Une application qui discute avec vous, écoute ce que vous dites et répond d'une voix naturelle." },
+    ],
+  },
+  sectors: {
+    eyebrow: "Par secteur",
+    title: "Chaque entreprise a sa routine. L'agent apprend la vôtre.",
+    text: "Choisissez votre secteur et découvrez le travail que l'agent fait pour vous, du premier bonjour jusqu'au rappel.",
+    cta: "Je le veux pour mon entreprise",
+    waMessage: "Bonjour ! J'ai une activité dans le secteur {setor} et j'aimerais savoir comment l'agent fonctionnerait pour moi.",
+    more: "Nous préparons aussi des agents pour l'immobilier, les hôtels, les salles de sport, les cabinets d'avocats, les églises et les associations.",
+    items: [
+      { key: "saude", tab: "Santé", name: "Cliniques et cabinets", role: "Un agenda plein et moins d'absences.", text: "Il présente les spécialités et les tarifs, réserve la consultation sur un créneau libre et rappelle le patient la veille.", tasks: ["Consultations par spécialité et par médecin", "Rappel la veille et le jour même", "Report quand le patient ne peut pas venir"], chat: ["Avez-vous un pédiatre samedi ?", "Oui, à 9 h 00 ou à 11 h 30. Lequel vous convient ?"], alt: "Médecin souriante en blouse blanche avec un stéthoscope" },
+      { key: "beleza", tab: "Beauté", name: "Salons, barbiers et esthétique", role: "Des fauteuils occupés, sans décrocher le téléphone.", text: "Il présente vos prestations et leur durée, réserve avec le bon professionnel et remplit les créneaux qui se libèrent.", tasks: ["Réservations par prestation et par professionnel", "Photos de vos réalisations et tarifs", "Alerte aux clients quand un créneau se libère"], chat: ["Possible de faire des tresses demain après-midi ?", "Oui. Joana est libre à 14 h 00. Je réserve à votre nom ?"], alt: "Barbier coupant les cheveux d'un client" },
+      { key: "restauracao", tab: "Restauration", name: "Restaurants et vente à emporter", role: "Commandes et réservations, même au coup de feu.", text: "Il partage le plat du jour, note la commande et le point de livraison, et garde une table pour le dîner de groupe pendant que la cuisine travaille.", tasks: ["Plat du jour toujours à jour", "Commandes à emporter ou à livrer", "Réservations de tables et d'événements"], chat: ["Il reste de la muamba de poulet aujourd'hui ?", "Oui ! Vous préférez la récupérer ou être livré ?"], alt: "Cliente souriante à une table de restaurant" },
+      { key: "ensino", tab: "Éducation", name: "Écoles, centres de formation et répétiteurs", role: "Inscriptions gérées, cours rappelés.", text: "Il répond sur les cours, les horaires et les frais, inscrit les élèves et prévient les familles avant les cours et les échéances.", tasks: ["Inscriptions par WhatsApp", "Rappels de cours et de paiements", "Réponses rapides aux questions des parents"], chat: ["Quand commence la formation Excel ?", "La prochaine session commence le 2 décembre à 18 h 00. Je vous garde une place ?"], alt: "Enseignante devant une classe d'enfants" },
+      { key: "oficinas", tab: "Ateliers", name: "Garages et services techniques", role: "Des entrées organisées, des clients prévenus.", text: "Il réserve révisions et réparations, demande les informations du véhicule ou de l'équipement et prévient le client quand c'est prêt.", tasks: ["Réservation de révisions et de diagnostics", "Avis de travail terminé", "Rappel de la prochaine révision"], chat: ["Je dois faire la vidange cette semaine.", "J'ai mercredi à 8 h 00. Quelle est la marque et le modèle ?"], alt: "Mécanicien réparant une moto" },
+      { key: "comercio", tab: "Commerce", name: "Boutiques et vente en ligne", role: "Il vend à toute heure, même la nuit.", text: "Il répond aux questions de prix, propose des alternatives quand un article manque et finalise la commande avec la bonne adresse.", tasks: ["Catalogue avec photos et prix", "Commandes et livraisons organisées", "Nouveautés et promotions pour vos clients"], chat: ["Vous avez cette robe en taille M ?", "Oui, en bleu et en noir. Je vous envoie les photos ?"], alt: "Commerçant recevant un paiement au comptoir" },
     ],
   },
   gallery: {

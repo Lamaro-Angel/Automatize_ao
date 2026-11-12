@@ -5,6 +5,7 @@ import { Hero } from "./components/Hero";
 import { Strip } from "./components/Strip";
 import { How } from "./components/How";
 import { Services } from "./components/Services";
+import { Sectors } from "./components/Sectors";
 import { Gallery } from "./components/Gallery";
 import { Schedule } from "./components/Schedule";
 import { Audience } from "./components/Audience";
@@ -32,6 +33,7 @@ function Page() {
         <Strip />
         <How />
         <Services />
+        <Sectors />
         <Gallery />
         <Schedule />
         <Audience />

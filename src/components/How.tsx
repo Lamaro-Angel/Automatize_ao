@@ -1,5 +1,8 @@
 import { useI18n } from "../i18n";
 import { useStickyProgress } from "../hooks/useStickyProgress";
+import { Icon } from "./icons";
+
+const STEP_ICONS = ["chat", "sparkle", "calendar", "bell"];
 
 export function How() {
   const { t } = useI18n();
@@ -14,9 +17,9 @@ export function How() {
         </div>
         <div className="how-rail">
           <ol className="how-track">
-            {t.how.steps.map((s) => (
+            {t.how.steps.map((s, i) => (
               <li key={s.n} className="how-card">
-                <span className="how-n">{s.n}</span>
+                <div className="how-top"><span className="how-n">{s.n}</span><span className="how-icon"><Icon name={STEP_ICONS[i]} size={26} /></span></div>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
               </li>
