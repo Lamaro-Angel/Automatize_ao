@@ -61,24 +61,20 @@ export function initAnimations() {
   tl.add(revealPage, heroAt)
     .from(".hero-title .line-in", { yPercent: 115, duration: 1.1, stagger: 0.08 }, "<")
     .from(".hero-fade", { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, "<0.25")
-    .from(".hero-photo", { clipPath: "inset(100% 0% 0% 0% round 32px)", duration: 1.3 }, "<")
-    .from(".phone", { y: 90, rotate: 9, opacity: 0, duration: 1.2 }, "<0.1")
-    .from(".float-card", { scale: 0.6, opacity: 0, duration: 0.8, ease: "back.out(1.7)", stagger: 0.15 }, "<0.45");
+    .from(".hero-media", { opacity: 0, scale: 1.06, duration: 1.6, ease: "power2.out" }, "<")
+    .from(".hero-media .float-card", { y: 30, opacity: 0, duration: 0.9, stagger: 0.18 }, "<0.6")
+    .from(".trust li", { y: 30, opacity: 0, duration: 0.9, stagger: 0.1 }, "<0.1");
 
   const mm = gsap.matchMedia();
 
-  // Parallax no hero (só em ecrãs grandes)
+  // Parallax no topo (só em ecrãs grandes)
   mm.add("(min-width: 960px)", () => {
-    gsap.utils.toArray<HTMLElement>(".hero [data-speed]").forEach((el) => {
-      const s = parseFloat(el.dataset.speed ?? "1");
-      gsap.to(el, {
-        y: () => (1 - s) * 420,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true, invalidateOnRefresh: true },
-      });
+    gsap.to(".hero-video", {
+      yPercent: 12, scale: 1.08, ease: "none",
+      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
     });
-    gsap.to(".hero-copy", {
-      y: 120, opacity: 0.2, ease: "none",
+    gsap.to(".hero-media .float-card", {
+      y: -80, ease: "none",
       scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
     });
   });
@@ -123,8 +119,8 @@ export function initAnimations() {
     const next = cards[i + 1];
     if (!next) return;
     gsap.to(card.querySelector(".stack-inner"), {
-      scale: 0.92, filter: "brightness(0.55)", ease: "none",
-      scrollTrigger: { trigger: next, start: "top bottom", end: "top 20%", scrub: true },
+      scale: 0.94, filter: "brightness(0.72)", ease: "none",
+      scrollTrigger: { trigger: next, start: "top 85%", end: "top 30%", scrub: true },
     });
   });
 

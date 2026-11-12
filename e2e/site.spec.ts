@@ -61,3 +61,11 @@ test("a entrada com o logótipo desaparece e o título fica visível", async ({ 
   await expect(page.locator("#intro")).toHaveCount(0, { timeout: 6000 });
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
+
+test("o vídeo do topo carrega e está a tocar", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const video = page.locator("video.hero-video");
+  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 8000 }).toBeGreaterThan(0.5);
+  expect(await video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toContain("/video/hero-1280.mp4");
+});

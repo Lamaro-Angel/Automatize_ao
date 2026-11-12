@@ -19,6 +19,12 @@ export const fr: Dict = {
     primary: "Je veux un agent WhatsApp",
     secondary: "Voir les services",
     waMessage: "Bonjour ! Je voudrais en savoir plus sur un agent IA WhatsApp pour mon entreprise.",
+    checks: ["Service 24 h sur 24", "En portugais, anglais et français", "Rendez-vous et rappels automatiques"],
+    trust: [
+      { title: "Sur le WhatsApp de votre entreprise", text: "Vos clients vous écrivent au numéro qu'ils connaissent déjà." },
+      { title: "Un humain quand il le faut", text: "Si l'agent ne sait pas, il transmet la conversation à votre équipe." },
+      { title: "Fait en Angola", text: "Pensé pour les entreprises et les professionnels angolais." },
+    ],
   },
   chat: {
     name: "Clinique Sol",

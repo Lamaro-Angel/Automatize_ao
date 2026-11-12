@@ -30,7 +30,7 @@ export function Nav() {
     <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>
       <nav className="nav" aria-label="Principal">
         <a href="#topo" className="brand" aria-label="Automatize">
-          <img src="/brand/automatize-ao-lado-simples-amarelo.svg" alt="Automatize" width="168" height="36" />
+          <img src="/brand/automatize-ao-lado-simples-lilas.svg" alt="Automatize" width="168" height="36" />
         </a>
         <ul className="nav-links">
           {links.map((l) => (

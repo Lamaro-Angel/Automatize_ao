@@ -31,6 +31,17 @@ describe("página", () => {
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
+  it("o topo tem o vídeo (mudo, em ciclo) com imagem de capa e os selos de confiança", () => {
+    const { container } = render(<App lang="pt" />);
+    const v = container.querySelector("video.hero-video") as HTMLVideoElement;
+    expect(v).not.toBeNull();
+    expect(v.muted).toBe(true);
+    expect(v.loop).toBe(true);
+    expect(v.getAttribute("poster")).toBe("/video/hero-poster.webp");
+    expect(container.querySelectorAll(".trust li")).toHaveLength(3);
+    expect(container.querySelectorAll(".checks li")).toHaveLength(3);
+  });
+
   it("tem o carrossel de serviços, a galeria de fotos e os 3 cartões empilhados", () => {
     const { container } = render(<App lang="pt" />);
     expect(screen.getAllByRole("region", { name: /./ }).filter((r) => r.getAttribute("aria-roledescription") === "carousel")).toHaveLength(1);

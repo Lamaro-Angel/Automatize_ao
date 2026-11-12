@@ -17,6 +17,12 @@ export const pt = {
     primary: "Quero um agente no WhatsApp",
     secondary: "Ver serviços",
     waMessage: "Olá! Quero saber mais sobre um agente de IA no WhatsApp para o meu negócio.",
+    checks: ["Atendimento 24 horas", "Em português, inglês e francês", "Marcações e lembretes automáticos"],
+    trust: [
+      { title: "No WhatsApp do seu negócio", text: "Os clientes falam consigo no número que já conhecem." },
+      { title: "Uma pessoa quando é preciso", text: "Se o agente não souber, passa a conversa à sua equipa." },
+      { title: "Feito em Angola", text: "Pensado para empresas e profissionais angolanos." },
+    ],
   },
   chat: {
     name: "Clínica Sol",
