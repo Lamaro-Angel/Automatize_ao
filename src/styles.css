@@ -119,10 +119,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .float-card small { font-size: 0.76rem; color: #5b4a73; }
 .float-card .dot { width: 12px; height: 12px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 5px rgba(47, 191, 113, 0.2); }
 .float-card svg { color: var(--lilac-deep); }
-.fc-1 { left: -6%; top: 2%; }
+.fc-1 { left: -10%; top: 30%; }
 .fc-2 { right: -4%; bottom: -2%; animation-delay: -3s; }
 @keyframes bob { 50% { transform: translateY(-10px); } }
-@media (max-width: 520px) { .fc-1 { left: -4px; } .fc-2 { right: -4px; } .float-card { padding: 10px 12px; } }
+@media (max-width: 520px) { .fc-1 { left: -4px; top: 34%; } .fc-2 { right: -4px; } .float-card { padding: 10px 12px; } }
 
 /* ===== Faixa em movimento ===== */
 .strip { background: var(--yellow); color: var(--black); overflow: hidden; border-block: 1px solid rgba(0, 0, 0, 0.06); position: relative; z-index: 2; }
