@@ -42,3 +42,22 @@ test("o scroll horizontal da secção 'Como funciona' desloca os cartões", asyn
   await page.evaluate((y) => window.scrollTo(0, y), top + h - 800);
   await expect.poll(() => page.locator(".how-track").evaluate((e) => new DOMMatrix(getComputedStyle(e).transform).m41)).toBeLessThan(start - 100);
 });
+
+test("todas as fotos existem e carregam", async ({ page }) => {
+  const failed: string[] = [];
+  page.on("response", (r) => { if (r.url().includes("/img/") && r.status() >= 400) failed.push(r.url()); });
+  await page.goto("/");
+  const srcs = await page.locator("img[src^='/img/']").evaluateAll((els) => els.map((e) => (e as HTMLImageElement).src));
+  expect(srcs.length).toBeGreaterThanOrEqual(9);
+  for (const s of srcs) {
+    const r = await page.request.get(s);
+    expect(r.status(), s).toBe(200);
+  }
+  expect(failed).toEqual([]);
+});
+
+test("a entrada com o logótipo desaparece e o título fica visível", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#intro")).toHaveCount(0, { timeout: 6000 });
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});

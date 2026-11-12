@@ -30,6 +30,7 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = dictionaries[lang].meta.title;
+    window.dispatchEvent(new Event("automatize:lang"));
   }, [lang]);
   const value = useMemo(() => ({ lang, t: dictionaries[lang], setLang }), [lang, setLang]);
   return <I18nCtx.Provider value={value}>{children}</I18nCtx.Provider>;

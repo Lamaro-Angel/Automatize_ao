@@ -10,18 +10,18 @@ export function Hero() {
       <div className="glow glow-b" aria-hidden="true" />
       <div className="wrap hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow reveal">{t.hero.eyebrow}</p>
-          <h1 className="display">
+          <p className="eyebrow hero-fade">{t.hero.eyebrow}</p>
+          <h1 className="display hero-title">
             {t.hero.title.map((line, i) => (
               <span key={i}>
-                <span className="line reveal" style={{ transitionDelay: `${i * 90}ms` }}>
+                <span className="line"><span className="line-in">
                   {i === t.hero.title.length - 1 ? <em>{line}</em> : line}
-                </span>{" "}
+                </span></span>{" "}
               </span>
             ))}
           </h1>
-          <p className="lead reveal" style={{ transitionDelay: "300ms" }}>{t.hero.text}</p>
-          <div className="actions reveal" style={{ transitionDelay: "380ms" }}>
+          <p className="lead hero-fade">{t.hero.text}</p>
+          <div className="actions hero-fade">
             <a className="btn btn-accent btn-lg" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.hero.primary}</a>
             <a className="btn btn-ghost btn-lg" href="#servicos">{t.hero.secondary}</a>
           </div>

@@ -13,8 +13,40 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+    <style>
+      #intro { position: fixed; inset: 0; z-index: 200; background: #321b50; color: #ffe58a; display: grid; place-content: center; justify-items: center; gap: 18px; animation: intro-fallback 0s linear 4s forwards; }
+      #intro.skip { display: none; }
+      #intro .intro-mark { width: 120px; }
+      #intro .intro-clip { overflow: hidden; }
+      #intro .intro-word { font: 800 clamp(2rem, 6vw, 3.4rem)/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: 0.08em; }
+      #intro .intro-tag { font: 500 0.78rem/1 "DM Sans", system-ui, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.8; }
+      @keyframes intro-fallback { to { visibility: hidden; opacity: 0; } }
+    </style>
+    <script>
+      (function () {
+        var d = document.documentElement;
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce) {
+          d.classList.add("preanim");
+          setTimeout(function () { d.classList.remove("preanim"); }, 4500);
+        }
+      })();
+    </script>
   </head>
   <body>
+    <div id="intro" aria-hidden="true">
+      <img class="intro-mark" src="/brand/automatize-simbolo-amarelo.svg" alt="" width="120" height="76" />
+      <div class="intro-clip"><div class="intro-word">AUTOMATIZE</div></div>
+      <div class="intro-tag">Inteligência artificial e automação</div>
+    </div>
+    <script>
+      (function () {
+        var seen = false;
+        try { seen = sessionStorage.getItem("automatize.intro") === "1"; } catch (e) {}
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (seen || reduce) document.getElementById("intro").className = "skip";
+      })();
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

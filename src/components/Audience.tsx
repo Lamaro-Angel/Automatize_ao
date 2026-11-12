@@ -1,5 +1,7 @@
 import { useI18n } from "../i18n";
-import { Carousel } from "./Carousel";
+import { Img } from "./Img";
+
+const PHOTOS = ["empresa-escritorio", "pme-loja-balcao", "particular-talho"];
 
 export function Audience() {
   const { t } = useI18n();
@@ -9,20 +11,25 @@ export function Audience() {
       <div className="wrap">
         <p className="eyebrow reveal">{a.eyebrow}</p>
         <h2 id="aud-title" className="h2 reveal">{a.title}</h2>
-      </div>
-      <div className="wrap wide">
-        <Carousel label={a.title} prev={t.services.prev} next={t.services.next}>
+        <div className="stack">
           {a.items.map((it, i) => (
-            <article key={it.title} className="slide audience-card">
-              <span className="aud-n">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{it.title}</h3>
-              <p>{it.text}</p>
-              <ul>
-                {it.points.map((p) => <li key={p}>{p}</li>)}
-              </ul>
+            <article key={it.title} className="stack-card" style={{ ["--i" as string]: i }}>
+              <div className="stack-inner">
+                <div className="stack-copy">
+                  <span className="aud-n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{it.title}</h3>
+                  <p>{it.text}</p>
+                  <ul>
+                    {it.points.map((p) => <li key={p}>{p}</li>)}
+                  </ul>
+                </div>
+                <div className="stack-photo">
+                  <Img name={PHOTOS[i]} alt="" sizes="(max-width: 860px) 90vw, 45vw" />
+                </div>
+              </div>
             </article>
           ))}
-        </Carousel>
+        </div>
       </div>
     </section>
   );

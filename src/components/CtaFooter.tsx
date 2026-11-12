@@ -11,7 +11,11 @@ export function Cta() {
           <p className="lead reveal">{t.cta.text}</p>
           {!WHATSAPP_NUMBER && <p className="note">{t.cta.noNumber}</p>}
         </div>
-        <a className="cta-circle reveal" href={whatsappLink(t.cta.waMessage)} target="_blank" rel="noopener">
+        <a className="cta-circle reveal magnetic" href={whatsappLink(t.cta.waMessage)} target="_blank" rel="noopener">
+          <svg className="cta-ring" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="ring" d="M100,100 m-82,0 a82,82 0 1,1 164,0 a82,82 0 1,1 -164,0" /></defs>
+            <text><textPath href="#ring" textLength="508" lengthAdjust="spacing">AUTOMATIZE · WHATSAPP · AUTOMATIZE · WHATSAPP · </textPath></text>
+          </svg>
           <span>{t.cta.button}</span>
           <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </a>
@@ -45,7 +49,7 @@ export function Footer() {
       </div>
       <div className="wrap footer-base">
         <span>© {new Date().getFullYear()} Automatize. {t.footer.rights}</span>
-        <span>{t.footer.country}</span>
+        <span>{t.footer.photos} · {t.footer.country}</span>
       </div>
     </footer>
   );

@@ -8,3 +8,12 @@ createRoot(document.getElementById("root")!).render(
     <App />
   </StrictMode>,
 );
+
+requestAnimationFrame(() => {
+  import("./animations")
+    .then((m) => m.initAnimations())
+    .catch(() => {
+      document.getElementById("intro")?.remove();
+      document.documentElement.classList.remove("preanim");
+    });
+});

@@ -59,7 +59,19 @@ export const fr: Dict = {
       { tag: "Bientôt", title: "Assistant personnel", text: "Une application qui discute avec vous, écoute ce que vous dites et répond d'une voix naturelle." },
     ],
   },
+  gallery: {
+    eyebrow: "Fait pour l'Angola",
+    title: "Pour ceux qui servent des clients tous les jours.",
+    items: [
+      { img: "mercado-vendedora", caption: "Au marché", alt: "Vendeuse souriante à un étal de fruits, téléphone à la main" },
+      { img: "loja-pagamento", caption: "À la boutique du quartier", alt: "Commerçante recevant un paiement au comptoir" },
+      { img: "profissional-portatil", caption: "Au bureau", alt: "Professionnelle travaillant sur un ordinateur portable" },
+      { img: "particular-talho", caption: "À la boucherie et en cuisine", alt: "Commerçant souriant lisant un message sur son téléphone" },
+      { img: "cliente-sorriso", caption: "Côté client", alt: "Jeune femme souriante, téléphone à la main" },
+    ],
+  },
   schedule: {
+    notif: { app: "WhatsApp", title: "Clinique Sol", text: "Rappel : votre rendez-vous est demain à 15h00. Répondez 1 pour confirmer ou 2 pour le déplacer." },
     eyebrow: "Planification automatique",
     title: "La fin des absences et des messages perdus.",
     text: "Quiconque a un agenda chargé le sait : chaque absence est de l'argent perdu, et chaque message sans réponse est un client qui part chez le concurrent. L'agent s'occupe des deux problèmes pour vous.",
@@ -101,6 +113,7 @@ export const fr: Dict = {
     noNumber: "Contact en préparation. Nous serons bientôt sur WhatsApp.",
   },
   footer: {
+    photos: "Photos : Unsplash",
     tagline: "Intelligence artificielle et automatisation, faites en Angola.",
     nav: "Navigation",
     services: "Services",

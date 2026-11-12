@@ -57,7 +57,19 @@ export const pt = {
       { tag: "Em breve", title: "Assistente pessoal", text: "Uma aplicação que conversa consigo, ouve o que diz e responde com voz natural." },
     ],
   },
+  gallery: {
+    eyebrow: "Feito para Angola",
+    title: "Para quem atende clientes todos os dias.",
+    items: [
+      { img: "mercado-vendedora", caption: "No mercado", alt: "Vendedora sorridente numa banca de fruta, com o telemóvel na mão" },
+      { img: "loja-pagamento", caption: "Na loja do bairro", alt: "Comerciante a receber um pagamento ao balcão da sua loja" },
+      { img: "profissional-portatil", caption: "No escritório", alt: "Profissional a trabalhar no portátil" },
+      { img: "particular-talho", caption: "No talho e na cozinha", alt: "Comerciante sorridente a ver uma mensagem no telemóvel" },
+      { img: "cliente-sorriso", caption: "Do lado do cliente", alt: "Jovem a sorrir com o telemóvel na mão" },
+    ],
+  },
   schedule: {
+    notif: { app: "WhatsApp", title: "Clínica Sol", text: "Lembrete: a sua consulta é amanhã às 15h00. Responda 1 para confirmar ou 2 para remarcar." },
     eyebrow: "Agendamento automático",
     title: "O fim das faltas e das mensagens perdidas.",
     text: "Quem tem uma agenda cheia sabe: cada falta é dinheiro perdido, e cada mensagem sem resposta é um cliente que vai para o concorrente. O agente trata dos dois problemas por si.",
@@ -99,6 +111,7 @@ export const pt = {
     noNumber: "Contacto em preparação. Em breve estaremos disponíveis no WhatsApp.",
   },
   footer: {
+    photos: "Fotos: Unsplash",
     tagline: "Inteligência artificial e automação, feitas em Angola.",
     nav: "Navegação",
     services: "Serviços",

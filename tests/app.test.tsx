@@ -31,9 +31,19 @@ describe("página", () => {
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
-  it("tem os dois carrosséis (serviços e para quem)", () => {
-    render(<App lang="pt" />);
-    expect(screen.getAllByRole("region", { name: /./ }).filter((r) => r.getAttribute("aria-roledescription") === "carousel")).toHaveLength(2);
+  it("tem o carrossel de serviços, a galeria de fotos e os 3 cartões empilhados", () => {
+    const { container } = render(<App lang="pt" />);
+    expect(screen.getAllByRole("region", { name: /./ }).filter((r) => r.getAttribute("aria-roledescription") === "carousel")).toHaveLength(1);
+    expect(container.querySelectorAll(".gallery-item img")).toHaveLength(5);
+    expect(container.querySelectorAll(".stack-card")).toHaveLength(3);
+  });
+
+  it("todas as fotos de conteúdo têm texto alternativo e carregam versões otimizadas", () => {
+    const { container } = render(<App lang="pt" />);
+    container.querySelectorAll(".gallery-item img").forEach((img) => {
+      expect(img.getAttribute("alt")?.length).toBeGreaterThan(5);
+      expect(img.getAttribute("srcset")).toMatch(/-640\.webp 640w/);
+    });
   });
 
   it("lista os 6 serviços, 3 deles marcados como em breve", () => {

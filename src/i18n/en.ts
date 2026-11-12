@@ -59,7 +59,19 @@ export const en: Dict = {
       { tag: "Coming soon", title: "Personal assistant", text: "An app that talks with you, listens to what you say and answers in a natural voice." },
     ],
   },
+  gallery: {
+    eyebrow: "Made for Angola",
+    title: "For people who serve customers every day.",
+    items: [
+      { img: "mercado-vendedora", caption: "At the market", alt: "Smiling vendor at a fruit stall holding her phone" },
+      { img: "loja-pagamento", caption: "At the corner shop", alt: "Shopkeeper receiving a payment at her counter" },
+      { img: "profissional-portatil", caption: "At the office", alt: "Professional working on a laptop" },
+      { img: "particular-talho", caption: "At the butcher's and in the kitchen", alt: "Smiling shopkeeper reading a message on his phone" },
+      { img: "cliente-sorriso", caption: "On the customer's side", alt: "Young woman smiling with her phone in hand" },
+    ],
+  },
   schedule: {
+    notif: { app: "WhatsApp", title: "Sol Clinic", text: "Reminder: your appointment is tomorrow at 3:00 pm. Reply 1 to confirm or 2 to reschedule." },
     eyebrow: "Automatic scheduling",
     title: "The end of no-shows and lost messages.",
     text: "Anyone with a full calendar knows: every no-show is lost money, and every unanswered message is a customer going to a competitor. The agent handles both problems for you.",
@@ -101,6 +113,7 @@ export const en: Dict = {
     noNumber: "Contact details coming soon. We'll be on WhatsApp shortly.",
   },
   footer: {
+    photos: "Photos: Unsplash",
     tagline: "Artificial intelligence and automation, made in Angola.",
     nav: "Navigation",
     services: "Services",
