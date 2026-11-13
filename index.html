@@ -15,12 +15,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <style>
-      #intro { position: fixed; inset: 0; z-index: 200; background: #321b50; color: #ffe58a; display: grid; place-content: center; justify-items: center; gap: 18px; animation: intro-fallback 0s linear 4s forwards; }
+      #intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 50%, #4a2a72 0%, #321b50 55%, #1c0f2e 100%); animation: intro-fallback 0s linear 4s forwards; }
+      #intro::before { content: ""; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(255, 229, 138, 0.16), transparent); pointer-events: none; }
       #intro.skip { display: none; }
-      #intro .intro-mark { width: 120px; }
-      #intro .intro-clip { overflow: hidden; }
-      #intro .intro-word { font: 800 clamp(2rem, 6vw, 3.4rem)/1 "Inter", system-ui, sans-serif; letter-spacing: 0.08em; }
-      #intro .intro-tag { font: 500 0.78rem/1 "Inter", system-ui, sans-serif; letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.8; }
+      #intro .intro-mark { position: relative; width: clamp(96px, 14vw, 132px); aspect-ratio: 120 / 76; background: #ffe58a; -webkit-mask: url(/brand/automatize-simbolo-amarelo.svg) center / contain no-repeat; mask: url(/brand/automatize-simbolo-amarelo.svg) center / contain no-repeat; overflow: hidden; }
+      #intro .intro-sheen { position: absolute; inset: -20% auto -20% -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: skewX(-18deg); }
       @keyframes intro-fallback { to { visibility: hidden; opacity: 0; } }
     </style>
     <script>
@@ -36,9 +35,7 @@
   </head>
   <body>
     <div id="intro" aria-hidden="true">
-      <img class="intro-mark" src="/brand/automatize-simbolo-amarelo.svg" alt="" width="120" height="76" />
-      <div class="intro-clip"><div class="intro-word">AUTOMATIZE</div></div>
-      <div class="intro-tag">Inteligência artificial e automação</div>
+      <div class="intro-mark"><span class="intro-sheen"></span></div>
     </div>
     <script>
       (function () {

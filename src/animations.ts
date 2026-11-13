@@ -44,10 +44,10 @@ export function initAnimations() {
   const playIntro = intro && !intro.classList.contains("skip");
   if (playIntro) {
     lenis.stop();
-    tl.from("#intro .intro-mark", { scale: 0.5, opacity: 0, duration: 0.8 })
-      .from("#intro .intro-word", { yPercent: 110, duration: 0.7 }, "-=0.45")
-      .from("#intro .intro-tag", { opacity: 0, y: 10, duration: 0.5 }, "-=0.35")
-      .to("#intro", { yPercent: -100, duration: 0.9, ease: "expo.inOut", delay: 0.35 })
+    tl.from("#intro .intro-mark", { opacity: 0, scale: 0.86, filter: "blur(14px)", duration: 1.1, ease: "power3.out" })
+      .fromTo("#intro .intro-sheen", { left: "-60%" }, { left: "130%", duration: 0.9, ease: "power2.inOut" }, "-=0.35")
+      .to("#intro .intro-mark", { scale: 1.06, opacity: 0, duration: 0.6, ease: "power2.in", delay: 0.15 })
+      .to("#intro", { yPercent: -100, duration: 0.9, ease: "expo.inOut" }, "-=0.3")
       .add(() => {
         intro.remove();
         lenis.start();
