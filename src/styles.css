@@ -6,8 +6,8 @@
   --white: #ffffff;
   --black: #0b0b0f;
 
-  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --font-body: "DM Sans", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
 
   --gutter: clamp(20px, 5vw, 56px);
   --maxw: 1240px;
@@ -69,7 +69,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .nav-wrap { position: fixed; inset: 14px 0 auto 0; z-index: 50; padding-inline: var(--gutter); pointer-events: none; }
 .nav { pointer-events: auto; max-width: 1120px; margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 10px 12px 10px 22px; border-radius: 999px; background: rgba(1, 79, 42, 0.55); backdrop-filter: blur(16px) saturate(1.3); -webkit-backdrop-filter: blur(16px) saturate(1.3); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); transition: background 0.4s, box-shadow 0.4s; }
 .nav-wrap.scrolled .nav { background: rgba(11, 11, 15, 0.78); }
-.brand img { height: 38px; width: auto; }
+.brand img { height: 46px; width: auto; }
 .nav-links { display: none; gap: 6px; }
 .nav-links a { padding: 8px 14px; border-radius: 999px; font-size: 0.92rem; font-weight: 500; opacity: 0.85; transition: background 0.25s, opacity 0.25s; }
 .nav-links a:hover { background: rgba(255, 255, 255, 0.12); opacity: 1; }
@@ -342,8 +342,8 @@ html:not(.gsap-on) .gallery-rail { overflow-x: auto; scrollbar-width: none; }
    Versão 3: menu branco, topo com vídeo, letra Inter, fundos claros
    =================================================================== */
 :root {
-  --font-display: "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Outfit", "Segoe UI", system-ui, sans-serif;
   --ink: #0c1f14;
   --ink-soft: #4c6355;
   --pale: #f4f9ea;
@@ -363,7 +363,7 @@ h3 { letter-spacing: -0.02em; }
 .nav-wrap { inset: 0 0 auto 0; padding: 0; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); border-bottom: 1px solid var(--line); transition: box-shadow 0.3s; }
 .nav-wrap.scrolled { box-shadow: 0 10px 30px -18px rgba(30, 21, 48, 0.35); }
 .nav, .nav-wrap.scrolled .nav { max-width: var(--maxw); padding: 12px var(--gutter); border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.brand img { height: 36px; }
+.brand img { height: 42px; }
 .nav-links a { color: #27402f; opacity: 1; font-weight: 500; font-size: 0.93rem; }
 .nav-links a:hover { background: var(--pale-2); }
 .lang { background: var(--pale-2); }

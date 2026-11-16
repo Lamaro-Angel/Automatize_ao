@@ -9,17 +9,18 @@
     <meta property="og:title" content="Automatize | Inteligência artificial e automação" />
     <meta property="og:description" content="O seu negócio atende, agenda e lembra. Sozinho." />
     <meta property="og:type" content="website" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="preload" as="image" href="/video/hero-poster.webp" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-      #intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: radial-gradient(60% 50% at 50% 50%, #4a2a72 0%, #014f2a 55%, #1c0f2e 100%); animation: intro-fallback 0s linear 4s forwards; }
-      #intro::before { content: ""; position: absolute; left: 50%; top: 50%; width: 340px; height: 340px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, rgba(208, 244, 27, 0.16), transparent); pointer-events: none; }
+      #intro { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; background: #ffffff; animation: intro-fallback 0s linear 4s forwards; }
       #intro.skip { display: none; }
-      #intro .intro-mark { position: relative; width: clamp(96px, 14vw, 132px); aspect-ratio: 840 / 620; background: #d0f41b; -webkit-mask: url(/brand/automatize-simbolo-lima.svg) center / contain no-repeat; mask: url(/brand/automatize-simbolo-lima.svg) center / contain no-repeat; overflow: hidden; }
-      #intro .intro-sheen { position: absolute; inset: -20% auto -20% -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.85), transparent); transform: skewX(-18deg); }
+      #intro .intro-mark { position: relative; width: clamp(96px, 14vw, 132px); aspect-ratio: 840 / 620; background: #014f2a; -webkit-mask: url(/brand/automatize-simbolo-lima.svg) center / contain no-repeat; mask: url(/brand/automatize-simbolo-lima.svg) center / contain no-repeat; overflow: hidden; }
+      #intro .intro-sheen { position: absolute; inset: -20% auto -20% -60%; width: 45%; background: linear-gradient(100deg, transparent, rgba(208, 244, 27, 0.7), transparent); transform: skewX(-18deg); }
       @keyframes intro-fallback { to { visibility: hidden; opacity: 0; } }
     </style>
     <script>
