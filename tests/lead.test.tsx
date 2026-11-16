@@ -41,12 +41,13 @@ describe("secção Quero um agente de WhatsApp", () => {
     expect(await screen.findByLabelText("Nome")).toBeInTheDocument();
   });
 
-  it("os botões de WhatsApp do menu e dos setores apontam para o pedido de agente", async () => {
+  it("o botão Falar no WhatsApp do menu continua a levar ao WhatsApp e os de setores ao pedido", () => {
     render(<App lang="pt" />);
     const nav = screen.getByRole("banner");
-    expect(within(nav).getAllByRole("link", { name: "Falar no WhatsApp" })[0]).toHaveAttribute("href", "#reservar");
-    await userEvent.click(within(nav).getAllByRole("link", { name: "Falar no WhatsApp" })[0]);
-    expect(await screen.findByLabelText("Nome")).toBeInTheDocument();
+    const wa = within(nav).getAllByRole("link", { name: "Falar no WhatsApp" })[0];
+    expect(wa).toHaveAttribute("target", "_blank");
+    expect(wa).not.toHaveAttribute("href", "#reservar");
+    expect(screen.getAllByRole("link", { name: "Quero isto no meu negócio" })[0]).toHaveAttribute("href", "#reservar");
   });
 
   it("o rodapé tem o crédito e o Instagram", () => {

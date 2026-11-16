@@ -50,7 +50,7 @@ export function Footer() {
               <>
                 <li><a href="#topo">{t.footer.home}</a></li>
                 <li><a href="#setores">{t.nav.sectors}</a></li>
-                <li><a href="#reservar">{t.nav.cta}</a></li>
+                <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
               </>
             )}
           </ul>
