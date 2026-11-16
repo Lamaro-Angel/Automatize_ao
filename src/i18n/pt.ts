@@ -136,9 +136,7 @@ export const pt = {
     noNumber: "Contacto em preparação. Em breve estaremos disponíveis no WhatsApp.",
   },
   lead: {
-    eyebrow: "Agente de IA no WhatsApp",
     title: "Nunca mais perca um cliente no WhatsApp.",
-    text: "Um agente de IA responde em segundos, marca consultas e envia lembretes por si, 24 horas por dia.",
     cta: "Quero um agente de WhatsApp",
     cards: [
       { key: "chat", title: "Nova mensagem", text: "Têm vaga amanhã?" },

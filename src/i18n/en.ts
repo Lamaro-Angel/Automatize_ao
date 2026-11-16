@@ -138,9 +138,7 @@ export const en: Dict = {
     noNumber: "Contact details coming soon. We'll be on WhatsApp shortly.",
   },
   lead: {
-    eyebrow: "AI agent on WhatsApp",
     title: "Never lose a customer on WhatsApp again.",
-    text: "An AI agent replies in seconds, books appointments and sends reminders for you, 24 hours a day.",
     cta: "I want a WhatsApp agent",
     cards: [
       { key: "chat", title: "New message", text: "Any slots tomorrow?" },

@@ -57,23 +57,15 @@ export function Lead() {
   return (
     <>
       <section id="agente" className="wl-hero" aria-labelledby="wl-title">
-        <div className="wl-bg" aria-hidden="true">
-          <span className="b1"><Icon name="chat" size={150} /></span>
-          <span className="b2"><Icon name="calendar" size={130} /></span>
-          <span className="b3"><Icon name="bell" size={120} /></span>
-          <span className="b4"><Icon name="check" size={140} /></span>
-        </div>
         <div className="wrap wl-copy">
-          <p className="eyebrow">{w.eyebrow}</p>
           <h2 id="wl-title" className="wl-title">{w.title}</h2>
-          <p className="wl-text">{w.text}</p>
           <a className="btn btn-lg wl-cta" href="#reservar">{w.cta}</a>
         </div>
 
         <div ref={stageRef} className={`wl-stage${shown ? " in" : ""}`}>
           <div className="wl-circle" aria-hidden="true" />
           <div className="wl-person">
-            <img src="/img/agente-mulher-verde-520.webp" srcSet="/img/agente-mulher-verde-400.webp 400w, /img/agente-mulher-verde-520.webp 520w" sizes="(max-width: 560px) 62vw, 330px" width={520} height={1090} alt="" loading="lazy" decoding="async" />
+            <img src="/img/agente-mulher-meio-520.webp" srcSet="/img/agente-mulher-meio-400.webp 400w, /img/agente-mulher-meio-520.webp 520w" sizes="(max-width: 560px) 62vw, 330px" width={520} height={660} alt="" loading="lazy" decoding="async" />
           </div>
           {w.cards.map((c, i) => (
             <div key={c.key} className={`wl-card c${i + 1}`} style={{ ["--d" as string]: `${0.9 + i * 0.6}s` }} aria-hidden="true">
