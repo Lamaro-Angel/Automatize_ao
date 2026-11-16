@@ -32,7 +32,7 @@ export function Footer() {
     <footer className="footer" data-theme="dark">
       <div className="wrap footer-grid">
         <div className="footer-brand">
-          <img src="/brand/automatize-ao-lado-amarelo.svg" alt="Automatize" width="300" height="73" loading="lazy" />
+          <img src="/brand/automatize-horizontal-lima.svg" alt="Automatize" width="300" height="68" loading="lazy" />
           <p>{t.footer.tagline}</p>
         </div>
         <div>
