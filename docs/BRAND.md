@@ -1,27 +1,27 @@
 # Identidade visual da Automatize
 
+Nova identidade (16/11/2026): mascote robô verde-lima. Substitui a antiga (lilás e amarelo), arquivada em `/brand/arquivo-antigo/` na pasta do projeto.
+
 ## Cores
 
 | Nome | Uso | Hex |
 | --- | --- | --- |
-| Lilás profundo | Cor principal, fundos de destaque | `#321B50` |
-| Amarelo claro | Cor de destaque (botões, números, realces) | `#FFE58A` |
-| Lilás suave | Cor secundária, secções alternadas | `#B9A1D4` |
+| Verde Floresta | Cor principal, fundos de destaque, texto do logótipo em fundo claro | `#014F2A` |
+| Verde Lima | Cor de destaque (botões, números, realces), só sobre fundos escuros | `#D0F41B` |
+| Roxo Moderno | Cor secundária, detalhes e secções alternadas | `#7651D6` |
 | Branco | Fundos alternativos | `#FFFFFF` |
-| Preto | Textos e secções muito escuras | `#0B0B0F` |
+| Preto | Textos | `#0B0B0F` |
 
-As cores estão definidas como variáveis CSS no início de `src/styles.css`.
+Atenção: verde lima sobre branco não se lê. Em fundos claros usar sempre o logótipo verde floresta.
 
 ## Logótipo
 
 Ficheiros SVG em `public/brand/`:
 
-- `automatize-ao-lado-*.svg`: símbolo, nome e frase "inteligência artificial e automação" ao lado.
-- `automatize-ao-lado-simples-*.svg`: símbolo e nome ao lado, sem frase (usado no menu).
-- `automatize-em-baixo-*.svg`: nome e frase por baixo do símbolo.
-- `automatize-simbolo-*.svg`: só o símbolo (ícone, perfil de redes sociais).
-
-Versão `amarelo` para fundos escuros e `lilas` para fundos claros.
+- `automatize-horizontal-verde.svg`: símbolo e nome, para fundos claros (menu).
+- `automatize-horizontal-lima.svg`: símbolo e nome, para fundos escuros (rodapé).
+- `automatize-simbolo-*.svg`: só o símbolo (abertura do site, perfil de redes sociais).
+- `favicon.svg`: ícone da aplicação.
 
 ## Tipos de letra
 
