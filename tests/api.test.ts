@@ -36,6 +36,18 @@ describe("api/waitlist", () => {
     expect(sent.text.body).toContain("Ana Silva");
   });
 
+  it("chaves novas do Supabase vão só em apikey; chaves JWT também em Authorization", async () => {
+    const f = vi.fn().mockResolvedValue({ ok: true, status: 200 });
+    vi.stubGlobal("fetch", f);
+    process.env.SUPABASE_SERVICE_KEY = "sb_publishable_abc";
+    await call(ok);
+    expect(f.mock.calls[0][1].headers.Authorization).toBeUndefined();
+    expect(f.mock.calls[0][1].headers.apikey).toBe("sb_publishable_abc");
+    process.env.SUPABASE_SERVICE_KEY = "eyJabc.def.ghi";
+    await call({ ...ok, phone: "923456780" });
+    expect(f.mock.calls[2][1].headers.Authorization).toBe("Bearer eyJabc.def.ghi");
+  });
+
   it("não falha o pedido se o aviso por WhatsApp der erro", async () => {
     const f = vi.fn().mockResolvedValueOnce({ ok: true, status: 200 }).mockResolvedValueOnce({ ok: false, status: 400 });
     vi.stubGlobal("fetch", f);

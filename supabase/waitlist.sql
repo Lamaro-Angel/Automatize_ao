@@ -1,6 +1,5 @@
--- Lista de espera da Automatize. Corra este ficheiro no SQL Editor do Supabase.
--- A tabela fica fechada ao público (RLS ligada, sem políticas): só a função do servidor
--- (chave de serviço) consegue inserir e ler.
+-- Pedidos de agente de WhatsApp da Automatize (já aplicado no projeto Supabase "automatize").
+-- RLS ligada: a chave publicável do site só consegue INSERIR; ler, alterar e apagar é só do dono do projeto.
 create table if not exists public.waitlist (
   id          uuid primary key default gen_random_uuid(),
   created_at  timestamptz not null default now(),
@@ -13,3 +12,7 @@ create table if not exists public.waitlist (
 );
 
 alter table public.waitlist enable row level security;
+
+create policy "site pode inserir pedidos" on public.waitlist
+  for insert to anon
+  with check (source = 'site');

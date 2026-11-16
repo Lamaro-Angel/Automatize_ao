@@ -37,7 +37,8 @@ export default async function handler(req: Req, res: Res) {
   try {
     const r = await fetch(`${url.replace(/\/$/, "")}/rest/v1/waitlist`, {
       method: "POST",
-      headers: { apikey: key, Authorization: `Bearer ${key}`, "Content-Type": "application/json", Prefer: "return=minimal" },
+      // As chaves novas (sb_publishable_ / sb_secret_) vão só em "apikey"; só as chaves antigas (JWT) vão também em Authorization.
+      headers: { apikey: key, ...(key.startsWith("eyJ") ? { Authorization: `Bearer ${key}` } : {}), "Content-Type": "application/json", Prefer: "return=minimal" },
       body: JSON.stringify({ ...v.data, source: "site" }),
     });
     // 409 = número já inscrito: tratamos como sucesso.
