@@ -16,10 +16,12 @@ describe("página", () => {
   it("muda de idioma e atualiza o atributo lang do documento", async () => {
     render(<App lang="pt" full />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    await userEvent.click(within(nav).getByRole("button", { name: "FR" }));
+    await userEvent.click(within(nav).getByRole("button", { name: "Idioma" }));
+    await userEvent.click(within(nav).getByRole("option", { name: /Français/ }));
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Votre entreprise répond");
     expect(document.documentElement.lang).toBe("fr");
-    await userEvent.click(within(nav).getByRole("button", { name: "EN" }));
+    await userEvent.click(within(nav).getByRole("button", { name: /langue/i }));
+    await userEvent.click(within(nav).getByRole("option", { name: /English/ }));
     expect(document.documentElement.lang).toBe("en");
     expect(localStorage.getItem("automatize.lang")).toBe("en");
   });

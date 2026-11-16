@@ -68,7 +68,7 @@ export function Sectors() {
           <div className="sector-photo">
             <Img name={`setor-${it.key}`} alt={it.alt} sizes="(max-width: 900px) 92vw, 46vw" />
             <div className="wa-float" aria-hidden="true">
-              <Img name={`setor-${it.key}`} alt="" className="wa-avatar" sizes="48px" />
+              <span className="wa-avatar"><img src="/brand/automatize-simbolo-lima.svg" alt="" width="28" height="21" /></span>
               <div>
                 <strong>Margarida Matias</strong>
                 <small>online</small>
@@ -76,8 +76,12 @@ export function Sectors() {
             </div>
             <div className="sector-chat" aria-hidden="true">
               <span className="wa-day">{s.today}</span>
-              <p className="wa-b in">{it.chat[0]}<time>10:42</time></p>
-              <p className="wa-b out">{it.chat[1]}<time>10:42 <WaTicks /></time></p>
+              {it.chat.map((m, i) => (
+                <p key={i} className={`wa-b ${i % 2 === 0 ? "in" : "out"}`}>
+                  {m}
+                  <time>{i < 2 ? "10:42" : "10:43"}{i % 2 === 1 && <> <WaTicks /></>}</time>
+                </p>
+              ))}
             </div>
           </div>
           <div className="sector-copy">
@@ -97,7 +101,7 @@ export function Sectors() {
         <div className="sector-more reveal">
           <div className="more-icons" aria-hidden="true">
             {["imobiliaria", "hotel", "ginasio", "advogados", "igreja", "team"].map((k) => (
-              <span key={k}><Icon name={k} size={22} /></span>
+              <span key={k}><Icon name={k} size={17} /></span>
             ))}
             <b>+30</b>
           </div>

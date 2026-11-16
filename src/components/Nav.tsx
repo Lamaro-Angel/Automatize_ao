@@ -1,10 +1,50 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { useFullSite } from "../siteMode";
 
-export function Nav() {
+const LANG_NAMES: Record<string, string> = { pt: "Português", en: "English", fr: "Français" };
+
+function LangMenu() {
   const { t, lang, setLang } = useI18n();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+
+  return (
+    <div className="lang-menu" ref={box}>
+      <button type="button" className="lang-btn" aria-haspopup="listbox" aria-expanded={open} aria-label={t.nav.language} onClick={() => setOpen((o) => !o)}>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z" />
+        </svg>
+        <span>{lang.toUpperCase()}</span>
+        <svg className="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+      </button>
+      {open && (
+        <ul className="lang-list" role="listbox" aria-label={t.nav.language}>
+          {LANGS.map((l) => (
+            <li key={l} role="presentation">
+              <button type="button" role="option" aria-selected={l === lang} className={l === lang ? "on" : ""} onClick={() => { setLang(l); setOpen(false); }}>
+                <b>{l.toUpperCase()}</b> {LANG_NAMES[l]}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+export function Nav() {
+  const { t } = useI18n();
   const full = useFullSite();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -43,13 +83,7 @@ export function Nav() {
           ))}
         </ul>
         <div className="nav-right">
-          <div className="lang" role="group" aria-label={t.nav.language}>
-            {LANGS.map((l) => (
-              <button key={l} type="button" className={l === lang ? "on" : ""} aria-pressed={l === lang} onClick={() => setLang(l)}>
-                {l.toUpperCase()}
-              </button>
-            ))}
-          </div>
+          <LangMenu />
           <a className="btn btn-accent nav-cta" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">
             {t.nav.cta}
           </a>

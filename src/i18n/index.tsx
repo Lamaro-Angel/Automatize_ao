@@ -8,10 +8,10 @@ export const LANGS: Lang[] = ["pt", "en", "fr"];
 export const dictionaries: Record<Lang, Dict> = { pt, en, fr };
 const KEY = "automatize.lang";
 
-export function detectLang(saved?: string | null, browser?: string | null): Lang {
+/** Português (de Angola) é sempre o padrão; só muda se a pessoa escolher outra língua. */
+export function detectLang(saved?: string | null, _browser?: string | null): Lang {
   if (saved && (LANGS as string[]).includes(saved)) return saved as Lang;
-  const b = (browser ?? "").slice(0, 2).toLowerCase();
-  return (LANGS as string[]).includes(b) ? (b as Lang) : "pt";
+  return "pt";
 }
 
 function readSaved(): string | null {
@@ -28,7 +28,7 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
     try { localStorage.setItem(KEY, l); } catch { /* sem armazenamento */ }
   }, []);
   useEffect(() => {
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === "pt" ? "pt-AO" : lang;
     document.title = dictionaries[lang].meta.title;
     window.dispatchEvent(new Event("automatize:lang"));
   }, [lang]);
