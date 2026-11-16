@@ -65,22 +65,19 @@ export function Sectors() {
         </div>
 
         <div id="sector-panel" className="sector-panel" role="tabpanel" aria-labelledby={`tab-${it.key}`} key={it.key}>
-          <div className="wa">
-            <div className="wa-head" aria-hidden="true">
-              <Img name={`setor-${it.key}`} alt="" className="wa-avatar" sizes="64px" />
+          <div className="sector-photo">
+            <Img name={`setor-${it.key}`} alt={it.alt} sizes="(max-width: 900px) 92vw, 46vw" />
+            <div className="wa-float" aria-hidden="true">
+              <Img name={`setor-${it.key}`} alt="" className="wa-avatar" sizes="48px" />
               <div>
                 <strong>Margarida Matias</strong>
                 <small>online</small>
               </div>
             </div>
-            <div className="wa-body">
-              <span className="wa-day" aria-hidden="true">{s.today}</span>
-              <p className="wa-b in" aria-hidden="true">{it.chat[0]}<time>10:42</time></p>
-              <p className="wa-b out" aria-hidden="true">{it.chat[1]}<time>10:42 <WaTicks /></time></p>
-              <figure className="wa-b in wa-photo">
-                <Img name={`setor-${it.key}`} alt={it.alt} sizes="(max-width: 900px) 70vw, 28vw" />
-                <time>10:43</time>
-              </figure>
+            <div className="sector-chat" aria-hidden="true">
+              <span className="wa-day">{s.today}</span>
+              <p className="wa-b in">{it.chat[0]}<time>10:42</time></p>
+              <p className="wa-b out">{it.chat[1]}<time>10:42 <WaTicks /></time></p>
             </div>
           </div>
           <div className="sector-copy">
@@ -97,7 +94,15 @@ export function Sectors() {
             </a>
           </div>
         </div>
-        <p className="sector-more reveal">{s.more}</p>
+        <div className="sector-more reveal">
+          <div className="more-icons" aria-hidden="true">
+            {["imobiliaria", "hotel", "ginasio", "advogados", "igreja", "team"].map((k) => (
+              <span key={k}><Icon name={k} size={22} /></span>
+            ))}
+            <b>+30</b>
+          </div>
+          <p>{s.more}</p>
+        </div>
       </div>
     </section>
   );
