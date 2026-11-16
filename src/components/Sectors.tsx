@@ -4,6 +4,14 @@ import { whatsappLink } from "../config";
 import { Img } from "./Img";
 import { Icon } from "./icons";
 
+function WaTicks() {
+  return (
+    <svg viewBox="0 0 18 11" width="16" height="10" aria-hidden="true" fill="none" stroke="#2fa8e6" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 6l3 3 6-7.5" /><path d="M7 7.5l1.5 1.5 6-7.5" />
+    </svg>
+  );
+}
+
 /** "Por setor": o que o agente faz em cada tipo de negócio (separadores acessíveis). */
 export function Sectors() {
   const { t } = useI18n();
@@ -57,11 +65,22 @@ export function Sectors() {
         </div>
 
         <div id="sector-panel" className="sector-panel" role="tabpanel" aria-labelledby={`tab-${it.key}`} key={it.key}>
-          <div className="sector-photo">
-            <Img name={`setor-${it.key}`} alt={it.alt} sizes="(max-width: 900px) 92vw, 46vw" />
-            <div className="sector-chat" aria-hidden="true">
-              <p className="sb in">{it.chat[0]}</p>
-              <p className="sb out">{it.chat[1]}</p>
+          <div className="wa">
+            <div className="wa-head" aria-hidden="true">
+              <Img name={`setor-${it.key}`} alt="" className="wa-avatar" sizes="64px" />
+              <div>
+                <strong>Margarida Matias</strong>
+                <small>online</small>
+              </div>
+            </div>
+            <div className="wa-body">
+              <span className="wa-day" aria-hidden="true">{s.today}</span>
+              <p className="wa-b in" aria-hidden="true">{it.chat[0]}<time>10:42</time></p>
+              <p className="wa-b out" aria-hidden="true">{it.chat[1]}<time>10:42 <WaTicks /></time></p>
+              <figure className="wa-b in wa-photo">
+                <Img name={`setor-${it.key}`} alt={it.alt} sizes="(max-width: 900px) 70vw, 28vw" />
+                <time>10:43</time>
+              </figure>
             </div>
           </div>
           <div className="sector-copy">

@@ -71,6 +71,7 @@ export const pt = {
     text: "Escolha o seu setor e veja o trabalho que o agente faz por si, do primeiro olá até ao lembrete.",
     cta: "Quero isto no meu negócio",
     waMessage: "Olá! Tenho um negócio na área de {setor} e quero saber como o agente funcionaria para mim.",
+    today: "Hoje",
     more: "Também preparamos agentes para imobiliárias, hotéis, ginásios, escritórios de advogados, igrejas e associações.",
     items: [
       { key: "saude", tab: "Saúde", name: "Clínicas e consultórios", role: "Enche a agenda e reduz as faltas.", text: "Informa as especialidades e os preços, marca a consulta no horário livre e lembra o paciente na véspera.", tasks: ["Consultas marcadas por especialidade e por médico", "Lembrete na véspera e no próprio dia", "Remarcação quando o paciente não pode ir"], chat: ["Têm pediatra no sábado?", "Temos, às 09h00 ou às 11h30. Qual fica melhor para si?"], alt: "Médica sorridente de bata branca com estetoscópio" },

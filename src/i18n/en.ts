@@ -73,6 +73,7 @@ export const en: Dict = {
     text: "Pick your sector and see the work the agent does for you, from the first hello to the reminder.",
     cta: "I want this for my business",
     waMessage: "Hello! I run a business in {setor} and I'd like to know how the agent would work for me.",
+    today: "Today",
     more: "We also set up agents for real estate, hotels, gyms, law firms, churches and associations.",
     items: [
       { key: "saude", tab: "Health", name: "Clinics and practices", role: "A full diary and fewer no-shows.", text: "It shares specialties and prices, books the appointment in a free slot and reminds the patient the day before.", tasks: ["Appointments by specialty and by doctor", "Reminder the day before and on the day", "Rescheduling when the patient can't come"], chat: ["Do you have a paediatrician on Saturday?", "We do, at 9:00 am or 11:30 am. Which suits you best?"], alt: "Smiling doctor in a white coat with a stethoscope" },

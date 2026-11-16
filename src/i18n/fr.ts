@@ -73,6 +73,7 @@ export const fr: Dict = {
     text: "Choisissez votre secteur et découvrez le travail que l'agent fait pour vous, du premier bonjour jusqu'au rappel.",
     cta: "Je le veux pour mon entreprise",
     waMessage: "Bonjour ! J'ai une activité dans le secteur {setor} et j'aimerais savoir comment l'agent fonctionnerait pour moi.",
+    today: "Aujourd’hui",
     more: "Nous préparons aussi des agents pour l'immobilier, les hôtels, les salles de sport, les cabinets d'avocats, les églises et les associations.",
     items: [
       { key: "saude", tab: "Santé", name: "Cliniques et cabinets", role: "Un agenda plein et moins d'absences.", text: "Il présente les spécialités et les tarifs, réserve la consultation sur un créneau libre et rappelle le patient la veille.", tasks: ["Consultations par spécialité et par médecin", "Rappel la veille et le jour même", "Report quand le patient ne peut pas venir"], chat: ["Avez-vous un pédiatre samedi ?", "Oui, à 9 h 00 ou à 11 h 30. Lequel vous convient ?"], alt: "Médecin souriante en blouse blanche avec un stéthoscope" },
