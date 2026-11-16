@@ -510,7 +510,7 @@ h3 { letter-spacing: -0.02em; }
 .feature-icon { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--lime); color: var(--forest); }
 
 /* ===== Secção "Quero um agente de WhatsApp" (continua os Setores) ===== */
-.wl-hero { position: relative; overflow: hidden; padding: clamp(64px, 9vw, 120px) 0 0; background: var(--white); color: var(--ink); text-align: center; }
+.wl-hero { position: relative; overflow: hidden; padding: clamp(28px, 4vw, 56px) 0 clamp(36px, 5vw, 64px); background: linear-gradient(180deg, var(--pale, #f4f9ea) 0%, var(--white) 24%); color: var(--ink); text-align: center; }
 .wl-copy { position: relative; display: flex; flex-direction: column; align-items: center; }
 .wl-title { max-width: 18ch; font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--ink); }
 .wl-cta { margin-top: 28px; background: var(--forest); color: var(--white); box-shadow: 0 14px 30px -14px rgba(1, 79, 42, 0.7); }
@@ -542,16 +542,18 @@ h3 { letter-spacing: -0.02em; }
 @keyframes wl-rise { from { opacity: 0; transform: translateY(70px) scale(0.94); } to { opacity: 1; transform: none; } }
 @keyframes wl-float { from { transform: translateY(0); } to { transform: translateY(-9px); } }
 @media (max-width: 560px) {
-  .wl-stage { height: 400px; }
-  .wl-card { width: 158px; gap: 4px 9px; padding: 9px 10px 11px; border-radius: 14px; }
-  .wl-ic { width: 32px; height: 32px; border-radius: 10px; }
-  .wl-ic svg { width: 17px; height: 17px; }
-  .wl-card strong { font-size: 0.8rem; }
-  .wl-card small { font-size: 0.68rem; }
-  .wl-card.c1 { left: 0; top: 4%; }
-  .wl-card.c2 { right: 0; top: 20%; }
-  .wl-card.c3 { left: 0; bottom: 14%; }
-  .wl-card.c4 { right: 0; bottom: 2%; }
+  .wl-stage { height: 460px; }
+  .wl-person { height: 80%; }
+  .wl-card { width: 150px; gap: 4px 9px; padding: 9px 10px 11px; border-radius: 14px; }
+  .wl-ic { width: 30px; height: 30px; border-radius: 10px; }
+  .wl-ic svg { width: 16px; height: 16px; }
+  .wl-card strong { font-size: 0.78rem; }
+  .wl-card small { font-size: 0.66rem; }
+  /* cartões fora da cara: dois por cima da cabeça, dois sobre o corpo */
+  .wl-card.c1 { left: 0; top: 0; bottom: auto; }
+  .wl-card.c2 { right: 0; top: 4%; bottom: auto; }
+  .wl-card.c3 { left: 0; top: 64%; bottom: auto; }
+  .wl-card.c4 { right: 0; top: 80%; bottom: auto; }
   .wl-circle { width: 104%; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -560,7 +562,7 @@ h3 { letter-spacing: -0.02em; }
   .wl-circle { transform: translateX(-50%); }
 }
 
-.wl-form-sec { position: relative; z-index: 1; padding: clamp(56px, 8vw, 96px) var(--gutter) clamp(64px, 9vw, 110px); background: var(--white); }
+.wl-form-sec { position: relative; z-index: 1; padding: clamp(20px, 3vw, 40px) var(--gutter) clamp(64px, 9vw, 110px); background: var(--white); }
 .wl-form-card { max-width: 600px; margin-inline: auto; padding: clamp(24px, 4vw, 44px); border-radius: var(--radius); background: var(--white); box-shadow: 0 30px 70px -36px rgba(1, 79, 42, 0.5), inset 0 0 0 1px rgba(1, 79, 42, 0.1); color: var(--ink); }
 .wl-form-card h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.1rem); line-height: 1.1; color: var(--forest); }
 .wl-form-text { margin: 8px 0 22px; color: #4c6355; }
@@ -585,3 +587,9 @@ h3 { letter-spacing: -0.02em; }
 .wl-ok { display: grid; justify-items: center; gap: 10px; padding: 24px 0; text-align: center; }
 .wl-ok svg { color: var(--forest); background: var(--lime); border-radius: 50%; padding: 4px; }
 .wl-ok p { color: #4c6355; }
+
+.footer-base a { text-decoration: underline; text-underline-offset: 3px; }
+.footer-base a:hover { color: var(--lime); }
+.wl-form-sec { scroll-margin-top: 72px; animation: wl-open 0.6s var(--ease) both; }
+@keyframes wl-open { from { opacity: 0; transform: translateY(24px); } }
+@media (prefers-reduced-motion: reduce) { .wl-form-sec { animation: none; } }

@@ -12,6 +12,39 @@ export function Lead() {
   const w = t.lead;
   const stageRef = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(false);
+  // o formulário fica escondido até alguém pedir um agente (botões que apontam para #reservar)
+  const [open, setOpen] = useState(() => typeof window !== "undefined" && window.location.hash === "#reservar");
+  const asked = useRef(false);
+
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as Element | null)?.closest?.('a[href="#reservar"]');
+      if (!a) return;
+      if (document.getElementById("reservar")) return; // já aberto: o deslize normal trata do resto
+      e.preventDefault();
+      asked.current = true;
+      setOpen(true);
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
+  // depois de abrir, desliza até ao formulário (o mesmo deslize suave das outras âncoras) e põe o cursor no nome
+  useEffect(() => {
+    if (!open || !asked.current) return;
+    asked.current = false;
+    let t2: number | undefined;
+    window.dispatchEvent(new Event("resize")); // o deslize suave volta a medir a página, já com o formulário
+    // pequena espera: o deslize suave precisa de medir a página já com o formulário
+    const t1 = window.setTimeout(() => {
+      const el = document.getElementById("reservar");
+      if (!el) return;
+      // agora que o formulário existe, repetir o clique deixa o deslize normal (Lenis) tratar do resto
+      document.querySelector<HTMLAnchorElement>('a[href="#reservar"]')?.click();
+      t2 = window.setTimeout(() => el.querySelector<HTMLInputElement>('input[name="name"]')?.focus({ preventScroll: true }), 1100);
+    }, 500);
+    return () => { window.clearTimeout(t1); window.clearTimeout(t2); };
+  }, [open]);
 
   // a pessoa entra primeiro e as notificações sobem quando a secção aparece no ecrã
   useEffect(() => {
@@ -80,6 +113,7 @@ export function Lead() {
         </div>
       </section>
 
+      {open && (
       <section id="reservar" className="wl-form-sec" aria-labelledby="wl-form-title">
         <div className="wl-form-card">
           {status === "ok" ? (
@@ -149,6 +183,7 @@ export function Lead() {
           )}
         </div>
       </section>
+      )}
     </>
   );
 }

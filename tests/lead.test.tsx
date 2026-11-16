@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../src/App";
 import { normalizePhone, validateWaitlist } from "../src/lib/waitlist";
@@ -32,18 +32,41 @@ describe("validação da lista de espera", () => {
 describe("secção Quero um agente de WhatsApp", () => {
   beforeEach(() => { localStorage.clear(); vi.restoreAllMocks(); });
 
-  it("mostra o título, as notificações e o formulário", () => {
+  const openForm = async () => userEvent.click(screen.getByRole("link", { name: "Quero um agente de WhatsApp" }));
+
+  it("esconde o formulário e abre-o ao pedir um agente", async () => {
+    render(<App lang="pt" />);
+    expect(screen.queryByLabelText("Nome")).toBeNull();
+    await openForm();
+    expect(await screen.findByLabelText("Nome")).toBeInTheDocument();
+  });
+
+  it("os botões de WhatsApp do menu e dos setores apontam para o pedido de agente", async () => {
+    render(<App lang="pt" />);
+    const nav = screen.getByRole("banner");
+    expect(within(nav).getAllByRole("link", { name: "Falar no WhatsApp" })[0]).toHaveAttribute("href", "#reservar");
+    await userEvent.click(within(nav).getAllByRole("link", { name: "Falar no WhatsApp" })[0]);
+    expect(await screen.findByLabelText("Nome")).toBeInTheDocument();
+  });
+
+  it("o rodapé tem o crédito e o Instagram", () => {
+    render(<App lang="pt" />);
+    expect(screen.getByRole("link", { name: "by Angel Amaro" })).toHaveAttribute("href", expect.stringContaining("instagram.com/angel9amaro"));
+    expect(screen.queryByText(/Unsplash/)).toBeNull();
+  });
+
+  it("mostra o título e o botão", () => {
     render(<App lang="pt" />);
     expect(screen.getByRole("heading", { level: 2, name: "Nunca mais perca um cliente no WhatsApp." })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Quero um agente de WhatsApp" })).toHaveAttribute("href", "#reservar");
     expect(screen.queryByText(/lista de espera/i)).toBeNull();
-    expect(screen.getByLabelText("Nome")).toBeInTheDocument();
   });
 
   it("mostra erro quando falta o nome e não envia", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
     render(<App lang="pt" />);
+    await openForm();
     await userEvent.click(screen.getByRole("button", { name: "Quero o meu agente" }));
     expect(await screen.findByText("Escreva o seu nome.")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
@@ -53,7 +76,8 @@ describe("secção Quero um agente de WhatsApp", () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
     render(<App lang="pt" />);
-    await userEvent.type(screen.getByLabelText("Nome"), "Ana Silva");
+    await openForm();
+    await userEvent.type(await screen.findByLabelText("Nome"), "Ana Silva");
     await userEvent.type(screen.getByLabelText("WhatsApp"), "923456789");
     await userEvent.selectOptions(screen.getByLabelText("Tipo de negócio"), "beleza");
     await userEvent.click(screen.getByRole("checkbox"));
@@ -65,7 +89,8 @@ describe("secção Quero um agente de WhatsApp", () => {
   it("mostra uma mensagem quando o servidor falha", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
     render(<App lang="pt" />);
-    await userEvent.type(screen.getByLabelText("Nome"), "Ana Silva");
+    await openForm();
+    await userEvent.type(await screen.findByLabelText("Nome"), "Ana Silva");
     await userEvent.type(screen.getByLabelText("WhatsApp"), "923456789");
     await userEvent.selectOptions(screen.getByLabelText("Tipo de negócio"), "beleza");
     await userEvent.click(screen.getByRole("checkbox"));

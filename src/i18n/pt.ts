@@ -168,7 +168,6 @@ export const pt = {
   },
   footer: {
     home: "Início",
-    photos: "Fotos: Unsplash e Pexels",
     tagline: "Inteligência artificial e automação, feitas em Angola.",
     nav: "Navegação",
     services: "Serviços",

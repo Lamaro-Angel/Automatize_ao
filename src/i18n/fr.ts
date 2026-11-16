@@ -170,7 +170,6 @@ export const fr: Dict = {
   },
   footer: {
     home: "Accueil",
-    photos: "Photos : Unsplash et Pexels",
     tagline: "Intelligence artificielle et automatisation, faites en Angola.",
     nav: "Navigation",
     services: "Services",

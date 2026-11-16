@@ -1,6 +1,5 @@
 import { useRef, useState, type KeyboardEvent } from "react";
 import { useI18n } from "../i18n";
-import { whatsappLink } from "../config";
 import { Img } from "./Img";
 import { Icon } from "./icons";
 
@@ -93,7 +92,7 @@ export function Sectors() {
                 <li key={task}><Icon name="check" size={20} />{task}</li>
               ))}
             </ul>
-            <a className="btn btn-primary" href={whatsappLink(s.waMessage.replace("{setor}", it.name))} target="_blank" rel="noopener">
+            <a className="btn btn-primary" href="#reservar">
               {s.cta} <Icon name="arrow" size={18} />
             </a>
           </div>
