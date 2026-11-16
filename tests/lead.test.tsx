@@ -29,21 +29,22 @@ describe("validação da lista de espera", () => {
   });
 });
 
-describe("página da lista de espera", () => {
+describe("secção Quero um agente de WhatsApp", () => {
   beforeEach(() => { localStorage.clear(); vi.restoreAllMocks(); });
 
   it("mostra o título, as notificações e o formulário", () => {
-    render(<App lang="pt" page="waitlist" />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Seja dos primeiros a ter um agente de IA no WhatsApp");
-    expect(screen.getByRole("link", { name: "Entrar na lista de espera" })).toHaveAttribute("href", "#reservar");
+    render(<App lang="pt" />);
+    expect(screen.getByRole("heading", { level: 2, name: "Nunca mais perca um cliente no WhatsApp." })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Quero um agente de WhatsApp" })).toHaveAttribute("href", "#reservar");
+    expect(screen.queryByText(/lista de espera/i)).toBeNull();
     expect(screen.getByLabelText("Nome")).toBeInTheDocument();
   });
 
   it("mostra erro quando falta o nome e não envia", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);
-    render(<App lang="pt" page="waitlist" />);
-    await userEvent.click(screen.getByRole("button", { name: "Entrar na lista" }));
+    render(<App lang="pt" />);
+    await userEvent.click(screen.getByRole("button", { name: "Quero o meu agente" }));
     expect(await screen.findByText("Escreva o seu nome.")).toBeInTheDocument();
     expect(fetchMock).not.toHaveBeenCalled();
   });
@@ -51,24 +52,24 @@ describe("página da lista de espera", () => {
   it("envia os dados e mostra a confirmação", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
-    render(<App lang="pt" page="waitlist" />);
+    render(<App lang="pt" />);
     await userEvent.type(screen.getByLabelText("Nome"), "Ana Silva");
     await userEvent.type(screen.getByLabelText("WhatsApp"), "923456789");
     await userEvent.selectOptions(screen.getByLabelText("Tipo de negócio"), "beleza");
     await userEvent.click(screen.getByRole("checkbox"));
-    await userEvent.click(screen.getByRole("button", { name: "Entrar na lista" }));
-    expect(await screen.findByText("Está na lista!")).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Quero o meu agente" }));
+    expect(await screen.findByText("Recebemos o seu pedido!")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledWith("/api/waitlist", expect.objectContaining({ method: "POST" }));
   });
 
   it("mostra uma mensagem quando o servidor falha", async () => {
     vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false }));
-    render(<App lang="pt" page="waitlist" />);
+    render(<App lang="pt" />);
     await userEvent.type(screen.getByLabelText("Nome"), "Ana Silva");
     await userEvent.type(screen.getByLabelText("WhatsApp"), "923456789");
     await userEvent.selectOptions(screen.getByLabelText("Tipo de negócio"), "beleza");
     await userEvent.click(screen.getByRole("checkbox"));
-    await userEvent.click(screen.getByRole("button", { name: "Entrar na lista" }));
+    await userEvent.click(screen.getByRole("button", { name: "Quero o meu agente" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível enviar agora");
   });
 });

@@ -1,16 +1,28 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { validateWaitlist, type WaitlistField } from "../lib/waitlist";
-import { Img } from "./Img";
 import { Icon } from "./icons";
 
 type Status = "idle" | "sending" | "ok" | "error";
 
-/** Página da lista de espera: pessoa, notificações que sobem e formulário. */
-export function Waitlist() {
+/** Secção "Quero um agente de WhatsApp": continua os Setores com pessoa, notificações e formulário. */
+export function Lead() {
   const { t, lang } = useI18n();
-  const w = t.waitlist;
+  const w = t.lead;
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(false);
+
+  // a pessoa entra primeiro e as notificações sobem quando a secção aparece no ecrã
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || !("IntersectionObserver" in window)) { setShown(true); return; }
+    const io = new IntersectionObserver((ents) => {
+      if (ents.some((e) => e.isIntersecting)) { setShown(true); io.disconnect(); }
+    }, { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   const f = w.form;
   const [v, setV] = useState({ name: "", phone: "", email: "", business: "", consent: false, website: "" });
   const [errors, setErrors] = useState<Partial<Record<WaitlistField, boolean>>>({});
@@ -44,7 +56,7 @@ export function Waitlist() {
 
   return (
     <>
-      <section id="topo" className="wl-hero" aria-labelledby="wl-title">
+      <section id="agente" className="wl-hero" aria-labelledby="wl-title">
         <div className="wl-bg" aria-hidden="true">
           <span className="b1"><Icon name="chat" size={150} /></span>
           <span className="b2"><Icon name="calendar" size={130} /></span>
@@ -53,18 +65,18 @@ export function Waitlist() {
         </div>
         <div className="wrap wl-copy">
           <p className="eyebrow">{w.eyebrow}</p>
-          <h1 id="wl-title" className="wl-title">{w.title}</h1>
+          <h2 id="wl-title" className="wl-title">{w.title}</h2>
           <p className="wl-text">{w.text}</p>
           <a className="btn btn-lg wl-cta" href="#reservar">{w.cta}</a>
         </div>
 
-        <div className="wl-stage">
+        <div ref={stageRef} className={`wl-stage${shown ? " in" : ""}`}>
           <div className="wl-circle" aria-hidden="true" />
           <div className="wl-person">
-            <Img name="hero-mulher-amarelo" alt="" sizes="(max-width: 720px) 80vw, 380px" eager />
+            <img src="/img/agente-mulher-verde-520.webp" srcSet="/img/agente-mulher-verde-400.webp 400w, /img/agente-mulher-verde-520.webp 520w" sizes="(max-width: 560px) 62vw, 330px" width={520} height={1090} alt="" loading="lazy" decoding="async" />
           </div>
           {w.cards.map((c, i) => (
-            <div key={c.key} className={`wl-card c${i + 1}`} style={{ ["--d" as string]: `${1.1 + i * 0.85}s` }} aria-hidden="true">
+            <div key={c.key} className={`wl-card c${i + 1}`} style={{ ["--d" as string]: `${0.9 + i * 0.6}s` }} aria-hidden="true">
               <span className="wl-ic"><Icon name={c.key} size={20} /></span>
               <div>
                 <strong>{c.title}</strong>
@@ -81,12 +93,12 @@ export function Waitlist() {
           {status === "ok" ? (
             <div className="wl-ok" role="status">
               <Icon name="check" size={56} />
-              <h2>{f.okTitle}</h2>
+              <h3>{f.okTitle}</h3>
               <p>{f.okText}</p>
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate>
-              <h2 id="wl-form-title">{f.title}</h2>
+              <h3 id="wl-form-title">{f.title}</h3>
               <p className="wl-form-text">{f.text}</p>
 
               <label className="wl-field">

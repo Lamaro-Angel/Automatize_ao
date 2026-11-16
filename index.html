@@ -27,8 +27,7 @@
       (function () {
         var d = document.documentElement;
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var wl = location.pathname.replace(/\/+$/, "") === "/lista-de-espera";
-        if (!reduce && !wl) {
+        if (!reduce) {
           d.classList.add("preanim");
           setTimeout(function () { d.classList.remove("preanim"); }, 4500);
         }
@@ -44,7 +43,7 @@
         var seen = false;
         try { seen = sessionStorage.getItem("automatize.intro") === "1"; } catch (e) {}
         var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (seen || reduce || location.pathname.replace(/\/+$/, "") === "/lista-de-espera") document.getElementById("intro").className = "skip";
+        if (seen || reduce) document.getElementById("intro").className = "skip";
       })();
     </script>
     <div id="root"></div>

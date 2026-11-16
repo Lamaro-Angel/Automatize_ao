@@ -29,8 +29,7 @@ export function I18nProvider({ children, initial }: { children: ReactNode; initi
   }, []);
   useEffect(() => {
     document.documentElement.lang = lang === "pt" ? "pt-AO" : lang;
-    const onWaitlist = window.location.pathname.replace(/\/+$/, "") === "/lista-de-espera";
-    document.title = onWaitlist ? dictionaries[lang].waitlist.meta : dictionaries[lang].meta.title;
+    document.title = dictionaries[lang].meta.title;
     window.dispatchEvent(new Event("automatize:lang"));
   }, [lang]);
   const value = useMemo(() => ({ lang, t: dictionaries[lang], setLang }), [lang, setLang]);

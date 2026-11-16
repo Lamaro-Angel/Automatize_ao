@@ -28,7 +28,8 @@ describe("página", () => {
 
   it("o botão de WhatsApp aponta para o contacto quando não há número configurado", () => {
     render(<App lang="pt" full />);
-    const links = screen.getAllByRole("link", { name: /WhatsApp/i });
+    // o botão da secção "Quero um agente de WhatsApp" leva ao formulário, não ao contacto
+    const links = screen.getAllByRole("link", { name: /WhatsApp/i }).filter((a) => a.getAttribute("href") !== "#reservar");
     expect(links.length).toBeGreaterThan(0);
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });

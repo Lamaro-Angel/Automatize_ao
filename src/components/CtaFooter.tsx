@@ -25,7 +25,7 @@ export function Cta() {
   );
 }
 
-export function Footer({ page = "home" }: { page?: "home" | "waitlist" }) {
+export function Footer() {
   const { t } = useI18n();
   const full = useFullSite();
   return (
@@ -38,13 +38,7 @@ export function Footer({ page = "home" }: { page?: "home" | "waitlist" }) {
         <div>
           <h4>{t.footer.nav}</h4>
           <ul>
-            {page === "waitlist" ? (
-              <>
-                <li><a href="/">{t.footer.home}</a></li>
-                <li><a href="/#setores">{t.nav.sectors}</a></li>
-                <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
-              </>
-            ) : full ? (
+            {full ? (
               <>
                 <li><a href="#servicos">{t.nav.services}</a></li>
                 <li><a href="#setores">{t.nav.sectors}</a></li>
@@ -56,7 +50,6 @@ export function Footer({ page = "home" }: { page?: "home" | "waitlist" }) {
               <>
                 <li><a href="#topo">{t.footer.home}</a></li>
                 <li><a href="#setores">{t.nav.sectors}</a></li>
-                <li><a href="/lista-de-espera">{t.nav.waitlist}</a></li>
                 <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
               </>
             )}

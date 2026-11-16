@@ -19,3 +19,4 @@ Todas as fotos vêm do [Unsplash](https://unsplash.com) com a Licença Unsplash 
 | setor-ensino | UK Black Tech | https://unsplash.com/photos/dfmsZyFVi_I |
 | setor-oficinas | Aliyu Jooney (Pexels, licença Pexels) | https://www.pexels.com/photo/31928799/ |
 | setor-comercio | Emmanuel Black | https://unsplash.com/photos/ISqiFCd8WLc |
+| agente-mulher-verde | Imagem gerada com IA no Figma (fundo removido localmente), 16/11/2026 | - |

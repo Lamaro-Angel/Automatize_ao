@@ -43,7 +43,7 @@ function LangMenu() {
   );
 }
 
-export function Nav({ page = "home" }: { page?: "home" | "waitlist" }) {
+export function Nav() {
   const { t } = useI18n();
   const full = useFullSite();
   const [open, setOpen] = useState(false);
@@ -61,9 +61,7 @@ export function Nav({ page = "home" }: { page?: "home" | "waitlist" }) {
     return () => document.body.classList.remove("menu-open");
   }, [open]);
 
-  const links = page === "waitlist"
-    ? [{ href: "/", label: t.nav.home }]
-    : full
+  const links = full
     ? [
         { href: "#servicos", label: t.nav.services },
         { href: "#setores", label: t.nav.sectors },
@@ -72,12 +70,11 @@ export function Nav({ page = "home" }: { page?: "home" | "waitlist" }) {
         { href: "#faq", label: t.nav.faq },
       ]
     : [{ href: "#setores", label: t.nav.sectors }];
-  if (page === "home") links.push({ href: "/lista-de-espera", label: t.nav.waitlist });
 
   return (
     <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>
       <nav className="nav" aria-label="Principal">
-        <a href={page === "waitlist" ? "/" : "#topo"} className="brand" aria-label="Automatize">
+        <a href="#topo" className="brand" aria-label="Automatize">
           <img src="/brand/automatize-horizontal-verde.svg" alt="Automatize" width="164" height="40" />
         </a>
         <ul className="nav-links">
