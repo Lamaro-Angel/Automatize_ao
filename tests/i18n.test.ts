@@ -32,9 +32,9 @@ describe("detectLang", () => {
   it("usa o idioma guardado quando é válido", () => {
     expect(detectLang("fr", "en-US")).toBe("fr");
   });
-  it("usa o idioma do navegador quando não há nada guardado", () => {
-    expect(detectLang(null, "en-GB")).toBe("en");
-    expect(detectLang(null, "fr-FR")).toBe("fr");
+  it("usa sempre o português (de Angola) quando não há nada guardado, seja qual for o navegador", () => {
+    expect(detectLang(null, "en-GB")).toBe("pt");
+    expect(detectLang(null, "fr-FR")).toBe("pt");
   });
   it("volta ao português para idiomas não suportados ou valores inválidos", () => {
     expect(detectLang("xx", "de-DE")).toBe("pt");
