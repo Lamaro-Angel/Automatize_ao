@@ -50,7 +50,7 @@ export function Footer() {
               <>
                 <li><a href="#topo">{t.footer.home}</a></li>
                 <li><a href="#setores">{t.nav.sectors}</a></li>
-                <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
+                <li><a href="#reservar">{t.nav.cta}</a></li>
               </>
             )}
           </ul>
@@ -62,7 +62,7 @@ export function Footer() {
       </div>
       <div className="wrap footer-base">
         <span>© {new Date().getFullYear()} Automatize. {t.footer.rights}</span>
-        <span>{t.footer.photos} · {t.footer.country}</span>
+        <span><a href="https://www.instagram.com/angel9amaro" target="_blank" rel="noopener">by Angel Amaro</a> · {t.footer.country}</span>
       </div>
     </footer>
   );

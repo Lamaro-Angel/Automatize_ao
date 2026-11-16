@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
-import { whatsappLink } from "../config";
 import { useFullSite } from "../siteMode";
 
 const LANG_NAMES: Record<string, string> = { pt: "Português", en: "English", fr: "Français" };
@@ -84,7 +83,7 @@ export function Nav() {
         </ul>
         <div className="nav-right">
           <LangMenu />
-          <a className="btn btn-accent nav-cta" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">
+          <a className="btn btn-accent nav-cta" href="#reservar">
             {t.nav.cta}
           </a>
           <button
@@ -103,7 +102,7 @@ export function Nav() {
         {links.map((l) => (
           <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
         ))}
-        <a className="btn btn-accent" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
+        <a className="btn btn-accent" href="#reservar" onClick={() => setOpen(false)}>
           {t.nav.cta}
         </a>
       </div>
