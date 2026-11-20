@@ -20,7 +20,7 @@ Todas as fotos vêm do [Unsplash](https://unsplash.com) com a Licença Unsplash 
 | loja-pagamento | Ali Mkumbwa | https://unsplash.com/photos/H1KbBGUs4bM |
 | profissional-portatil | Daniel Thomas | https://unsplash.com/photos/HA-0i0E7sq4 |
 | cliente-sorriso | Hassan Kibwana | https://unsplash.com/photos/pkrVTwflG-E |
-| setor-saude | Nappy | https://unsplash.com/photos/DbCfSrTnflA |
+| setor-saude | Ato Aikins | https://unsplash.com/photos/TPT4pevJEmQ |
 | setor-beleza | Land O'Lakes, Inc. | https://unsplash.com/photos/UnSFmJCCrW0 |
 | setor-restauracao | Ophélie Bonavita | https://unsplash.com/photos/IoQr7epXYTo |
 | setor-ensino | UK Black Tech | https://unsplash.com/photos/dfmsZyFVi_I |
