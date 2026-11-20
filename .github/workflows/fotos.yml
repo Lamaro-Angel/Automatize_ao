@@ -1,0 +1,27 @@
+name: Descarregar fotos candidatas
+on:
+  push:
+    branches: [fotos-candidatas]
+    paths: [tmp-fotos/lista.txt]
+permissions:
+  contents: write
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descarregar do Unsplash
+        run: |
+          mkdir -p tmp-fotos/orig
+          while read -r name id; do
+            [ -z "$id" ] && continue
+            curl -sSL --fail -o "tmp-fotos/orig/$name.jpg" "https://unsplash.com/photos/$id/download?force=true&w=1800" || echo "falhou $name $id"
+          done < tmp-fotos/lista.txt
+          ls -la tmp-fotos/orig
+      - name: Guardar no ramo
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add tmp-fotos/orig
+          git commit -m "Fotos candidatas descarregadas" || echo "nada a guardar"
+          git push
