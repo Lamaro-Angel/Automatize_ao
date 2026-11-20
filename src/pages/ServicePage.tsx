@@ -2,7 +2,8 @@ import { useState } from "react";
 import { useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { Link } from "../router";
-import { ChatSim } from "../components/ChatSim";
+import { Img } from "../components/Img";
+import { SERVICE_IMAGES } from "../serviceImages";
 import { ServiceIcon } from "../components/serviceIcons";
 import { Icon } from "../components/icons";
 import { Cta } from "../components/CtaFooter";
@@ -29,7 +30,7 @@ function MiniFaq({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function ServicePage({ slug }: { slug: string }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const u = t.pages.ui;
   const s = t.pages.services.find((x) => x.slug === slug);
 
@@ -47,6 +48,8 @@ export function ServicePage({ slug }: { slug: string }) {
 
   const soon = s.status === "production";
   const others = t.pages.services.filter((x) => x.slug !== s.slug);
+  const pic = SERVICE_IMAGES[s.slug];
+  const hasPlans = !!s.plans?.length;
 
   return (
     <>
@@ -71,12 +74,17 @@ export function ServicePage({ slug }: { slug: string }) {
             )}
             <div className="actions">
               <a className="btn btn-accent btn-lg" href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">{u.detail.cta}</a>
-              <a className="btn btn-ghost btn-lg" href="#precos">{u.detail.seePrices}</a>
+              {hasPlans
+                ? <a className="btn btn-ghost btn-lg" href="#precos">{u.detail.seePrices}</a>
+                : <a className="btn btn-ghost btn-lg" href="#como-funciona">{u.detail.steps}</a>}
             </div>
           </div>
           <div className="page-visual">
-            {s.chat ? (
-              <ChatSim title={s.chat.title} status={s.chat.status} messages={s.chat.messages} />
+            {pic ? (
+              <figure className="page-photo">
+                <Img name={pic.img} alt={pic.alt[lang]} eager sizes="(max-width: 960px) 90vw, 480px" />
+                <span className="page-photo-badge" aria-hidden="true"><ServiceIcon slug={s.slug} size={26} /></span>
+              </figure>
             ) : (
               <div className="visual-icon" aria-hidden="true"><ServiceIcon slug={s.slug} size={96} /></div>
             )}
@@ -99,7 +107,7 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section className="section light alt steps-section" data-theme="light" aria-labelledby="steps-title">
+      <section id="como-funciona" className="section light alt steps-section" data-theme="light" aria-labelledby="steps-title">
         <div className="wrap">
           <h2 id="steps-title" className="h2 reveal">{u.detail.steps}</h2>
           <ol className="step-list">
@@ -114,23 +122,37 @@ export function ServicePage({ slug }: { slug: string }) {
         </div>
       </section>
 
-      <section id="precos" className="section light pricing-section" data-theme="light" aria-labelledby="plans-title">
-        <div className="wrap">
-          <h2 id="plans-title" className="h2 reveal">{u.detail.plans}</h2>
-          <p className="lead reveal">{u.detail.plansText}</p>
-          <div className="plans">
-            {s.plans.map((p) => (
-              <article key={p.name} className={`plan reveal ${p.highlight ? "highlight" : ""}`}>
-                <h3>{p.name}</h3>
-                <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{p.unit}</small>}</p>
-                <ul>{p.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
-                <a className={`btn ${p.highlight ? "btn-accent" : "btn-primary"}`} href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
-              </article>
-            ))}
+      {hasPlans ? (
+        <section id="precos" className="section light pricing-section" data-theme="light" aria-labelledby="plans-title">
+          <div className="wrap">
+            <h2 id="plans-title" className="h2 reveal">{u.detail.plans}</h2>
+            <p className="lead reveal">{u.detail.plansText}</p>
+            <div className="plans">
+              {s.plans!.map((p) => (
+                <article key={p.name} className={`plan reveal ${p.highlight ? "highlight" : ""}`}>
+                  <h3>{p.name}</h3>
+                  <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{p.unit}</small>}</p>
+                  <ul>{p.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
+                  <a className={`btn ${p.highlight ? "btn-accent" : "btn-primary"}`} href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
+                </article>
+              ))}
+            </div>
+            <p className="price-note">{u.priceNote}</p>
           </div>
-          <p className="price-note">{u.priceNote}</p>
-        </div>
-      </section>
+        </section>
+      ) : (
+        <section id="proposta" className="section light" data-theme="light" aria-labelledby="quote-title">
+          <div className="wrap">
+            <div className="quote-box reveal">
+              <div>
+                <h2 id="quote-title" className="h2">{u.detail.quoteTitle}</h2>
+                <p className="lead">{u.detail.quoteText}</p>
+              </div>
+              <a className="btn btn-accent btn-lg" href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="section light alt" data-theme="light" aria-labelledby="sfaq-title">
         <div className="wrap faq-grid">

@@ -61,7 +61,7 @@ export function initAnimations() {
   tl.add(revealPage, heroAt)
     .from(".hero-title .line-in", { yPercent: 115, duration: 1.1, stagger: 0.08 }, "<")
     .from(".hero-fade", { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, "<0.25")
-    .from(".hero-phone", { opacity: 0, y: 40, duration: 1.2, ease: "power2.out" }, "<0.2")
+    .from(".hero-visual", { opacity: 0, y: 40, duration: 1.2, ease: "power2.out" }, "<0.2")
     .from(".trust li", { y: 30, opacity: 0, duration: 0.9, stagger: 0.1 }, "<0.1");
 
   const mm = gsap.matchMedia();

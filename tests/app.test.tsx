@@ -1,5 +1,5 @@
-import { describe, expect, it, beforeEach } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { describe, expect, it, beforeEach, vi } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import App from "../src/App";
 
@@ -34,22 +34,27 @@ describe("página", () => {
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
-  it("o topo tem a conversa simulada de WhatsApp (sem vídeo) e os selos de confiança", () => {
+  it("o topo tem uma foto (sem telemóvel simulado) e os selos de confiança", () => {
     const { container } = render(<App lang="pt" />);
     expect(container.querySelector("video")).toBeNull();
-    expect(container.querySelector(".hero .psim")).not.toBeNull();
-    expect(screen.getByRole("img", { name: /Clínica Sol/ })).toBeInTheDocument();
+    expect(container.querySelector(".hero .psim")).toBeNull();
+    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/img/mercado-vendedora-1200.webp");
     expect(container.querySelectorAll(".trust li")).toHaveLength(3);
     expect(container.querySelectorAll(".checks li")).toHaveLength(3);
   });
 
-  it("a página inicial lista os 6 serviços, cada um com a sua página e preço provisório", () => {
+  it("a página inicial lista os 6 serviços com foto, e só o WhatsApp tem preço", () => {
     const { container } = render(<App lang="pt" />);
     const cards = container.querySelectorAll<HTMLAnchorElement>(".services-grid .service");
     expect(cards).toHaveLength(6);
     expect(cards[0]).toHaveAttribute("href", "/servicos/whatsapp");
     expect(cards[0]).toHaveTextContent("Principal produto");
     expect(cards[0]).toHaveTextContent("35.000 Kz");
+    cards.forEach((c) => expect(c.querySelector(".service-img img")).not.toBeNull());
+    Array.from(cards).slice(1).forEach((c) => {
+      expect(c).not.toHaveTextContent("Kz");
+      expect(c).toHaveTextContent("Orçamento à medida");
+    });
     expect(screen.getAllByText("Em produção")).toHaveLength(3);
   });
 
@@ -93,19 +98,34 @@ describe("página", () => {
   it("o menu leva às páginas Serviços e Como funciona e aos setores e perguntas", () => {
     render(<App lang="pt" />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(nav).getByRole("link", { name: "Serviços" })).toHaveAttribute("href", "/servicos");
+    expect(within(nav).getByRole("button", { name: "Serviços" })).toHaveAttribute("aria-expanded", "false");
     expect(within(nav).getByRole("link", { name: "Como funciona" })).toHaveAttribute("href", "/como-funciona");
     expect(within(nav).getByRole("link", { name: "Setores" })).toHaveAttribute("href", "/#setores");
     expect(within(nav).getByRole("link", { name: "Perguntas" })).toHaveAttribute("href", "/#faq");
   });
 
-  it("clicar num serviço abre a página de detalhes com preços provisórios", async () => {
+  it("o botão Serviços tem seta e mostra todos os serviços", async () => {
+    render(<App lang="pt" />);
+    const nav = screen.getByRole("navigation", { name: "Principal" });
+    const btn = within(nav).getByRole("button", { name: "Serviços" });
+    expect(btn.querySelector(".chev")).not.toBeNull();
+    await userEvent.click(btn);
+    expect(btn).toHaveAttribute("aria-expanded", "true");
+    const panel = document.getElementById("menu-servicos")!;
+    expect(within(panel).getAllByRole("link")).toHaveLength(7);
+    expect(within(panel).getByRole("link", { name: /Agentes de voz/ })).toHaveAttribute("href", "/servicos/agentes-de-voz");
+    expect(within(panel).getByRole("link", { name: /Ver todos os serviços/ })).toHaveAttribute("href", "/servicos");
+  });
+
+  it("clicar num serviço abre a página de detalhes, sem preços fora do WhatsApp", async () => {
     const { container } = render(<App lang="pt" path="/servicos" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Escolha o serviço");
     await userEvent.click(container.querySelector('.services-grid a[href="/servicos/agentes-de-voz"]')!);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Agentes de voz");
     expect(screen.getByRole("note")).toHaveTextContent("Este serviço está em produção.");
-    expect(screen.getByText("90.000 Kz")).toBeInTheDocument();
+    expect(screen.queryByText(/Kz/)).toBeNull();
+    expect(screen.getByRole("heading", { name: "Orçamento à medida, sem compromisso." })).toBeInTheDocument();
+    expect(document.querySelector(".page-photo img")).toHaveAttribute("src", "/img/empresa-escritorio-1200.webp");
     expect(screen.getByText(/Marina Manuel · Margarida Matias/)).toBeInTheDocument();
   });
 
@@ -120,6 +140,31 @@ describe("página", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Do primeiro contacto ao lembrete");
     expect(container.querySelectorAll(".timeline-step")).toHaveLength(4);
     expect(container.querySelector(".psim")).not.toBeNull();
+  });
+
+  it("na simulação, o visitante escolhe o negócio e conversa com o agente", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<App lang="pt" path="/como-funciona" />);
+    const chat = document.querySelector(".idemo-body") as HTMLElement;
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    expect(chat).toHaveTextContent("assistente da Clínica Sol");
+    await user.click(screen.getByRole("button", { name: "Beleza" }));
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    expect(chat).toHaveTextContent("Salão Kianda");
+    await user.click(screen.getByRole("button", { name: "Quero fazer tranças" }));
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    expect(chat).toHaveTextContent("As tranças levam cerca de 4 horas");
+    await user.click(screen.getByRole("button", { name: "Amanhã à tarde" }));
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    await user.click(screen.getByRole("button", { name: "Com a Joana" }));
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    expect(chat).toHaveTextContent("Reservado com a Joana!");
+    expect(screen.getByRole("link", { name: "Quero isto no meu negócio" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Recomeçar" }));
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    expect(chat).not.toHaveTextContent("Reservado com a Joana!");
+    vi.useRealTimers();
   });
 
   it("um endereço desconhecido mostra a página de não encontrado", () => {

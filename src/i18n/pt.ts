@@ -16,6 +16,7 @@ export const pt = {
     language: "Idioma",
   },
   hero: {
+    imageAlt: "Vendedora sorridente na sua banca, a ver as mensagens dos clientes no telemóvel",
     eyebrow: "Inteligência artificial e automação",
     title: ["O seu negócio atende,", "agenda e lembra.", "Sozinho."],
     text: "A Automatize automatiza o atendimento, as vendas e a gestão do seu negócio: agentes de IA no WhatsApp (o nosso principal produto), agentes de voz, assistente pessoal, sites e aplicações web.",

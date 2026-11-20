@@ -2,6 +2,63 @@ import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { Link, useRouter } from "../router";
+import { SERVICE_IMAGES } from "../serviceImages";
+
+const Chevron = () => (
+  <svg className="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+);
+
+/** "Serviços" com seta: abre a lista de todos os serviços, cada um com a sua foto. */
+function ServicesMenu({ active }: { active: boolean }) {
+  const { t } = useI18n();
+  const { path } = useRouter();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLLIElement>(null);
+  const closeT = useRef<ReturnType<typeof setTimeout>>();
+
+  useEffect(() => { setOpen(false); }, [path]);
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    document.addEventListener("mousedown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("mousedown", onDown); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+
+  const byHover = useRef(false);
+  const hoverOpen = () => { clearTimeout(closeT.current); if (!open) byHover.current = true; setOpen(true); };
+  // Um clique logo a seguir ao passar o rato não fecha o menu que acabou de abrir.
+  const onClick = () => { if (byHover.current) { byHover.current = false; setOpen(true); } else setOpen((o) => !o); };
+  const hoverClose = () => { byHover.current = false; closeT.current = setTimeout(() => setOpen(false), 180); };
+
+  return (
+    <li className="nav-drop" ref={box} onMouseEnter={hoverOpen} onMouseLeave={hoverClose}>
+      <button type="button" className={`nav-drop-btn ${active ? "is-active" : ""}`} aria-expanded={open} aria-controls="menu-servicos" onClick={onClick}>
+        {t.nav.services} <Chevron />
+      </button>
+      <div id="menu-servicos" className={`nav-panel ${open ? "open" : ""}`} hidden={!open}>
+        <ul>
+          {t.pages.services.map((sv) => {
+            const pic = SERVICE_IMAGES[sv.slug];
+            return (
+              <li key={sv.slug}>
+                <Link to={`/servicos/${sv.slug}`} className="nav-svc">
+                  {pic && <img src={`/img/${pic.img}-640.webp`} alt="" width="64" height="64" loading="lazy" decoding="async" />}
+                  <span>
+                    <strong>{sv.name}</strong>
+                    <small>{sv.tagline}</small>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+        <Link to="/servicos" className="nav-panel-all">{t.pages.ui.detail.back} →</Link>
+      </div>
+    </li>
+  );
+}
 
 const LANG_NAMES: Record<string, string> = { pt: "Português", en: "English", fr: "Français" };
 
@@ -63,6 +120,7 @@ export function Nav() {
   const { t } = useI18n();
   const { path } = useRouter();
   const [open, setOpen] = useState(false);
+  const [svcOpen, setSvcOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -93,9 +151,9 @@ export function Nav() {
           <img src="/brand/automatize-horizontal-verde.svg" alt="Automatize" width="164" height="40" />
         </Link>
         <ul className="nav-links">
-          {links.map((l) => (
-            <li key={l.to}><Link to={l.to} aria-current={isActive(l.to) ? "page" : undefined}>{l.label}</Link></li>
-          ))}
+          {links.map((l) => l.to === "/servicos"
+            ? <ServicesMenu key={l.to} active={isActive(l.to)} />
+            : <li key={l.to}><Link to={l.to} aria-current={isActive(l.to) ? "page" : undefined}>{l.label}</Link></li>)}
         </ul>
         <div className="nav-right">
           <LangMenu />
@@ -115,7 +173,19 @@ export function Nav() {
         </div>
       </nav>
       <div id="menu-mobile" className={`menu-mobile ${open ? "open" : ""}`} hidden={!open}>
-        {links.map((l) => (
+        {links.map((l) => l.to === "/servicos" ? (
+          <div key={l.to} className={`menu-svc ${svcOpen ? "open" : ""}`}>
+            <button type="button" className="menu-svc-btn" aria-expanded={svcOpen} aria-controls="menu-svc-list" onClick={() => setSvcOpen((o) => !o)}>
+              {l.label} <Chevron />
+            </button>
+            <div id="menu-svc-list" className="menu-svc-list" hidden={!svcOpen}>
+              {t.pages.services.map((sv) => (
+                <Link key={sv.slug} to={`/servicos/${sv.slug}`} onClick={() => setOpen(false)}>{sv.name}</Link>
+              ))}
+              <Link to="/servicos" className="menu-svc-all" onClick={() => setOpen(false)}>{t.pages.ui.detail.back} →</Link>
+            </div>
+          </div>
+        ) : (
           <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
         <a className="btn btn-accent" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener" onClick={() => setOpen(false)}>

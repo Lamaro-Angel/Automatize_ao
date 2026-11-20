@@ -17,6 +17,7 @@ export const fr: Dict = {
     language: "Langue",
   },
   hero: {
+    imageAlt: "Vendeuse souriante à son étal, consultant les messages de ses clients sur son téléphone",
     eyebrow: "Intelligence artificielle et automatisation",
     title: ["Votre entreprise répond,", "planifie et rappelle.", "Toute seule."],
     text: "Automatize automatise le service client, les ventes et la gestion de votre entreprise : agents IA sur WhatsApp (notre produit principal), agents vocaux, assistant personnel, sites et applications web.",

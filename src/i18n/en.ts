@@ -17,6 +17,7 @@ export const en: Dict = {
     language: "Language",
   },
   hero: {
+    imageAlt: "Smiling vendor at her stall, checking customer messages on her phone",
     eyebrow: "Artificial intelligence and automation",
     title: ["Your business answers,", "books and reminds.", "On its own."],
     text: "Automatize automates your business's customer service, sales and management: WhatsApp AI agents (our main product), voice agents, a personal assistant, websites and web applications.",
