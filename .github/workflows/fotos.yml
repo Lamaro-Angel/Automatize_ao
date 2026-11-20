@@ -13,9 +13,14 @@ jobs:
       - name: Descarregar do Unsplash
         run: |
           mkdir -p tmp-fotos/orig
+          UA="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"
           while read -r name id; do
             [ -z "$id" ] && continue
-            curl -sSL --fail -o "tmp-fotos/orig/$name.jpg" "https://unsplash.com/photos/$id/download?force=true&w=1800" || echo "falhou $name $id"
+            html=$(curl -sSL -A "$UA" "https://unsplash.com/photos/$id" || true)
+            img=$(printf '%s' "$html" | grep -oE 'https://images\.unsplash\.com/photo-[A-Za-z0-9_-]+' | head -1)
+            if [ -z "$img" ]; then img=$(printf '%s' "$html" | grep -oE 'https://images\.unsplash\.com/[^"?]+' | head -1); fi
+            echo "$name $id -> $img"
+            [ -n "$img" ] && curl -sSL --fail -A "$UA" -o "tmp-fotos/orig/$name.jpg" "$img?w=1800&q=82&fm=jpg&fit=max" || echo "falhou $name $id"
           done < tmp-fotos/lista.txt
           ls -la tmp-fotos/orig
       - name: Guardar no ramo
