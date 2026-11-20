@@ -1,16 +1,17 @@
 import { useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { Link } from "../router";
-import { ChatSim } from "../components/ChatSim";
+import { InteractiveDemo } from "../components/InteractiveDemo";
+import { demoText } from "../i18n/demo";
 import { Icon } from "../components/icons";
 import { Cta } from "../components/CtaFooter";
 
 const STEP_ICONS = ["chat", "sparkle", "calendar", "bell"];
 
 export function HowPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const h = t.pages.ui.how;
-  const demo = t.pages.services[0].chat!;
+  const d = demoText[lang];
   return (
     <>
       <header className="page-hero" data-theme="dark">
@@ -39,14 +40,13 @@ export function HowPage() {
           </ol>
         </div>
       </section>
-      <section className="section light alt" data-theme="light" aria-labelledby="demo-title">
-        <div className="wrap how-demo">
-          <div>
-            <p className="eyebrow reveal">{h.demoEyebrow}</p>
-            <h2 id="demo-title" className="h2 reveal">{h.demoTitle}</h2>
-            <p className="lead reveal">{h.demoText}</p>
-          </div>
-          <div className="reveal"><ChatSim title={demo.title} status={demo.status} messages={demo.messages} /></div>
+      <section id="simulacao" className="section light alt" data-theme="light" aria-labelledby="demo-title">
+        <div className="wrap">
+          <InteractiveDemo intro={<>
+            <p className="eyebrow reveal">{d.eyebrow}</p>
+            <h2 id="demo-title" className="h2 reveal">{d.title}</h2>
+            <p className="lead reveal">{d.text}</p>
+          </>} />
         </div>
       </section>
       <section className="section light" data-theme="light" aria-labelledby="detail-title">

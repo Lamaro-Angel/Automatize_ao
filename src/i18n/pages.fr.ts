@@ -6,6 +6,7 @@ export const pagesFr: Pages = {
     production: "En production",
     from: "à partir de",
     details: "Voir les détails",
+    custom: "Devis sur mesure",
     flagship: "Produit principal",
     priceNote: "Prix provisoires, sous réserve de confirmation.",
     services: {
@@ -13,8 +14,9 @@ export const pagesFr: Pages = {
       title: "Choisissez un service et voyez les détails.",
       text: "WhatsApp est notre produit principal, mais Automatize fait plus : la voix, un assistant personnel, des sites, des applications et une API vocale pour d'autres entreprises.",
       pricingEyebrow: "Prix",
-      pricingTitle: "Des prix provisoires pour vous aider à planifier.",
-      pricingText: "Ces montants sont une première indication et peuvent changer avant le lancement officiel. Chaque devis est confirmé par écrit, sans engagement.",
+      pricingTitle: "Les prix de l'agent WhatsApp.",
+      pricingText: "Notre produit principal a des prix publiés. Montants provisoires, confirmés par écrit avant de commencer.",
+      othersNote: "Nos autres services font l'objet d'un devis sur mesure, après un échange sur votre activité.",
     },
     detail: {
       breadcrumbHome: "Accueil",
@@ -33,6 +35,8 @@ export const pagesFr: Pages = {
       notFoundTitle: "Nous n'avons pas trouvé cette page.",
       notFoundText: "Le service recherché a peut-être changé d'adresse. Voir tous les services.",
       back: "Voir tous les services",
+      quoteTitle: "Un devis sur mesure, sans engagement.",
+      quoteText: "Chaque projet est différent. Dites-nous ce dont vous avez besoin et nous vous envoyons une proposition claire, par écrit, sans engagement.",
     },
     how: {
       eyebrow: "Comment ça marche",
@@ -129,12 +133,6 @@ export const pagesFr: Pages = {
           { from: "out", text: "Entendu. Je viens d'envoyer la confirmation sur votre WhatsApp." },
         ],
       },
-      priceFrom: "90 000 Kz",
-      priceUnit: "par mois",
-      plans: [
-        { name: "Voix Essentiel", price: "90 000 Kz", unit: "par mois", features: ["1 numéro de téléphone", "Réponse et réservations", "Confirmation par WhatsApp"] },
-        { name: "Voix Professionnel", price: "150 000 Kz", unit: "par mois", features: ["Tout l'Essentiel", "Plusieurs voix au choix", "Enregistrements et résumés", "Passage à une personne"], highlight: true },
-      ],
       faq: [
         { q: "Quand sera-t-il disponible ?", a: "Il est en production. Vous pouvez déjà demander à être parmi les premiers à l'utiliser et nous vous prévenons dès qu'il est prêt." },
         { q: "Le client sait-il qu'il parle à une machine ?", a: "L'agent se présente comme l'assistant de votre entreprise. La voix est naturelle, mais nous ne faisons jamais semblant d'être une personne." },
@@ -168,12 +166,6 @@ export const pagesFr: Pages = {
           { from: "out", text: "C'est fait. Je vous préviens demain à 9 h 00." },
         ],
       },
-      priceFrom: "5 000 Kz",
-      priceUnit: "par mois",
-      plans: [
-        { name: "Personnel", price: "5 000 Kz", unit: "par mois", features: ["1 assistant au choix", "Agenda et rappels", "Conversation vocale"] },
-        { name: "Personnel Plus", price: "9 000 Kz", unit: "par mois", features: ["Jasper et Jasmin", "Notes et tâches", "Liaison avec votre agenda"], highlight: true },
-      ],
       faq: [
         { q: "Fonctionne-t-il sans internet ?", a: "Il a besoin d'internet pour discuter et répondre avec une voix naturelle." },
         { q: "Quand puis-je l'essayer ?", a: "Il est en production. Vous pouvez demander à être parmi les premiers à le tester." },
@@ -196,12 +188,6 @@ export const pagesFr: Pages = {
         { title: "Conception et création", text: "Nous vous montrons un aperçu à valider avant la publication." },
         { title: "Nous publions", text: "Le site est en ligne à votre adresse et nous suivons les premiers jours." },
       ],
-      priceFrom: "150 000 Kz",
-      priceUnit: "paiement unique",
-      plans: [
-        { name: "Site simple", price: "150 000 Kz", unit: "paiement unique", features: ["Jusqu'à 5 pages", "Adapté au mobile", "Bouton WhatsApp"] },
-        { name: "Site complet", price: "300 000 Kz", unit: "paiement unique", features: ["Jusqu'à 10 pages", "Plusieurs langues", "Formulaires et demandes", "Prêt pour Google"], highlight: true },
-      ],
       faq: [
         { q: "L'adresse du site est-elle incluse ?", a: "Nous vous aidons à choisir et enregistrer l'adresse. Le coût du domaine est facturé à part." },
         { q: "Puis-je modifier le texte plus tard ?", a: "Oui. Nous convenons avec vous de la façon la plus simple de le faire." },
@@ -223,12 +209,6 @@ export const pagesFr: Pages = {
         { title: "Analyse", text: "Nous voyons comment vous travaillez aujourd'hui et ce que vous aimeriez changer." },
         { title: "Construction par étapes", text: "Nous livrons en courtes étapes, pour que vous voyiez et testiez tôt." },
         { title: "Formation et suivi", text: "Nous formons votre équipe et restons disponibles après le lancement." },
-      ],
-      priceFrom: "450 000 Kz",
-      priceUnit: "par projet",
-      plans: [
-        { name: "Application de base", price: "450 000 Kz", unit: "par projet", features: ["Gestion des clients et réservations", "Accès par ordinateur et téléphone", "Formation de l'équipe"] },
-        { name: "Application sur mesure", price: "Sur demande", unit: "devis sur mesure", features: ["Fonctions propres à votre secteur", "Liaison avec WhatsApp et paiements", "Suivi continu"], highlight: true },
       ],
       faq: [
         { q: "Combien de temps cela prend-il ?", a: "Une application de base peut être prête en quelques semaines. Les projets plus grands sont découpés en étapes." },
@@ -262,12 +242,6 @@ export const pagesFr: Pages = {
           { from: "out", text: "Elle ouvre demain à 8 h 00. Voulez-vous que j'envoie l'adresse par message ?" },
         ],
       },
-      priceFrom: "20 000 Kz",
-      priceUnit: "par mois + usage",
-      plans: [
-        { name: "Développeur", price: "20 000 Kz", unit: "par mois + usage", features: ["Accès à l'API", "Documentation et exemples", "Assistance par message"] },
-        { name: "Entreprise", price: "Sur demande", unit: "devis sur mesure", features: ["Volume et prix sur mesure", "Voix personnalisées", "Assistance dédiée"], highlight: true },
-      ],
       faq: [
         { q: "Quand sera-t-elle disponible ?", a: "Elle est en production. Vous pouvez déjà demander à être parmi les premiers à y avoir accès." },
         { q: "Comment l'usage est-il payé ?", a: "Il y aura un abonnement mensuel et un coût d'usage, que nous confirmerons avant le lancement." },

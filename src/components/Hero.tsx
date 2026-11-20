@@ -1,6 +1,6 @@
 import { useI18n } from "../i18n";
 import { Link } from "../router";
-import { ChatSim } from "./ChatSim";
+import { Img } from "./Img";
 
 const Check = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -41,13 +41,17 @@ export function Hero() {
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}
           </ul>
         </div>
-        <div className="hero-phone">
-          <ChatSim title={t.pages.services[0].chat!.title} status={t.pages.services[0].chat!.status} messages={t.pages.services[0].chat!.messages} />
+        <figure className="hero-visual">
+          <Img name="hero-energia" alt={t.hero.imageAlt} eager sizes="(max-width: 960px) 92vw, 520px" />
           <div className="float-card fc-1">
             <span className="dot" />
             <div><strong>{c.card.title}</strong><small>{c.card.when}</small></div>
           </div>
-        </div>
+          <div className="float-card fc-2">
+            <span className="dot" />
+            <div><strong>{c.card.reminder}</strong><small>{t.chat.reminderTag}</small></div>
+          </div>
+        </figure>
       </div>
       <div className="wrap trust-wrap">
         <ul className="trust">

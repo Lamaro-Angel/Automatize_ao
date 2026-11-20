@@ -3,14 +3,18 @@ import { whatsappLink } from "../config";
 import { Link } from "../router";
 import { ServiceIcon } from "./serviceIcons";
 import { Icon } from "./icons";
+import { Img } from "./Img";
+import { SERVICE_IMAGES } from "../serviceImages";
 import type { ServicePage } from "../i18n/pages.types";
 
 export function ServiceCard({ s, flagship }: { s: ServicePage; flagship?: boolean }) {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const u = t.pages.ui;
   const soon = s.status === "production";
+  const pic = SERVICE_IMAGES[s.slug];
   return (
     <Link to={`/servicos/${s.slug}`} className={`service reveal ${soon ? "soon" : ""} ${flagship ? "flagship" : ""}`} aria-label={`${s.name}. ${u.details}`}>
+      {pic && <div className="service-img"><Img name={pic.img} position={pic.pos} alt={pic.alt[lang]} sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 360px" /></div>}
       <div className="service-top">
         <span className="icon"><ServiceIcon slug={s.slug} /></span>
         <span className={`tag ${soon ? "tag-soon" : ""}`}>{flagship ? u.flagship : soon ? u.production : u.available}</span>
@@ -19,7 +23,9 @@ export function ServiceCard({ s, flagship }: { s: ServicePage; flagship?: boolea
       <p>{s.tagline}</p>
       {s.names && <p className="service-names"><span>{t.services.namesLabel}</span> {s.names}</p>}
       <div className="service-foot">
-        <span className="service-price"><small>{u.from}</small> {s.priceFrom} <small>{s.priceUnit}</small></span>
+        {s.priceFrom
+          ? <span className="service-price"><small>{u.from}</small> {s.priceFrom} <small>{s.priceUnit}</small></span>
+          : <span className="service-price service-quote">{u.custom}</span>}
         <span className="service-more">{u.details} <Icon name="arrow" size={16} /></span>
       </div>
     </Link>

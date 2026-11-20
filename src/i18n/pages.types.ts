@@ -12,9 +12,10 @@ export interface ServicePage {
   benefits: { title: string; text: string }[];
   steps: { title: string; text: string }[];
   chat?: { title: string; status: string; messages: ChatLine[] };
-  priceFrom: string;
-  priceUnit: string;
-  plans: Plan[];
+  /** Só o agente de WhatsApp tem preço publicado; os outros são orçamentados à medida. */
+  priceFrom?: string;
+  priceUnit?: string;
+  plans?: Plan[];
   faq: { q: string; a: string }[];
   waMessage: string;
 }
@@ -25,11 +26,12 @@ export interface Pages {
     production: string;
     from: string;
     details: string;
+    custom: string;
     flagship: string;
     priceNote: string;
     services: {
       eyebrow: string; title: string; text: string;
-      pricingEyebrow: string; pricingTitle: string; pricingText: string;
+      pricingEyebrow: string; pricingTitle: string; pricingText: string; othersNote: string;
     };
     detail: {
       breadcrumbHome: string; breadcrumbServices: string;
@@ -37,6 +39,7 @@ export interface Pages {
       productionTitle: string; productionText: string;
       benefits: string; steps: string; plans: string; plansText: string; faq: string;
       quote: string; others: string; notFoundTitle: string; notFoundText: string; back: string;
+      quoteTitle: string; quoteText: string;
     };
     how: {
       eyebrow: string; title: string; text: string;

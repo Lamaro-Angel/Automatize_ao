@@ -37,7 +37,8 @@ test("a página inicial mostra o topo, os serviços, os setores, as perguntas e 
 test("Serviços leva à lista e cada serviço tem a sua página (também ao abrir o endereço direto)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Serviços" }).click();
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("button", { name: "Serviços" }).click();
+  await page.locator("#menu-servicos").getByRole("link", { name: /Ver todos os serviços/ }).click();
   await expect(page).toHaveURL(/\/servicos$/);
   await page.locator('.services-grid a[href="/servicos/api-de-voz"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("API de voz");
@@ -69,9 +70,19 @@ test("a entrada com o logótipo desaparece e o título fica visível", async ({ 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("o topo mostra a conversa de WhatsApp a acontecer (sem vídeo)", async ({ page }) => {
+test("o topo mostra a foto (sem vídeo nem telemóvel simulado)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
   await expect(page.locator("video")).toHaveCount(0);
-  await expect.poll(() => page.locator(".hero .psim-msg").count(), { timeout: 10000 }).toBeGreaterThanOrEqual(2);
+  await expect(page.locator(".hero .psim")).toHaveCount(0);
+  await expect(page.locator(".hero-visual img")).toBeVisible();
+});
+
+test("na simulação de Como funciona, o visitante escreve e o agente responde", async ({ page }) => {
+  await page.goto("/como-funciona");
+  const box = page.getByRole("textbox", { name: "Escreva uma mensagem" });
+  await expect(page.locator(".idemo-body")).toContainText("Clínica Sol", { timeout: 5000 });
+  await box.fill("Quanto custa uma consulta?");
+  await box.press("Enter");
+  await expect(page.locator(".idemo-body")).toContainText("15.000 Kz", { timeout: 5000 });
 });
