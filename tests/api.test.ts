@@ -18,7 +18,7 @@ describe("api/waitlist", () => {
     process.env.SUPABASE_SERVICE_KEY = "k";
     process.env.WHATSAPP_ALERT_TOKEN = "t";
     process.env.WHATSAPP_ALERT_PHONE_ID = "123";
-    process.env.VITE_WHATSAPP_NUMBER = "244947835129";
+    process.env.VITE_WHATSAPP_NUMBER = "244958473498";
     delete process.env.WHATSAPP_ALERT_TEMPLATE;
   });
   afterEach(() => { Object.keys(process.env).forEach((k) => delete process.env[k]); Object.assign(process.env, env); vi.unstubAllGlobals(); });
@@ -32,7 +32,7 @@ describe("api/waitlist", () => {
     expect(String(f.mock.calls[0][0])).toContain("/rest/v1/waitlist");
     expect(String(f.mock.calls[1][0])).toContain("graph.facebook.com/v21.0/123/messages");
     const sent = JSON.parse(f.mock.calls[1][1].body);
-    expect(sent.to).toBe("244947835129");
+    expect(sent.to).toBe("244958473498");
     expect(sent.text.body).toContain("Ana Silva");
   });
 
