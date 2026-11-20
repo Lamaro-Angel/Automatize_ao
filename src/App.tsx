@@ -30,13 +30,13 @@ function Page() {
   }, [lang]);
   return (
     <>
-      <a className="skip" href={full ? "#servicos" : "#setores"}>Saltar para o conteúdo</a>
+      <a className="skip" href="#servicos">Saltar para o conteúdo</a>
       <Nav />
       <main>
         <Hero />
         {full && <Strip />}
         {full && <How />}
-        {full && <Services />}
+        <Services />
         <Sectors />
         <Lead />
         {full && (

@@ -85,7 +85,10 @@ export function Nav() {
         { href: "#para-quem", label: t.nav.audience },
         { href: "#faq", label: t.nav.faq },
       ]
-    : [{ href: "#setores", label: t.nav.sectors }];
+    : [
+        { href: "#servicos", label: t.nav.services },
+        { href: "#setores", label: t.nav.sectors },
+      ];
 
   return (
     <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>

@@ -45,9 +45,9 @@ describe("página", () => {
     expect(container.querySelectorAll(".checks li")).toHaveLength(3);
   });
 
-  it("tem o carrossel de serviços, a galeria de fotos e os 3 cartões empilhados", () => {
+  it("tem os 5 serviços, a galeria de fotos e os 3 cartões empilhados", () => {
     const { container } = render(<App lang="pt" full />);
-    expect(screen.getAllByRole("region", { name: /./ }).filter((r) => r.getAttribute("aria-roledescription") === "carousel")).toHaveLength(1);
+    expect(container.querySelectorAll(".services-grid .service")).toHaveLength(5);
     expect(container.querySelectorAll(".gallery-item img")).toHaveLength(5);
     expect(container.querySelectorAll(".stack-card")).toHaveLength(3);
   });
@@ -103,15 +103,18 @@ describe("página", () => {
     expect(screen.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("no modo reduzido mostra só o menu, o topo, os setores e o rodapé", () => {
+  it("no modo reduzido mostra menu, topo, serviços, setores e rodapé", () => {
     const { container } = render(<App lang="pt" full={false} />);
     expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
     expect(screen.getByRole("tablist", { name: "Por setor" })).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    for (const id of ["servicos", "agendamento", "para-quem", "faq"]) expect(container.querySelector(`#${id}`)).toBeNull();
+    for (const id of ["agendamento", "para-quem", "faq"]) expect(container.querySelector(`#${id}`)).toBeNull();
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(nav).queryByRole("link", { name: "Serviços" })).toBeNull();
+    expect(within(nav).getByRole("link", { name: "Serviços" })).toHaveAttribute("href", "#servicos");
+    expect(container.querySelector("#servicos")).not.toBeNull();
+    expect(screen.getByRole("heading", { name: "API de voz" })).toBeInTheDocument();
+    for (const n of ["Margarida Matias", "Jasper", "Jacinto Ferreira"]) expect(screen.getAllByText(new RegExp(n)).length).toBeGreaterThan(0);
     expect(within(nav).getByRole("link", { name: "Setores" })).toHaveAttribute("href", "#setores");
-    expect(screen.getByRole("link", { name: "Ver setores" })).toHaveAttribute("href", "#setores");
+    expect(screen.getByRole("link", { name: "Ver serviços" })).toHaveAttribute("href", "#servicos");
   });
 });
