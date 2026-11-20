@@ -1,35 +1,6 @@
-import { useEffect, useRef } from "react";
 import { useI18n } from "../i18n";
-
-function HeroVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const v = ref.current;
-    if (!v) return;
-    const reduce = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reduce || saveData) return; // fica só a imagem
-    const small = window.matchMedia?.("(max-width: 720px)").matches;
-    v.src = small ? "/video/hero-640.mp4" : "/video/hero-1280.mp4";
-    try {
-      const p = v.play();
-      if (p && typeof p.catch === "function") p.catch(() => { /* autoplay bloqueado: fica a imagem */ });
-    } catch { /* navegador sem vídeo: fica a imagem */ }
-  }, []);
-  return (
-    <video
-      ref={ref}
-      className="hero-video"
-      poster="/video/hero-poster.webp"
-      muted
-      loop
-      playsInline
-      preload="none"
-      aria-hidden="true"
-      tabIndex={-1}
-    />
-  );
-}
+import { Link } from "../router";
+import { ChatSim } from "./ChatSim";
 
 const Check = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -49,24 +20,6 @@ export function Hero() {
   const c = t.chat;
   return (
     <section id="topo" className="hero" data-theme="dark">
-      <div className="hero-media" aria-hidden="true">
-        <HeroVideo />
-        <div className="hero-shade" />
-        <div className="float-card fc-1">
-          <span className="dot" />
-          <div>
-            <strong>{c.card.title}</strong>
-            <small>{c.card.when}</small>
-          </div>
-        </div>
-        <div className="float-card fc-2">
-          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 22a2 2 0 002-2h-4a2 2 0 002 2zm6-6V11a6 6 0 10-12 0v5l-2 2v1h16v-1l-2-2z" fill="currentColor" /></svg>
-          <div>
-            <strong>{c.reminderTag}</strong>
-            <small>{c.card.reminder}</small>
-          </div>
-        </div>
-      </div>
       <div className="wrap hero-inner">
         <div className="hero-copy">
           <p className="eyebrow hero-fade">{t.hero.eyebrow}</p>
@@ -82,11 +35,18 @@ export function Hero() {
           <p className="lead hero-fade">{t.hero.text}</p>
           <div className="actions hero-fade">
             <a className="btn btn-accent btn-lg" href="#reservar">{t.hero.primary}</a>
-            <a className="btn btn-ghost btn-lg" href="#servicos">{t.hero.secondary}</a>
+            <Link className="btn btn-ghost btn-lg" to="/servicos">{t.hero.secondary}</Link>
           </div>
           <ul className="checks hero-fade">
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}
           </ul>
+        </div>
+        <div className="hero-phone">
+          <ChatSim title={t.pages.services[0].chat!.title} status={t.pages.services[0].chat!.status} messages={t.pages.services[0].chat!.messages} />
+          <div className="float-card fc-1">
+            <span className="dot" />
+            <div><strong>{c.card.title}</strong><small>{c.card.when}</small></div>
+          </div>
         </div>
       </div>
       <div className="wrap trust-wrap">

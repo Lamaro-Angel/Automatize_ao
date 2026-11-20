@@ -7,6 +7,11 @@ export function whatsappLink(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 }
 
-/** Site completo ou só o essencial (menu, topo, setores e rodapé).
- *  Para mostrar tudo, defina VITE_FULL_SITE=1 na Vercel. */
-export const FULL_SITE: boolean = import.meta.env.VITE_FULL_SITE === "1";
+/** Redes sociais da Automatize. Defina VITE_INSTAGRAM_URL, VITE_FACEBOOK_URL, VITE_LINKEDIN_URL e VITE_TIKTOK_URL na Vercel.
+ *  As que não tiverem endereço aparecem como ícone inativo. */
+export const SOCIAL_LINKS: { name: string; label: string; url: string }[] = [
+  { name: "instagram", label: "Instagram", url: import.meta.env.VITE_INSTAGRAM_URL ?? "" },
+  { name: "facebook", label: "Facebook", url: import.meta.env.VITE_FACEBOOK_URL ?? "" },
+  { name: "linkedin", label: "LinkedIn", url: import.meta.env.VITE_LINKEDIN_URL ?? "" },
+  { name: "tiktok", label: "TikTok", url: import.meta.env.VITE_TIKTOK_URL ?? "" },
+];

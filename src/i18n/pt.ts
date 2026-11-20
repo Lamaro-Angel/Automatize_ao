@@ -1,6 +1,10 @@
+import { pagesPt } from "./pages.pt";
+
 export const pt = {
   meta: { lang: "pt", title: "Automatize | Inteligência artificial e automação em Angola" },
   nav: {
+    home: "Início",
+    how: "Como funciona",
     services: "Serviços",
     sectors: "Setores",
     schedule: "Agendamento",
@@ -14,7 +18,7 @@ export const pt = {
   hero: {
     eyebrow: "Inteligência artificial e automação",
     title: ["O seu negócio atende,", "agenda e lembra.", "Sozinho."],
-    text: "Criamos agentes de IA para o WhatsApp que respondem aos seus clientes, vendem, marcam horários e enviam lembretes, a qualquer hora do dia. E construímos o site e a aplicação que o seu negócio merece.",
+    text: "A Automatize automatiza o atendimento, as vendas e a gestão do seu negócio: agentes de IA no WhatsApp (o nosso principal produto), agentes de voz, assistente pessoal, sites e aplicações web.",
     primary: "Quero um agente no WhatsApp",
     secondary: "Ver serviços",
     secondarySectors: "Ver setores",
@@ -54,15 +58,8 @@ export const pt = {
     title: "Tudo o que o seu negócio precisa para atender, vender e crescer.",
     text: "Do WhatsApp à voz, do site à aplicação: um só parceiro em Angola, com a mesma marca e o mesmo cuidado em cada serviço.",
     namesLabel: "Conheça",
-    items: [
-      { tag: "Disponível", title: "Agentes de IA no WhatsApp", text: "Assistentes e agentes de vendas que atendem, qualificam, vendem, marcam e lembram. Treinados com a informação do seu negócio.", names: "Margarida Matias · Marina Manuel" },
-      { tag: "Em breve", title: "Agentes de voz", text: "Assistentes que atendem chamadas telefónicas com uma voz natural e marcam horários por si.", names: "Marina Manuel · Margarida Matias · Manuel Manuel · Jacinto Ferreira" },
-      { tag: "Em breve", title: "Assistente pessoal", text: "Uma aplicação que conversa consigo, ouve o que diz e responde com voz natural. Escolha entre o Jasper e a Jasmin.", names: "Jasper · Jasmin" },
-      { tag: "Disponível", title: "Sites profissionais", text: "Sites rápidos, elegantes e adaptados ao telemóvel, com a sua marca e preparados para aparecer no Google." },
-      { tag: "Disponível", title: "Aplicações web", text: "Sistemas à medida para gerir clientes, marcações, pedidos e tudo o que hoje vive em folhas de papel ou de cálculo." },
-    ],
     voiceApi: {
-      tag: "Em breve",
+      tag: "Em produção",
       eyebrow: "Em destaque",
       title: "API de voz",
       text: "Para empresas e programadores que querem oferecer assistentes de IA com voz natural aos seus próprios clientes, sem construir tudo de raiz.",
@@ -126,12 +123,13 @@ export const pt = {
     eyebrow: "Perguntas",
     title: "Perguntas frequentes",
     items: [
-      { q: "O agente usa o meu número de WhatsApp?", a: "Sim. Configuramos o agente no número do seu negócio, para os clientes continuarem a falar consigo no mesmo lugar." },
+      { q: "Posso usar o agente no meu número de WhatsApp?", a: "Sim. Configuramos o agente no número do seu negócio, para os clientes continuarem a falar consigo no mesmo lugar." },
+      { q: "Só fazem agentes de WhatsApp?", a: "Não. O WhatsApp é o nosso principal produto, mas também criamos agentes de voz, um assistente pessoal, sites, aplicações web e uma API de voz. Alguns destes serviços ainda estão em produção." },
       { q: "O agente fala em português de Angola?", a: "Fala. É treinado com o seu vocabulário, os seus serviços e o seu tom de voz, e também responde em inglês e francês se for preciso." },
       { q: "E se o agente não souber responder?", a: "Passa a conversa para si ou para a sua equipa, com o resumo do que foi dito, e avisa o cliente." },
       { q: "Quanto tempo demora a ficar pronto?", a: "Depende do tamanho do negócio. Um agente simples de atendimento e marcações pode estar a funcionar em poucos dias." },
-      { q: "Também fazem o site?", a: "Sim. Criamos sites e aplicações web profissionais, ligados ao agente de WhatsApp quando faz sentido." },
-      { q: "Quanto custa?", a: "Depende do que o seu negócio precisa. Fale connosco no WhatsApp e enviamos uma proposta clara, sem compromisso." },
+      { q: "Quanto custa?", a: "Cada serviço tem uma página com preços provisórios. O valor final é confirmado por escrito, sem compromisso, depois de percebermos o que o seu negócio precisa." },
+      { q: "Os serviços em produção já funcionam?", a: "Ainda não. Os que estão em produção, como os agentes de voz, o assistente pessoal e a API de voz, já têm detalhes e preços provisórios, e pode pedir para ser dos primeiros a usar." },
     ],
   },
   cta: {
@@ -181,5 +179,6 @@ export const pt = {
     rights: "Todos os direitos reservados.",
     country: "Angola",
   },
+  pages: pagesPt,
 };
 export type Dict = typeof pt;

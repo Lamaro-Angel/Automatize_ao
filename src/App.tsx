@@ -1,65 +1,62 @@
-import { I18nProvider, type Lang } from "./i18n";
+import { I18nProvider, type Lang, useI18n } from "./i18n";
+import { RouterProvider, useRouter } from "./router";
 import { useReveal } from "./hooks/useReveal";
 import { Nav } from "./components/Nav";
 import { Hero } from "./components/Hero";
-import { Strip } from "./components/Strip";
-import { How } from "./components/How";
 import { Services } from "./components/Services";
 import { Sectors } from "./components/Sectors";
 import { Lead } from "./components/Lead";
-import { Gallery } from "./components/Gallery";
-import { Schedule } from "./components/Schedule";
-import { Audience } from "./components/Audience";
 import { Faq } from "./components/Faq";
 import { Cta, Footer } from "./components/CtaFooter";
-import { useI18n } from "./i18n";
-import { useEffect } from "react";
-import { FULL_SITE } from "./config";
-import { SiteModeContext, useFullSite } from "./siteMode";
+import { ServicesPage } from "./pages/ServicesPage";
+import { ServicePage } from "./pages/ServicePage";
+import { HowPage } from "./pages/HowPage";
+
+function Home() {
+  return (
+    <>
+      <Hero />
+      <Services />
+      <Sectors />
+      <Lead />
+      <Faq />
+      <Cta />
+    </>
+  );
+}
+
+function Routes() {
+  const { path } = useRouter();
+  if (path === "/") return <Home />;
+  if (path === "/servicos") return <ServicesPage />;
+  if (path === "/como-funciona") return <HowPage />;
+  const m = path.match(/^\/servicos\/([a-z0-9-]+)$/);
+  if (m) return <ServicePage slug={m[1]} />;
+  return <ServicePage slug="" />;
+}
 
 function Page() {
   const { lang } = useI18n();
-  const full = useFullSite();
-  useReveal();
-  // re-observar os .reveal quando o idioma muda (novos nós)
-  useEffect(() => {
-    document.querySelectorAll(".reveal:not(.in)").forEach((e) => {
-      const r = e.getBoundingClientRect();
-      if (r.top < window.innerHeight) e.classList.add("in");
-    });
-  }, [lang]);
+  const { path } = useRouter();
+  useReveal(`${path}|${lang}`);
   return (
     <>
-      <a className="skip" href="#servicos">Saltar para o conteúdo</a>
+      <a className="skip" href="#conteudo">Saltar para o conteúdo</a>
       <Nav />
-      <main>
-        <Hero />
-        {full && <Strip />}
-        {full && <How />}
-        <Services />
-        <Sectors />
-        <Lead />
-        {full && (
-          <>
-            <Gallery />
-            <Schedule />
-            <Audience />
-            <Faq />
-            <Cta />
-          </>
-        )}
+      <main id="conteudo">
+        <Routes />
       </main>
       <Footer />
     </>
   );
 }
 
-export default function App({ lang, full = FULL_SITE }: { lang?: Lang; full?: boolean }) {
+export default function App({ lang, path }: { lang?: Lang; path?: string }) {
   return (
-    <SiteModeContext.Provider value={full}>
+    <RouterProvider initial={path}>
       <I18nProvider initial={lang}>
         <Page />
       </I18nProvider>
-    </SiteModeContext.Provider>
+    </RouterProvider>
   );
 }

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
 import { whatsappLink } from "../config";
-import { useFullSite } from "../siteMode";
+import { Link, useRouter } from "../router";
 
 const LANG_NAMES: Record<string, string> = { pt: "Português", en: "English", fr: "Français" };
 
@@ -61,7 +61,7 @@ function MobileLangs({ onPick }: { onPick: () => void }) {
 
 export function Nav() {
   const { t } = useI18n();
-  const full = useFullSite();
+  const { path } = useRouter();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -77,28 +77,24 @@ export function Nav() {
     return () => document.body.classList.remove("menu-open");
   }, [open]);
 
-  const links = full
-    ? [
-        { href: "#servicos", label: t.nav.services },
-        { href: "#setores", label: t.nav.sectors },
-        { href: "#agendamento", label: t.nav.schedule },
-        { href: "#para-quem", label: t.nav.audience },
-        { href: "#faq", label: t.nav.faq },
-      ]
-    : [
-        { href: "#servicos", label: t.nav.services },
-        { href: "#setores", label: t.nav.sectors },
-      ];
+  const links = [
+    { to: "/", label: t.nav.home },
+    { to: "/servicos", label: t.nav.services },
+    { to: "/como-funciona", label: t.nav.how },
+    { to: "/#setores", label: t.nav.sectors },
+    { to: "/#faq", label: t.nav.faq },
+  ];
+  const isActive = (to: string) => (to === "/" ? path === "/" : !to.includes("#") && path.startsWith(to));
 
   return (
     <header className={`nav-wrap ${scrolled ? "scrolled" : ""}`}>
       <nav className="nav" aria-label="Principal">
-        <a href="#topo" className="brand" aria-label="Automatize">
+        <Link to="/" className="brand" aria-label="Automatize">
           <img src="/brand/automatize-horizontal-verde.svg" alt="Automatize" width="164" height="40" />
-        </a>
+        </Link>
         <ul className="nav-links">
           {links.map((l) => (
-            <li key={l.href}><a href={l.href}>{l.label}</a></li>
+            <li key={l.to}><Link to={l.to} aria-current={isActive(l.to) ? "page" : undefined}>{l.label}</Link></li>
           ))}
         </ul>
         <div className="nav-right">
@@ -120,7 +116,7 @@ export function Nav() {
       </nav>
       <div id="menu-mobile" className={`menu-mobile ${open ? "open" : ""}`} hidden={!open}>
         {links.map((l) => (
-          <a key={l.href} href={l.href} onClick={() => setOpen(false)}>{l.label}</a>
+          <Link key={l.to} to={l.to} onClick={() => setOpen(false)}>{l.label}</Link>
         ))}
         <a className="btn btn-accent" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
           {t.nav.cta}

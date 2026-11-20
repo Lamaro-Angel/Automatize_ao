@@ -9,12 +9,12 @@ beforeEach(() => {
 
 describe("página", () => {
   it("mostra o título principal em português por defeito", () => {
-    render(<App lang="pt" full />);
+    render(<App lang="pt" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("O seu negócio atende, agenda e lembra. Sozinho.");
   });
 
   it("muda de idioma e atualiza o atributo lang do documento", async () => {
-    render(<App lang="pt" full />);
+    render(<App lang="pt" />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
     await userEvent.click(within(nav).getByRole("button", { name: "Idioma" }));
     await userEvent.click(within(nav).getByRole("option", { name: /Français/ }));
@@ -27,48 +27,35 @@ describe("página", () => {
   });
 
   it("o botão de WhatsApp aponta para o contacto quando não há número configurado", () => {
-    render(<App lang="pt" full />);
+    render(<App lang="pt" />);
     // o botão da secção "Quero um agente de WhatsApp" leva ao formulário, não ao contacto
-    const links = screen.getAllByRole("link", { name: /WhatsApp/i }).filter((a) => a.getAttribute("href") !== "#reservar");
+    const links = screen.getAllByRole("link", { name: /WhatsApp/i }).filter((a) => a.getAttribute("href") !== "#reservar" && !a.getAttribute("href")!.startsWith("/"));
     expect(links.length).toBeGreaterThan(0);
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
-  it("o topo tem o vídeo (mudo, em ciclo) com imagem de capa e os selos de confiança", () => {
-    const { container } = render(<App lang="pt" full />);
-    const v = container.querySelector("video.hero-video") as HTMLVideoElement;
-    expect(v).not.toBeNull();
-    expect(v.muted).toBe(true);
-    expect(v.loop).toBe(true);
-    expect(v.getAttribute("poster")).toBe("/video/hero-poster.webp");
+  it("o topo tem a conversa simulada de WhatsApp (sem vídeo) e os selos de confiança", () => {
+    const { container } = render(<App lang="pt" />);
+    expect(container.querySelector("video")).toBeNull();
+    expect(container.querySelector(".hero .psim")).not.toBeNull();
+    expect(screen.getByRole("img", { name: /Clínica Sol/ })).toBeInTheDocument();
     expect(container.querySelectorAll(".trust li")).toHaveLength(3);
     expect(container.querySelectorAll(".checks li")).toHaveLength(3);
   });
 
-  it("tem os 5 serviços, a galeria de fotos e os 3 cartões empilhados", () => {
-    const { container } = render(<App lang="pt" full />);
-    expect(container.querySelectorAll(".services-grid .service")).toHaveLength(5);
-    expect(container.querySelectorAll(".gallery-item img")).toHaveLength(5);
-    expect(container.querySelectorAll(".stack-card")).toHaveLength(3);
-  });
-
-  it("todas as fotos de conteúdo têm texto alternativo e carregam versões otimizadas", () => {
-    const { container } = render(<App lang="pt" full />);
-    container.querySelectorAll(".gallery-item img").forEach((img) => {
-      expect(img.getAttribute("alt")?.length).toBeGreaterThan(5);
-      expect(img.getAttribute("srcset")).toMatch(/-640\.webp 640w/);
-    });
-  });
-
-  it("lista os 6 serviços, 3 deles marcados como em breve", () => {
-    render(<App lang="pt" full />);
-    expect(screen.getAllByText("Em breve")).toHaveLength(3);
-    expect(screen.getByRole("heading", { name: "Agentes de IA no WhatsApp" })).toBeInTheDocument();
+  it("a página inicial lista os 6 serviços, cada um com a sua página e preço provisório", () => {
+    const { container } = render(<App lang="pt" />);
+    const cards = container.querySelectorAll<HTMLAnchorElement>(".services-grid .service");
+    expect(cards).toHaveLength(6);
+    expect(cards[0]).toHaveAttribute("href", "/servicos/whatsapp");
+    expect(cards[0]).toHaveTextContent("Principal produto");
+    expect(cards[0]).toHaveTextContent("35.000 Kz");
+    expect(screen.getAllByText("Em produção")).toHaveLength(3);
   });
 
   it("os separadores por setor mudam o conteúdo e o pedido de WhatsApp", async () => {
     const user = userEvent.setup();
-    render(<App lang="pt" full />);
+    render(<App lang="pt" />);
     const tabs = within(screen.getByRole("tablist", { name: "Por setor" })).getAllByRole("tab");
     expect(tabs).toHaveLength(6);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
@@ -83,7 +70,7 @@ describe("página", () => {
   });
 
   it("o FAQ abre e fecha as respostas", async () => {
-    render(<App lang="pt" full />);
+    render(<App lang="pt" />);
     const q1 = screen.getByRole("button", { name: /número de WhatsApp/i });
     const q2 = screen.getByRole("button", { name: /português de Angola/i });
     expect(q1).toHaveAttribute("aria-expanded", "true");
@@ -96,25 +83,53 @@ describe("página", () => {
   });
 
   it("o menu móvel abre e fecha", async () => {
-    render(<App lang="pt" full />);
+    render(<App lang="pt" />);
     const burger = screen.getByRole("button", { name: "Abrir menu" });
     expect(burger).toHaveAttribute("aria-expanded", "false");
     await userEvent.click(burger);
     expect(screen.getByRole("button", { name: "Fechar menu" })).toHaveAttribute("aria-expanded", "true");
   });
 
-  it("no modo reduzido mostra menu, topo, serviços, setores e rodapé", () => {
-    const { container } = render(<App lang="pt" full={false} />);
-    expect(screen.getByRole("heading", { level: 1 })).toBeInTheDocument();
-    expect(screen.getByRole("tablist", { name: "Por setor" })).toBeInTheDocument();
-    expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    for (const id of ["agendamento", "para-quem", "faq"]) expect(container.querySelector(`#${id}`)).toBeNull();
+  it("o menu leva às páginas Serviços e Como funciona e aos setores e perguntas", () => {
+    render(<App lang="pt" />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(nav).getByRole("link", { name: "Serviços" })).toHaveAttribute("href", "#servicos");
-    expect(container.querySelector("#servicos")).not.toBeNull();
-    expect(screen.getByRole("heading", { name: "API de voz" })).toBeInTheDocument();
-    for (const n of ["Margarida Matias", "Jasper", "Jacinto Ferreira"]) expect(screen.getAllByText(new RegExp(n)).length).toBeGreaterThan(0);
-    expect(within(nav).getByRole("link", { name: "Setores" })).toHaveAttribute("href", "#setores");
-    expect(screen.getByRole("link", { name: "Ver serviços" })).toHaveAttribute("href", "#servicos");
+    expect(within(nav).getByRole("link", { name: "Serviços" })).toHaveAttribute("href", "/servicos");
+    expect(within(nav).getByRole("link", { name: "Como funciona" })).toHaveAttribute("href", "/como-funciona");
+    expect(within(nav).getByRole("link", { name: "Setores" })).toHaveAttribute("href", "/#setores");
+    expect(within(nav).getByRole("link", { name: "Perguntas" })).toHaveAttribute("href", "/#faq");
+  });
+
+  it("clicar num serviço abre a página de detalhes com preços provisórios", async () => {
+    const { container } = render(<App lang="pt" path="/servicos" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Escolha o serviço");
+    await userEvent.click(container.querySelector('.services-grid a[href="/servicos/agentes-de-voz"]')!);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Agentes de voz");
+    expect(screen.getByRole("note")).toHaveTextContent("Este serviço está em produção.");
+    expect(screen.getByText("90.000 Kz")).toBeInTheDocument();
+    expect(screen.getByText(/Marina Manuel · Margarida Matias/)).toBeInTheDocument();
+  });
+
+  it("um serviço disponível não mostra o aviso de produção", () => {
+    render(<App lang="pt" path="/servicos/sites-profissionais" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sites profissionais");
+    expect(screen.queryByRole("note")).toBeNull();
+  });
+
+  it("a página Como funciona tem os passos e a conversa de exemplo", () => {
+    const { container } = render(<App lang="pt" path="/como-funciona" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Do primeiro contacto ao lembrete");
+    expect(container.querySelectorAll(".timeline-step")).toHaveLength(4);
+    expect(container.querySelector(".psim")).not.toBeNull();
+  });
+
+  it("um endereço desconhecido mostra a página de não encontrado", () => {
+    render(<App lang="pt" path="/servicos/nao-existe" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Não encontrámos esta página.");
+  });
+
+  it("o rodapé tem os ícones das redes sociais", () => {
+    render(<App lang="pt" />);
+    const social = screen.getByRole("list", { name: "Redes sociais" });
+    expect(within(social).getAllByRole("listitem")).toHaveLength(5);
   });
 });

@@ -24,15 +24,30 @@ test("troca de idioma para francês", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Votre entreprise répond");
 });
 
-test("o site publicado mostra o topo, os serviços, os setores e o rodapé", async ({ page }) => {
+test("a página inicial mostra o topo, os serviços, os setores, as perguntas e o rodapé", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("main > section")).toHaveCount(4);
-  await expect(page.locator("#servicos")).toBeVisible();
-  await expect(page.getByRole("heading", { name: "API de voz" })).toBeVisible();
+  await expect(page.locator("#servicos .service")).toHaveCount(6);
   await expect(page.locator("#setores")).toBeVisible();
-  await expect(page.locator("footer")).toHaveCount(1);
+  await expect(page.locator("#faq")).toBeVisible();
+  await expect(page.locator("footer .socials li")).toHaveCount(5);
   await page.getByRole("tab", { name: "Oficinas" }).click();
   await expect(page.getByRole("tabpanel")).toContainText("Entradas organizadas");
+});
+
+test("Serviços leva à lista e cada serviço tem a sua página (também ao abrir o endereço direto)", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Serviços" }).click();
+  await expect(page).toHaveURL(/\/servicos$/);
+  await page.locator('.services-grid a[href="/servicos/api-de-voz"]').click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("API de voz");
+  await expect(page.getByRole("note")).toContainText("em produção");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/servicos$/);
+  await page.goto("/servicos/whatsapp");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Agentes de IA no WhatsApp");
+  await page.goto("/como-funciona");
+  await expect(page.locator(".timeline-step")).toHaveCount(4);
 });
 
 test("todas as fotos existem e carregam", async ({ page }) => {
@@ -54,10 +69,9 @@ test("a entrada com o logótipo desaparece e o título fica visível", async ({ 
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
-test("o vídeo do topo carrega e está a tocar", async ({ page }) => {
+test("o topo mostra a conversa de WhatsApp a acontecer (sem vídeo)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  const video = page.locator("video.hero-video");
-  await expect.poll(() => video.evaluate((v: HTMLVideoElement) => v.currentTime), { timeout: 8000 }).toBeGreaterThan(0.5);
-  expect(await video.evaluate((v: HTMLVideoElement) => v.currentSrc)).toContain("/video/hero-1280.mp4");
+  await expect(page.locator("video")).toHaveCount(0);
+  await expect.poll(() => page.locator(".hero .psim-msg").count(), { timeout: 10000 }).toBeGreaterThanOrEqual(2);
 });

@@ -1,8 +1,11 @@
 import type { Dict } from "./pt";
+import { pagesFr } from "./pages.fr";
 
 export const fr: Dict = {
   meta: { lang: "fr", title: "Automatize | Intelligence artificielle et automatisation en Angola" },
   nav: {
+    home: "Accueil",
+    how: "Comment ça marche",
     services: "Services",
     sectors: "Secteurs",
     schedule: "Rendez-vous",
@@ -16,7 +19,7 @@ export const fr: Dict = {
   hero: {
     eyebrow: "Intelligence artificielle et automatisation",
     title: ["Votre entreprise répond,", "planifie et rappelle.", "Toute seule."],
-    text: "Nous créons des agents IA pour WhatsApp qui répondent à vos clients, vendent, prennent des rendez-vous et envoient des rappels, à toute heure. Et nous construisons le site et l'application que votre entreprise mérite.",
+    text: "Automatize automatise le service client, les ventes et la gestion de votre entreprise : agents IA sur WhatsApp (notre produit principal), agents vocaux, assistant personnel, sites et applications web.",
     primary: "Je veux un agent WhatsApp",
     secondary: "Voir les services",
     secondarySectors: "Voir les secteurs",
@@ -56,15 +59,8 @@ export const fr: Dict = {
     title: "Tout ce dont votre entreprise a besoin pour servir, vendre et grandir.",
     text: "De WhatsApp à la voix, du site à l'application : un seul partenaire en Angola, avec la même marque et le même soin dans chaque service.",
     namesLabel: "Découvrez",
-    items: [
-      { tag: "Disponible", title: "Agents IA sur WhatsApp", text: "Assistants et agents de vente qui répondent, qualifient, vendent, planifient et rappellent. Formés avec les informations de votre entreprise.", names: "Margarida Matias · Marina Manuel" },
-      { tag: "Bientôt", title: "Agents vocaux", text: "Des assistants qui répondent aux appels téléphoniques avec une voix naturelle et prennent des rendez-vous pour vous.", names: "Marina Manuel · Margarida Matias · Manuel Manuel · Jacinto Ferreira" },
-      { tag: "Bientôt", title: "Assistant personnel", text: "Une application qui discute avec vous, écoute ce que vous dites et répond avec une voix naturelle. Choisissez entre Jasper et Jasmin.", names: "Jasper · Jasmin" },
-      { tag: "Disponible", title: "Sites professionnels", text: "Des sites rapides, élégants et adaptés au mobile, à votre image et prêts à apparaître sur Google." },
-      { tag: "Disponible", title: "Applications web", text: "Des systèmes sur mesure pour gérer clients, réservations, commandes et tout ce qui vit aujourd'hui sur papier ou dans des tableurs." },
-    ],
     voiceApi: {
-      tag: "Bientôt",
+      tag: "En production",
       eyebrow: "À la une",
       title: "API vocale",
       text: "Pour les entreprises et les développeurs qui veulent proposer à leurs propres clients des assistants IA à la voix naturelle, sans tout construire de zéro.",
@@ -128,12 +124,13 @@ export const fr: Dict = {
     eyebrow: "Questions",
     title: "Questions fréquentes",
     items: [
-      { q: "L'agent utilise-t-il mon numéro WhatsApp ?", a: "Oui. Nous configurons l'agent sur le numéro de votre entreprise, pour que vos clients continuent à vous parler au même endroit." },
+      { q: "Puis-je utiliser l'agent sur mon numéro WhatsApp ?", a: "Oui. Nous configurons l'agent sur le numéro de votre entreprise, pour que les clients continuent de vous parler au même endroit." },
+      { q: "Faites-vous seulement des agents WhatsApp ?", a: "Non. WhatsApp est notre produit principal, mais nous créons aussi des agents vocaux, un assistant personnel, des sites, des applications web et une API vocale. Certains de ces services sont encore en production." },
       { q: "L'agent parle-t-il le portugais d'Angola ?", a: "Oui. Il est formé avec votre vocabulaire, vos services et votre ton, et répond aussi en anglais et en français si besoin." },
-      { q: "Et si l'agent ne sait pas répondre ?", a: "Il vous transmet la conversation, à vous ou à votre équipe, avec un résumé de l'échange, et en informe le client." },
-      { q: "Combien de temps pour être prêt ?", a: "Cela dépend de la taille de l'entreprise. Un agent simple de réponse et de rendez-vous peut fonctionner en quelques jours." },
-      { q: "Faites-vous aussi le site ?", a: "Oui. Nous créons des sites et des applications web professionnels, reliés à l'agent WhatsApp quand c'est pertinent." },
-      { q: "Combien ça coûte ?", a: "Cela dépend de vos besoins. Écrivez-nous sur WhatsApp et nous vous enverrons une proposition claire, sans engagement." },
+      { q: "Et si l'agent ne sait pas répondre ?", a: "Il vous passe la conversation, à vous ou à votre équipe, avec un résumé de ce qui a été dit, et prévient le client." },
+      { q: "Combien de temps faut-il pour être prêt ?", a: "Cela dépend de la taille de l'entreprise. Un agent simple de service client et de réservations peut fonctionner en quelques jours." },
+      { q: "Combien ça coûte ?", a: "Chaque service a une page avec des prix provisoires. Le prix final est confirmé par écrit, sans engagement, une fois que nous avons compris ce dont votre entreprise a besoin." },
+      { q: "Les services en production fonctionnent-ils déjà ?", a: "Pas encore. Ceux en production, comme les agents vocaux, l'assistant personnel et l'API vocale, ont déjà des détails et des prix provisoires, et vous pouvez demander à être parmi les premiers à les utiliser." },
     ],
   },
   cta: {
@@ -183,4 +180,5 @@ export const fr: Dict = {
     rights: "Tous droits réservés.",
     country: "Angola",
   },
+  pages: pagesFr,
 };
