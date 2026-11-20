@@ -24,9 +24,11 @@ test("troca de idioma para francês", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Votre entreprise répond");
 });
 
-test("o site publicado mostra só o topo, os setores e o rodapé", async ({ page }) => {
+test("o site publicado mostra o topo, os serviços, os setores e o rodapé", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("main > section")).toHaveCount(2);
+  await expect(page.locator("main > section")).toHaveCount(4);
+  await expect(page.locator("#servicos")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "API de voz" })).toBeVisible();
   await expect(page.locator("#setores")).toBeVisible();
   await expect(page.locator("footer")).toHaveCount(1);
   await page.getByRole("tab", { name: "Oficinas" }).click();
