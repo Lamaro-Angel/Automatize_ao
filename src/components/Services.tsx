@@ -14,7 +14,7 @@ export function ServiceCard({ s, flagship }: { s: ServicePage; flagship?: boolea
   const pic = SERVICE_IMAGES[s.slug];
   return (
     <Link to={`/servicos/${s.slug}`} className={`service reveal ${soon ? "soon" : ""} ${flagship ? "flagship" : ""}`} aria-label={`${s.name}. ${u.details}`}>
-      {pic && <div className="service-img"><Img name={pic.img} alt={pic.alt[lang]} sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 360px" /></div>}
+      {pic && <div className="service-img"><Img name={pic.img} position={pic.pos} alt={pic.alt[lang]} sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 360px" /></div>}
       <div className="service-top">
         <span className="icon"><ServiceIcon slug={s.slug} /></span>
         <span className={`tag ${soon ? "tag-soon" : ""}`}>{flagship ? u.flagship : soon ? u.production : u.available}</span>

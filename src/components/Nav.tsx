@@ -2,13 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { Link, useRouter } from "../router";
-import { SERVICE_IMAGES } from "../serviceImages";
 
 const Chevron = () => (
   <svg className="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
 );
 
-/** "Serviços" com seta: abre a lista de todos os serviços, cada um com a sua foto. */
+/** "Serviços" com seta: abre a lista com o nome de cada serviço. */
 function ServicesMenu({ active }: { active: boolean }) {
   const { t } = useI18n();
   const { path } = useRouter();
@@ -39,20 +38,9 @@ function ServicesMenu({ active }: { active: boolean }) {
       </button>
       <div id="menu-servicos" className={`nav-panel ${open ? "open" : ""}`} hidden={!open}>
         <ul>
-          {t.pages.services.map((sv) => {
-            const pic = SERVICE_IMAGES[sv.slug];
-            return (
-              <li key={sv.slug}>
-                <Link to={`/servicos/${sv.slug}`} className="nav-svc">
-                  {pic && <img src={`/img/${pic.img}-640.webp`} alt="" width="64" height="64" loading="lazy" decoding="async" />}
-                  <span>
-                    <strong>{sv.name}</strong>
-                    <small>{sv.tagline}</small>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+          {t.pages.services.map((sv) => (
+            <li key={sv.slug}><Link to={`/servicos/${sv.slug}`} className="nav-svc">{sv.name}</Link></li>
+          ))}
         </ul>
         <Link to="/servicos" className="nav-panel-all">{t.pages.ui.detail.back} →</Link>
       </div>

@@ -1,29 +1,32 @@
 import type { Lang } from "./i18n";
 
-/** Foto de cada serviço (ficheiros em public/img, 640 e 1200 px) e o texto alternativo. */
-export const SERVICE_IMAGES: Record<string, { img: string; alt: Record<Lang, string> }> = {
+/**
+ * Foto de cada serviço (ficheiros em public/img, 640 e 1200 px), o enquadramento
+ * (object-position) e o texto alternativo. Fotos do Unsplash: ver docs/CREDITS.md.
+ */
+export const SERVICE_IMAGES: Record<string, { img: string; pos: string; alt: Record<Lang, string> }> = {
   whatsapp: {
-    img: "lembrete-mulher-telemovel",
-    alt: { pt: "Jovem sorridente a ler uma mensagem no telemóvel", en: "Smiling young woman reading a message on her phone", fr: "Jeune femme souriante lisant un message sur son téléphone" },
+    img: "servico-whatsapp", pos: "64% 35%",
+    alt: { pt: "Jovem a sorrir ao telemóvel enquanto trabalha no portátil", en: "Young woman smiling on the phone while working on her laptop", fr: "Jeune femme souriante au téléphone en travaillant sur son ordinateur" },
   },
   "agentes-de-voz": {
-    img: "empresa-escritorio",
-    alt: { pt: "Profissional a falar ao telefone no escritório", en: "Professional talking on the phone in an office", fr: "Professionnel au téléphone dans un bureau" },
+    img: "servico-voz", pos: "50% 6%",
+    alt: { pt: "Empresário sorridente a atender uma chamada", en: "Smiling businessman taking a call", fr: "Homme d'affaires souriant prenant un appel" },
   },
   "assistente-pessoal": {
-    img: "hero-mulher-amarelo",
-    alt: { pt: "Empresária sorridente com um tablet na mão", en: "Smiling businesswoman holding a tablet", fr: "Femme d'affaires souriante tenant une tablette" },
+    img: "servico-assistente", pos: "45% 30%",
+    alt: { pt: "Jovem com auscultadores, a sorrir, diante de uma parede colorida", en: "Smiling young woman wearing headphones in front of a colourful wall", fr: "Jeune femme souriante avec un casque devant un mur coloré" },
   },
   "sites-profissionais": {
-    img: "pme-loja-balcao",
-    alt: { pt: "Comerciante sorridente ao balcão da sua loja", en: "Smiling shop owner at her counter", fr: "Commerçante souriante au comptoir de sa boutique" },
+    img: "servico-sites", pos: "62% 40%",
+    alt: { pt: "Dois colegas a conversar diante de um portátil com gráficos", en: "Two colleagues talking in front of a laptop showing charts", fr: "Deux collègues discutant devant un ordinateur affichant des graphiques" },
   },
   "aplicacoes-web": {
-    img: "profissional-portatil",
-    alt: { pt: "Profissional a trabalhar numa aplicação no portátil", en: "Professional working on an app on a laptop", fr: "Professionnelle travaillant sur une application sur son ordinateur portable" },
+    img: "servico-apps", pos: "55% 40%",
+    alt: { pt: "Empresário a trabalhar no portátil num escritório moderno", en: "Businessman working on a laptop in a modern office", fr: "Homme d'affaires travaillant sur son ordinateur dans un bureau moderne" },
   },
   "api-de-voz": {
-    img: "cliente-sorriso",
-    alt: { pt: "Jovem a sorrir com o telemóvel na mão", en: "Young woman smiling with her phone in hand", fr: "Jeune femme souriante, téléphone à la main" },
+    img: "servico-api", pos: "35% 30%",
+    alt: { pt: "Jovem com auscultadores junto a um microfone de estúdio", en: "Young man wearing headphones next to a studio microphone", fr: "Jeune homme avec un casque à côté d'un micro de studio" },
   },
 };

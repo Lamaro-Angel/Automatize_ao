@@ -38,7 +38,7 @@ describe("página", () => {
     const { container } = render(<App lang="pt" />);
     expect(container.querySelector("video")).toBeNull();
     expect(container.querySelector(".hero .psim")).toBeNull();
-    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/img/mercado-vendedora-1200.webp");
+    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/img/hero-energia-1200.webp");
     expect(container.querySelectorAll(".trust li")).toHaveLength(3);
     expect(container.querySelectorAll(".checks li")).toHaveLength(3);
   });
@@ -125,7 +125,7 @@ describe("página", () => {
     expect(screen.getByRole("note")).toHaveTextContent("Este serviço está em produção.");
     expect(screen.queryByText(/Kz/)).toBeNull();
     expect(screen.getByRole("heading", { name: "Orçamento à medida, sem compromisso." })).toBeInTheDocument();
-    expect(document.querySelector(".page-photo img")).toHaveAttribute("src", "/img/empresa-escritorio-1200.webp");
+    expect(document.querySelector(".page-photo img")).toHaveAttribute("src", "/img/servico-voz-1200.webp");
     expect(screen.getByText(/Marina Manuel · Margarida Matias/)).toBeInTheDocument();
   });
 

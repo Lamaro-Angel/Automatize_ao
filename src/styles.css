@@ -910,3 +910,11 @@ h3 { letter-spacing: -0.02em; }
 /* Simulação: texto à esquerda, telemóvel à direita */
 .idemo-intro { padding-bottom: 32px; }
 .idemo-intro .lead { margin-top: 14px; }
+
+/* Painel de serviços: só os nomes */
+.nav-panel { width: 280px; padding: 8px; border-radius: 18px; }
+.nav-panel ul { grid-template-columns: 1fr; gap: 2px; }
+.nav-links .nav-panel .nav-svc { display: block; padding: 11px 14px; border-radius: 12px; color: var(--forest); font-weight: 600; font-size: 0.95rem; white-space: nowrap; }
+.nav-links .nav-panel .nav-panel-all { margin-top: 6px; padding: 11px 14px; font-size: 0.9rem; }
+.nav-drop-btn { padding-block: 5px; }
+@media (max-width: 959px) { .hero-visual .fc-2 { display: none; } }

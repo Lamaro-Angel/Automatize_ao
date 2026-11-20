@@ -82,7 +82,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <div className="page-visual">
             {pic ? (
               <figure className="page-photo">
-                <Img name={pic.img} alt={pic.alt[lang]} eager sizes="(max-width: 960px) 90vw, 480px" />
+                <Img name={pic.img} position={pic.pos} alt={pic.alt[lang]} eager sizes="(max-width: 960px) 90vw, 480px" />
                 <span className="page-photo-badge" aria-hidden="true"><ServiceIcon slug={s.slug} size={26} /></span>
               </figure>
             ) : (

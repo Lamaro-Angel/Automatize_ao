@@ -42,7 +42,7 @@ export function Hero() {
           </ul>
         </div>
         <figure className="hero-visual">
-          <Img name="mercado-vendedora" alt={t.hero.imageAlt} eager sizes="(max-width: 960px) 92vw, 520px" />
+          <Img name="hero-energia" alt={t.hero.imageAlt} eager sizes="(max-width: 960px) 92vw, 520px" />
           <div className="float-card fc-1">
             <span className="dot" />
             <div><strong>{c.card.title}</strong><small>{c.card.when}</small></div>
