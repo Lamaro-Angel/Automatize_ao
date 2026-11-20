@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 
 /** Marca como visíveis os elementos .reveal quando entram no ecrã. */
-export function useReveal() {
+export function useReveal(key: string = "") {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>(".reveal"));
     if (!("IntersectionObserver" in window)) {
@@ -21,5 +21,5 @@ export function useReveal() {
     );
     els.forEach((e) => io.observe(e));
     return () => io.disconnect();
-  }, []);
+  }, [key]);
 }

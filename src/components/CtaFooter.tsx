@@ -1,6 +1,7 @@
 import { useI18n } from "../i18n";
-import { WHATSAPP_NUMBER, whatsappLink } from "../config";
-import { useFullSite } from "../siteMode";
+import { SOCIAL_LINKS, WHATSAPP_NUMBER, whatsappLink } from "../config";
+import { Link } from "../router";
+import { SocialIcon } from "./serviceIcons";
 
 export function Cta() {
   const { t } = useI18n();
@@ -27,37 +28,39 @@ export function Cta() {
 
 export function Footer() {
   const { t } = useI18n();
-  const full = useFullSite();
   return (
     <footer className="footer" data-theme="dark">
       <div className="wrap footer-grid">
         <div className="footer-brand">
           <img src="/brand/automatize-horizontal-lima.svg" alt="Automatize" width="300" height="68" loading="lazy" />
           <p>{t.footer.tagline}</p>
+          <ul className="socials" aria-label={t.pages.ui.social}>
+            {SOCIAL_LINKS.map((l) => (
+              <li key={l.name}>
+                {l.url
+                  ? <a href={l.url} target="_blank" rel="noopener" aria-label={l.label}><SocialIcon name={l.name} /></a>
+                  : <span className="off" role="img" aria-label={`${l.label} (${t.pages.ui.soon})`} title={`${l.label} · ${t.pages.ui.soon}`}><SocialIcon name={l.name} /></span>}
+              </li>
+            ))}
+            <li>
+              <a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener" aria-label={t.nav.cta}><SocialIcon name="whatsapp" /></a>
+            </li>
+          </ul>
         </div>
         <div>
           <h4>{t.footer.nav}</h4>
           <ul>
-            {full ? (
-              <>
-                <li><a href="#servicos">{t.nav.services}</a></li>
-                <li><a href="#setores">{t.nav.sectors}</a></li>
-                <li><a href="#agendamento">{t.nav.schedule}</a></li>
-                <li><a href="#para-quem">{t.nav.audience}</a></li>
-                <li><a href="#faq">{t.nav.faq}</a></li>
-              </>
-            ) : (
-              <>
-                <li><a href="#topo">{t.footer.home}</a></li>
-                <li><a href="#setores">{t.nav.sectors}</a></li>
-                <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
-              </>
-            )}
+            <li><Link to="/">{t.nav.home}</Link></li>
+            <li><Link to="/servicos">{t.nav.services}</Link></li>
+            <li><Link to="/como-funciona">{t.nav.how}</Link></li>
+            <li><Link to="/#setores">{t.nav.sectors}</Link></li>
+            <li><Link to="/#faq">{t.nav.faq}</Link></li>
+            <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
           </ul>
         </div>
         <div>
           <h4>{t.footer.services}</h4>
-          <ul>{t.footer.list.map((l) => <li key={l}>{l}</li>)}</ul>
+          <ul>{t.pages.services.map((sv) => <li key={sv.slug}><Link to={`/servicos/${sv.slug}`}>{sv.name}</Link></li>)}</ul>
         </div>
       </div>
       <div className="wrap footer-base">

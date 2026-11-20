@@ -1,8 +1,11 @@
 import type { Dict } from "./pt";
+import { pagesEn } from "./pages.en";
 
 export const en: Dict = {
   meta: { lang: "en", title: "Automatize | Artificial intelligence and automation in Angola" },
   nav: {
+    home: "Home",
+    how: "How it works",
     services: "Services",
     sectors: "Sectors",
     schedule: "Scheduling",
@@ -16,7 +19,7 @@ export const en: Dict = {
   hero: {
     eyebrow: "Artificial intelligence and automation",
     title: ["Your business answers,", "books and reminds.", "On its own."],
-    text: "We build WhatsApp AI agents that reply to your customers, sell, book appointments and send reminders, at any hour of the day. And we build the website and app your business deserves.",
+    text: "Automatize automates your business's customer service, sales and management: WhatsApp AI agents (our main product), voice agents, a personal assistant, websites and web applications.",
     primary: "I want a WhatsApp agent",
     secondary: "See services",
     secondarySectors: "See sectors",
@@ -53,19 +56,18 @@ export const en: Dict = {
   },
   services: {
     eyebrow: "Services",
-    title: "Start with what brings customers and saves time.",
-    hint: "Drag to see more",
-    prev: "Previous",
-    next: "Next",
-    soon: "Coming soon",
-    items: [
-      { tag: "Available", title: "WhatsApp AI agents", text: "Assistants and sales agents that answer, qualify, sell, book and remind. Trained with your business information." },
-      { tag: "Available", title: "Professional websites", text: "Fast, elegant, mobile-friendly websites with your brand, built to show up on Google." },
-      { tag: "Available", title: "Web applications", text: "Custom systems to manage customers, bookings, orders and everything that now lives on paper or spreadsheets." },
-      { tag: "Coming soon", title: "Voice agents", text: "Assistants that answer phone calls with a natural voice and book appointments for you." },
-      { tag: "Coming soon", title: "Voice API", text: "For companies that want to offer natural-voice AI assistants to their own customers." },
-      { tag: "Coming soon", title: "Personal assistant", text: "An app that talks with you, listens to what you say and answers in a natural voice." },
-    ],
+    title: "Everything your business needs to serve, sell and grow.",
+    text: "From WhatsApp to voice, from websites to apps: one partner in Angola, with the same brand and the same care in every service.",
+    namesLabel: "Meet",
+    voiceApi: {
+      tag: "In production",
+      eyebrow: "Featured",
+      title: "Voice API",
+      text: "For companies and developers who want to offer AI assistants with a natural voice to their own customers, without building everything from scratch.",
+      points: ["Natural voice that sounds like your customers", "Connects to your system through an API", "You can resell it as a service of your own company"],
+      cta: "I want to be among the first",
+      waMessage: "Hello! I'm interested in the Automatize voice API and would like to know when it becomes available.",
+    },
   },
   sectors: {
     eyebrow: "By sector",
@@ -122,12 +124,13 @@ export const en: Dict = {
     eyebrow: "FAQ",
     title: "Frequently asked questions",
     items: [
-      { q: "Does the agent use my WhatsApp number?", a: "Yes. We set the agent up on your business number, so customers keep talking to you in the same place." },
-      { q: "Does the agent speak Angolan Portuguese?", a: "It does. It is trained with your vocabulary, services and tone of voice, and also replies in English and French when needed." },
-      { q: "What if the agent can't answer?", a: "It hands the conversation to you or your team with a summary of what was said, and lets the customer know." },
-      { q: "How long does it take to be ready?", a: "It depends on the size of the business. A simple support and booking agent can be running within days." },
-      { q: "Do you also build the website?", a: "Yes. We build professional websites and web apps, connected to the WhatsApp agent when it makes sense." },
-      { q: "How much does it cost?", a: "It depends on what your business needs. Message us on WhatsApp and we'll send a clear, no-obligation proposal." },
+      { q: "Can I use the agent on my WhatsApp number?", a: "Yes. We set up the agent on your business number, so customers keep talking to you in the same place." },
+      { q: "Do you only make WhatsApp agents?", a: "No. WhatsApp is our main product, but we also build voice agents, a personal assistant, websites, web applications and a voice API. Some of these services are still in production." },
+      { q: "Does the agent speak Angolan Portuguese?", a: "Yes. It is trained with your vocabulary, your services and your tone of voice, and it also answers in English and French if needed." },
+      { q: "What if the agent doesn't know the answer?", a: "It hands the conversation to you or your team, with a summary of what was said, and tells the customer." },
+      { q: "How long does it take to be ready?", a: "It depends on the size of the business. A simple customer-service and booking agent can be running in a few days." },
+      { q: "How much does it cost?", a: "Each service has a page with provisional prices. The final price is confirmed in writing, with no commitment, once we understand what your business needs." },
+      { q: "Do the services in production work already?", a: "Not yet. The ones in production, such as voice agents, the personal assistant and the voice API, already have details and provisional prices, and you can ask to be among the first to use them." },
     ],
   },
   cta: {
@@ -177,4 +180,5 @@ export const en: Dict = {
     rights: "All rights reserved.",
     country: "Angola",
   },
+  pages: pagesEn,
 };

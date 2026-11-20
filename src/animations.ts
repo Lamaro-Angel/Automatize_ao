@@ -61,23 +61,10 @@ export function initAnimations() {
   tl.add(revealPage, heroAt)
     .from(".hero-title .line-in", { yPercent: 115, duration: 1.1, stagger: 0.08 }, "<")
     .from(".hero-fade", { y: 26, opacity: 0, duration: 0.9, stagger: 0.08 }, "<0.25")
-    .from(".hero-media", { opacity: 0, scale: 1.06, duration: 1.6, ease: "power2.out" }, "<")
-    .from(".hero-media .float-card", { y: 30, opacity: 0, duration: 0.9, stagger: 0.18 }, "<0.6")
+    .from(".hero-phone", { opacity: 0, y: 40, duration: 1.2, ease: "power2.out" }, "<0.2")
     .from(".trust li", { y: 30, opacity: 0, duration: 0.9, stagger: 0.1 }, "<0.1");
 
   const mm = gsap.matchMedia();
-
-  // Parallax no topo (só em ecrãs grandes)
-  mm.add("(min-width: 960px)", () => {
-    gsap.to(".hero-video", {
-      yPercent: 12, scale: 1.08, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-    });
-    gsap.to(".hero-media .float-card", {
-      y: -80, ease: "none",
-      scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true },
-    });
-  });
 
   // Galeria que desliza de lado ao fazer scroll
   const track = document.querySelector<HTMLElement>(".gallery-track");
