@@ -167,6 +167,34 @@ describe("página", () => {
     vi.useRealTimers();
   });
 
+  it("na simulação, o visitante escreve e o agente responde pelos gatilhos", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    render(<App lang="pt" path="/como-funciona" />);
+    const chat = document.querySelector(".idemo-body") as HTMLElement;
+    const box = screen.getByRole("textbox", { name: "Escreva uma mensagem" });
+    const send = async (text: string) => {
+      await user.type(box, text);
+      await user.click(screen.getByRole("button", { name: "Enviar" }));
+      await act(async () => { vi.advanceTimersByTime(1500); });
+    };
+    await act(async () => { vi.advanceTimersByTime(1500); });
+    await send("Olá, quanto custa?");
+    expect(chat).toHaveTextContent("A clínica geral custa 15.000 Kz");
+    await send("A que horas abrem?");
+    expect(chat).toHaveTextContent("Atendemos de segunda a sexta");
+    await send("Aceitam Multicaixa?");
+    expect(chat).toHaveTextContent("Aceitamos Multicaixa Express");
+    await send("blá blá xyz");
+    expect(chat).toHaveTextContent("Desculpe, não percebi bem");
+    await send("é para o meu filho");
+    expect(chat).toHaveTextContent("Para pediatria tenho quinta");
+    await send("sábado");
+    expect(chat).toHaveTextContent("Está marcado!");
+    expect(screen.getByRole("link", { name: "Quero isto no meu negócio" })).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
   it("um endereço desconhecido mostra a página de não encontrado", () => {
     render(<App lang="pt" path="/servicos/nao-existe" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Não encontrámos esta página.");

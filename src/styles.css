@@ -918,3 +918,23 @@ h3 { letter-spacing: -0.02em; }
 .nav-links .nav-panel .nav-panel-all { margin-top: 6px; padding: 11px 14px; font-size: 0.9rem; }
 .nav-drop-btn { padding-block: 5px; }
 @media (max-width: 959px) { .hero-visual .fc-2 { display: none; } }
+
+/* Simulação: escrever livremente */
+.idemo-phone .psim-head { position: relative; }
+.idemo-reset { margin-left: auto; width: 36px; height: 36px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: var(--white); cursor: pointer; transition: background 0.2s; }
+.idemo-reset:hover { background: rgba(255, 255, 255, 0.2); }
+.idemo-body { height: 360px; }
+.idemo-replies { min-height: 0; gap: 8px; padding: 10px 10px 12px; }
+.idemo-hint { margin: 0; }
+.idemo-chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.idemo-chips .idemo-reply { width: auto; padding: 8px 12px; font-size: 0.82rem; border-radius: 999px; }
+.idemo-reply:disabled { opacity: 0.55; cursor: default; }
+.idemo-input { display: flex; gap: 8px; align-items: center; margin-top: 2px; }
+.idemo-input input { flex: 1; min-width: 0; height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--white); color: var(--ink); font: inherit; font-size: 0.92rem; box-shadow: inset 0 0 0 1px rgba(1, 79, 42, 0.14); }
+.idemo-input input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--forest); }
+.idemo-input button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--forest); color: var(--lime); cursor: pointer; transition: transform 0.2s, opacity 0.2s; }
+.idemo-input button:disabled { opacity: 0.45; cursor: default; }
+.idemo-input button:not(:disabled):hover { transform: scale(1.06); }
+.idemo-done .btn { padding: 10px 14px; font-size: 0.88rem; }
+.idemo-done p { margin-bottom: 8px; }
+.idemo-input input { font-size: 16px; }
