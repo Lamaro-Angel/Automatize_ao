@@ -43,6 +43,22 @@ function LangMenu() {
   );
 }
 
+function MobileLangs({ onPick }: { onPick: () => void }) {
+  const { t, lang, setLang } = useI18n();
+  return (
+    <div className="menu-langs" role="group" aria-label={t.nav.language}>
+      <span className="menu-langs-label">{t.nav.language}</span>
+      <div className="menu-langs-row">
+        {LANGS.map((l) => (
+          <button key={l} type="button" aria-pressed={l === lang} className={l === lang ? "on" : ""} onClick={() => { setLang(l); onPick(); }}>
+            {LANG_NAMES[l]}
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export function Nav() {
   const { t } = useI18n();
   const full = useFullSite();
@@ -106,6 +122,7 @@ export function Nav() {
         <a className="btn btn-accent" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener" onClick={() => setOpen(false)}>
           {t.nav.cta}
         </a>
+        <MobileLangs onPick={() => setOpen(false)} />
       </div>
     </header>
   );

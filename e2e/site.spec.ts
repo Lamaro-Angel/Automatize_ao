@@ -18,7 +18,9 @@ for (const v of viewports) {
 
 test("troca de idioma para francês", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "FR", exact: true }).click();
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.getByRole("button", { name: "Idioma" }).click();
+  await page.getByRole("option", { name: /Français/ }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Votre entreprise répond");
 });
 

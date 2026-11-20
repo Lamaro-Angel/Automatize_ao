@@ -385,6 +385,19 @@ h3 { letter-spacing: -0.02em; }
 .menu-mobile a:not(.btn) { color: var(--ink); border-bottom-color: var(--line); font-size: 1.25rem; }
 .menu-mobile .btn-accent { background: var(--forest); color: var(--white); }
 
+/* Logo mais discreto e idiomas guardados no menu em ecrãs pequenos */
+.brand img { height: 32px; }
+.menu-langs { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.menu-langs-label { display: block; margin-bottom: 10px; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-soft); }
+.menu-langs-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.menu-langs-row button { padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(1, 79, 42, 0.18); background: var(--white); color: var(--forest); font-size: 0.9rem; font-weight: 600; }
+.menu-langs-row button.on { background: var(--forest); border-color: var(--forest); color: var(--white); }
+@media (max-width: 959px) {
+  .nav-right .lang-menu { display: none; }
+  .brand img { height: 26px; }
+  .nav, .nav-wrap.scrolled .nav { padding-block: 10px; }
+}
+
 /* Topo com vídeo */
 .hero { display: block; min-height: auto; padding: 0; background: var(--forest); color: var(--white); overflow: visible; }
 .hero-media { position: absolute; inset: 0 0 0 auto; width: 100%; overflow: hidden; }
