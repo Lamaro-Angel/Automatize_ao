@@ -180,6 +180,18 @@ export const pt = {
     rights: "Todos os direitos reservados.",
     country: "Angola",
   },
+  legal: {
+    privacy: "Privacidade",
+    terms: "Termos de uso",
+    onlyPt: "Este documento só está disponível em português, que é a versão que vale.",
+    contactTitle: "Contacto e dados da empresa",
+    nif: "NIF",
+    email: "E-mail",
+    whatsapp: "Falar no WhatsApp",
+    waMessage: "Olá! Tenho uma pergunta sobre privacidade ou sobre os termos da Automatize.",
+    other: "Ver também",
+    formLink: "Ler a política de privacidade",
+  },
   pages: pagesPt,
 };
 export type Dict = typeof pt;

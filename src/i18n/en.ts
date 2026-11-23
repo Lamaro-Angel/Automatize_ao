@@ -181,5 +181,17 @@ export const en: Dict = {
     rights: "All rights reserved.",
     country: "Angola",
   },
+  legal: {
+    privacy: "Privacy",
+    terms: "Terms of use",
+    onlyPt: "This document is only available in Portuguese, which is the version that applies.",
+    contactTitle: "Contact and company details",
+    nif: "Tax ID (NIF)",
+    email: "Email",
+    whatsapp: "Chat on WhatsApp",
+    waMessage: "Hello! I have a question about Automatize's privacy policy or terms.",
+    other: "See also",
+    formLink: "Read the privacy policy",
+  },
   pages: pagesEn,
 };

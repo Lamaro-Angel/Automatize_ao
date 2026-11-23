@@ -205,4 +205,34 @@ describe("página", () => {
     const social = screen.getByRole("list", { name: "Redes sociais" });
     expect(within(social).getAllByRole("listitem")).toHaveLength(5);
   });
+
+  it("o rodapé tem ligações discretas para Privacidade e Termos", () => {
+    render(<App lang="pt" />);
+    const base = document.querySelector(".footer-base")!;
+    expect(within(base as HTMLElement).getByRole("link", { name: "Privacidade" })).toHaveAttribute("href", "/privacidade");
+    expect(within(base as HTMLElement).getByRole("link", { name: "Termos de uso" })).toHaveAttribute("href", "/termos");
+    const nav = screen.getByRole("navigation", { name: "Principal" });
+    expect(within(nav).queryByRole("link", { name: "Privacidade" })).toBeNull();
+  });
+
+  it("a página de privacidade mostra a lei, os direitos e o contacto", () => {
+    render(<App lang="pt" path="/privacidade" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Política de Privacidade");
+    expect(screen.getByRole("heading", { name: "10. Os seus direitos" })).toBeInTheDocument();
+    expect(screen.getAllByText(/Lei n.º 22\/11/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "Contacto e dados da empresa" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute("href", "/termos");
+  });
+
+  it("os termos têm a suspensão por atraso e a revisão por câmbio", () => {
+    render(<App lang="pt" path="/termos" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Termos de Uso");
+    expect(screen.getByText(/há mais de 5 dias/)).toBeInTheDocument();
+    expect(screen.getByText(/mais de 10%/)).toBeInTheDocument();
+  });
+
+  it("noutro idioma, avisa que o texto legal vale em português", () => {
+    render(<App lang="en" path="/termos" />);
+    expect(screen.getByText(/only available in Portuguese/)).toBeInTheDocument();
+  });
 });

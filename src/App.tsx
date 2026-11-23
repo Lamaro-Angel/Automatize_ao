@@ -11,6 +11,7 @@ import { Cta, Footer } from "./components/CtaFooter";
 import { ServicesPage } from "./pages/ServicesPage";
 import { ServicePage } from "./pages/ServicePage";
 import { HowPage } from "./pages/HowPage";
+import { LegalPage } from "./pages/LegalPage";
 
 function Home() {
   return (
@@ -30,6 +31,8 @@ function Routes() {
   if (path === "/") return <Home />;
   if (path === "/servicos") return <ServicesPage />;
   if (path === "/como-funciona") return <HowPage />;
+  if (path === "/privacidade") return <LegalPage slug="privacidade" />;
+  if (path === "/termos") return <LegalPage slug="termos" />;
   const m = path.match(/^\/servicos\/([a-z0-9-]+)$/);
   if (m) return <ServicePage slug={m[1]} />;
   return <ServicePage slug="" />;

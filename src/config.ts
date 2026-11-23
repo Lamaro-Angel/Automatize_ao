@@ -15,3 +15,13 @@ export const SOCIAL_LINKS: { name: string; label: string; url: string }[] = [
   { name: "linkedin", label: "LinkedIn", url: import.meta.env.VITE_LINKEDIN_URL ?? "" },
   { name: "tiktok", label: "TikTok", url: import.meta.env.VITE_TIKTOK_URL ?? "" },
 ];
+
+/** Dados legais da empresa, mostrados na Política de Privacidade e nos Termos de Uso.
+ *  Defina na Vercel quando a empresa estiver registada: VITE_LEGAL_NAME, VITE_LEGAL_NIF,
+ *  VITE_LEGAL_ADDRESS e VITE_CONTACT_EMAIL. Sem eles aparece só "Automatize · Luanda, Angola". */
+export const COMPANY = {
+  name: (import.meta.env.VITE_LEGAL_NAME ?? "").trim() || "Automatize",
+  nif: (import.meta.env.VITE_LEGAL_NIF ?? "").trim(),
+  address: (import.meta.env.VITE_LEGAL_ADDRESS ?? "").trim() || "Luanda, Angola",
+  email: (import.meta.env.VITE_CONTACT_EMAIL ?? "").trim(),
+};

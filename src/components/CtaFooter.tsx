@@ -64,7 +64,7 @@ export function Footer() {
         </div>
       </div>
       <div className="wrap footer-base">
-        <span>© {new Date().getFullYear()} Automatize. {t.footer.rights}</span>
+        <span>© {new Date().getFullYear()} Automatize. {t.footer.rights} <span className="footer-legal">· <Link to="/privacidade">{t.legal.privacy}</Link> · <Link to="/termos">{t.legal.terms}</Link></span></span>
         <span><a href="https://www.instagram.com/angel9amaro" target="_blank" rel="noopener">by Angel Amaro</a> · {t.footer.country}</span>
       </div>
     </footer>
