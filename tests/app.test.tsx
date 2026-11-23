@@ -34,11 +34,11 @@ describe("página", () => {
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
-  it("o topo tem uma foto (sem telemóvel simulado) e os selos de confiança", () => {
+  it("o topo tem o logótipo (sem telemóvel simulado) e os selos de confiança", () => {
     const { container } = render(<App lang="pt" />);
     expect(container.querySelector("video")).toBeNull();
     expect(container.querySelector(".hero .psim")).toBeNull();
-    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/img/hero-energia-1200.webp");
+    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/brand/automatize-simbolo-lima.svg");
     expect(container.querySelectorAll(".trust li")).toHaveLength(3);
     expect(container.querySelectorAll(".checks li")).toHaveLength(3);
   });

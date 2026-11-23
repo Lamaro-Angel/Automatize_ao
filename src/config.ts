@@ -25,3 +25,7 @@ export const COMPANY = {
   address: (import.meta.env.VITE_LEGAL_ADDRESS ?? "").trim() || "Luanda, Angola",
   email: (import.meta.env.VITE_CONTACT_EMAIL ?? "").trim(),
 };
+
+/** Foto do assistente do site. Por agora o logótipo; para trocar, ponha a foto em
+ *  public/img/assistente.webp e mude este caminho (ou defina VITE_ASSISTANT_AVATAR). */
+export const ASSISTANT_AVATAR: string = (import.meta.env.VITE_ASSISTANT_AVATAR ?? "").trim() || "/brand/automatize-simbolo-lima.svg";

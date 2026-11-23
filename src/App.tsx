@@ -12,6 +12,8 @@ import { ServicesPage } from "./pages/ServicesPage";
 import { ServicePage } from "./pages/ServicePage";
 import { HowPage } from "./pages/HowPage";
 import { LegalPage } from "./pages/LegalPage";
+import { LaunchPage } from "./pages/LaunchPage";
+import { ChatWidget } from "./components/ChatWidget";
 
 function Home() {
   return (
@@ -42,6 +44,7 @@ function Page() {
   const { lang } = useI18n();
   const { path } = useRouter();
   useReveal(`${path}|${lang}`);
+  if (path === "/lancamento") return <LaunchPage />;
   return (
     <>
       <a className="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -50,6 +53,7 @@ function Page() {
         <Routes />
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }
