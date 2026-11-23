@@ -42,7 +42,7 @@ test("Serviços leva à lista e cada serviço tem a sua página (também ao abri
   await expect(page).toHaveURL(/\/servicos$/);
   await page.locator('.services-grid a[href="/servicos/api-de-voz"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("API de voz");
-  await expect(page.getByRole("note")).toContainText("em produção");
+  await expect(page.getByRole("note")).toContainText("chega em breve");
   await page.goBack();
   await expect(page).toHaveURL(/\/servicos$/);
   await page.goto("/servicos/whatsapp");
