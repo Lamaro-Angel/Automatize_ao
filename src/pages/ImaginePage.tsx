@@ -17,7 +17,7 @@ export function ImaginePage() {
 
   return (
     <section className="im-stage" data-theme="dark" aria-labelledby="im-title">
-      <img className="im-bg" src="/img/setor-ensino-1200.webp" srcSet="/img/setor-ensino-640.webp 640w, /img/setor-ensino-1200.webp 1200w" sizes="100vw" alt="" />
+      <img className="im-bg" src="/img/imagine-1200.webp" srcSet="/img/imagine-640.webp 640w, /img/imagine-1200.webp 1200w, /img/imagine-1672.webp 1672w" sizes="100vw" alt="" />
       <div className="im-tint" aria-hidden="true" />
       <h1 id="im-title" className="sr-only">{x.title}</h1>
       <div className="im-actions">
