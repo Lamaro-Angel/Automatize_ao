@@ -69,7 +69,7 @@ export function Sectors() {
             <div className="wa-float" aria-hidden="true">
               <span className="wa-avatar"><img src="/brand/automatize-simbolo-lima.svg" alt="" width="28" height="21" /></span>
               <div>
-                <strong>Margarida Matias</strong>
+                <strong>Yara Yaela</strong>
                 <small>online</small>
               </div>
             </div>
