@@ -1,6 +1,9 @@
 import { useI18n } from "../i18n";
 import { Link } from "../router";
-import { Img } from "./Img";
+import { lazy, Suspense } from "react";
+
+const HeroLogo3D = lazy(() => import("./HeroLogo3D"));
+const FlatLogo = () => <div className="hero-3d-canvas"><img className="hero-3d-flat" src="/brand/automatize-simbolo-lima.svg" alt="" width="420" height="310" /></div>;
 
 const Check = () => (
   <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -17,7 +20,6 @@ const TRUST_ICONS = [
 
 export function Hero() {
   const { t } = useI18n();
-  const c = t.chat;
   return (
     <section id="topo" className="hero" data-theme="dark">
       <div className="wrap hero-inner">
@@ -35,23 +37,17 @@ export function Hero() {
           <p className="lead hero-fade">{t.hero.text}</p>
           <div className="actions hero-fade">
             <a className="btn btn-accent btn-lg" href="#reservar">{t.hero.primary}</a>
-            <Link className="btn btn-ghost btn-lg" to="/servicos">{t.hero.secondary}</Link>
+            <Link className="btn btn-ghost btn-lg" to="/produtos">{t.hero.secondary}</Link>
           </div>
           <ul className="checks hero-fade">
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}
           </ul>
         </div>
-        <figure className="hero-visual">
-          <Img name="hero-energia" alt={t.hero.imageAlt} eager sizes="(max-width: 960px) 92vw, 520px" />
-          <div className="float-card fc-1">
-            <span className="dot" />
-            <div><strong>{c.card.title}</strong><small>{c.card.when}</small></div>
-          </div>
-          <div className="float-card fc-2">
-            <span className="dot" />
-            <div><strong>{c.card.reminder}</strong><small>{t.chat.reminderTag}</small></div>
-          </div>
-        </figure>
+        <div className="hero-visual hero-3d" aria-hidden="true">
+          <Suspense fallback={<FlatLogo />}>
+            <HeroLogo3D />
+          </Suspense>
+        </div>
       </div>
       <div className="wrap trust-wrap">
         <ul className="trust">

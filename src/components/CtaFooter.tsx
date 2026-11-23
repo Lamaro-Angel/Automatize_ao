@@ -51,8 +51,9 @@ export function Footer() {
           <h4>{t.footer.nav}</h4>
           <ul>
             <li><Link to="/">{t.nav.home}</Link></li>
-            <li><Link to="/servicos">{t.nav.services}</Link></li>
+            <li><Link to="/produtos">{t.nav.services}</Link></li>
             <li><Link to="/como-funciona">{t.nav.how}</Link></li>
+            <li><Link to="/imagine">{t.nav.imagine}</Link></li>
             <li><Link to="/#setores">{t.nav.sectors}</Link></li>
             <li><Link to="/#faq">{t.nav.faq}</Link></li>
             <li><a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{t.nav.cta}</a></li>
@@ -60,11 +61,11 @@ export function Footer() {
         </div>
         <div>
           <h4>{t.footer.services}</h4>
-          <ul>{t.pages.services.map((sv) => <li key={sv.slug}><Link to={`/servicos/${sv.slug}`}>{sv.name}</Link></li>)}</ul>
+          <ul>{t.pages.services.map((sv) => <li key={sv.slug}><Link to={`/produtos/${sv.slug}`}>{sv.name}</Link></li>)}</ul>
         </div>
       </div>
       <div className="wrap footer-base">
-        <span>© {new Date().getFullYear()} Automatize. {t.footer.rights}</span>
+        <span>© {new Date().getFullYear()} Automatize. {t.footer.rights} <span className="footer-legal">· <Link to="/privacidade">{t.legal.privacy}</Link> · <Link to="/termos">{t.legal.terms}</Link></span></span>
         <span><a href="https://www.instagram.com/angel9amaro" target="_blank" rel="noopener">by Angel Amaro</a> · {t.footer.country}</span>
       </div>
     </footer>

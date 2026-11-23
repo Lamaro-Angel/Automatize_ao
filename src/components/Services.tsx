@@ -1,4 +1,5 @@
 import { useI18n } from "../i18n";
+import { usdOf } from "../lib/money";
 import { whatsappLink } from "../config";
 import { Link } from "../router";
 import { ServiceIcon } from "./serviceIcons";
@@ -13,7 +14,7 @@ export function ServiceCard({ s, flagship }: { s: ServicePage; flagship?: boolea
   const soon = s.status === "production";
   const pic = SERVICE_IMAGES[s.slug];
   return (
-    <Link to={`/servicos/${s.slug}`} className={`service reveal ${soon ? "soon" : ""} ${flagship ? "flagship" : ""}`} aria-label={`${s.name}. ${u.details}`}>
+    <Link to={`/produtos/${s.slug}`} className={`service reveal ${soon ? "soon" : ""} ${flagship ? "flagship" : ""}`} aria-label={`${s.name}. ${u.details}`}>
       {pic && <div className="service-img"><Img name={pic.img} position={pic.pos} alt={pic.alt[lang]} sizes="(max-width: 720px) 90vw, (max-width: 1100px) 45vw, 360px" /></div>}
       <div className="service-top">
         <span className="icon"><ServiceIcon slug={s.slug} /></span>
@@ -24,7 +25,7 @@ export function ServiceCard({ s, flagship }: { s: ServicePage; flagship?: boolea
       {s.names && <p className="service-names"><span>{t.services.namesLabel}</span> {s.names}</p>}
       <div className="service-foot">
         {s.priceFrom
-          ? <span className="service-price"><small>{u.from}</small> {s.priceFrom} <small>{s.priceUnit}</small></span>
+          ? <span className="service-price"><small>{u.from}</small> {s.priceFrom} <small>{s.priceUnit} · {usdOf(s.priceFrom, lang)}</small></span>
           : <span className="service-price service-quote">{u.custom}</span>}
         <span className="service-more">{u.details} <Icon name="arrow" size={16} /></span>
       </div>
@@ -55,7 +56,7 @@ export function Services({ showVoiceApi = false, showAllLink = true, showHead = 
               <h3 id="voice-api-title">{v.title}</h3>
               <p>{v.text}</p>
               <div className="voice-api-actions">
-                <Link className="btn btn-accent" to="/servicos/api-de-voz">{t.pages.ui.details}</Link>
+                <Link className="btn btn-accent" to="/produtos/api-de-voz">{t.pages.ui.details}</Link>
                 <a className="btn btn-ghost" href={whatsappLink(v.waMessage)} target="_blank" rel="noopener">{v.cta}</a>
               </div>
             </div>
@@ -74,7 +75,7 @@ export function Services({ showVoiceApi = false, showAllLink = true, showHead = 
           {t.pages.services.map((sv, i) => <ServiceCard key={sv.slug} s={sv} flagship={i === 0} />)}
         </div>
         {showAllLink && (
-          <p className="services-all reveal"><Link className="btn btn-primary" to="/servicos">{t.pages.ui.detail.back} <Icon name="arrow" size={18} /></Link></p>
+          <p className="services-all reveal"><Link className="btn btn-primary" to="/produtos">{t.pages.ui.detail.back} <Icon name="arrow" size={18} /></Link></p>
         )}
       </div>
     </section>

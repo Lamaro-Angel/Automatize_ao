@@ -1,3 +1,4 @@
+import { Link } from "../router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useI18n } from "../i18n";
 import { whatsappLink } from "../config";
@@ -178,7 +179,7 @@ export function Lead() {
                   <a href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{f.whatsapp}</a>
                 </p>
               )}
-              <p className="wl-privacy">{f.privacy}</p>
+              <p className="wl-privacy">{f.privacy} <Link to="/privacidade">{t.legal.formLink}</Link></p>
             </form>
           )}
         </div>

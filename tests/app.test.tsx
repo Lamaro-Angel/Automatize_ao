@@ -34,11 +34,11 @@ describe("página", () => {
     for (const a of links) expect(a).toHaveAttribute("href", "#contacto");
   });
 
-  it("o topo tem uma foto (sem telemóvel simulado) e os selos de confiança", () => {
+  it("o topo tem o logótipo (sem telemóvel simulado) e os selos de confiança", () => {
     const { container } = render(<App lang="pt" />);
     expect(container.querySelector("video")).toBeNull();
     expect(container.querySelector(".hero .psim")).toBeNull();
-    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/img/hero-energia-1200.webp");
+    expect(container.querySelector(".hero-visual img")).toHaveAttribute("src", "/brand/automatize-simbolo-lima.svg");
     expect(container.querySelectorAll(".trust li")).toHaveLength(3);
     expect(container.querySelectorAll(".checks li")).toHaveLength(3);
   });
@@ -47,8 +47,8 @@ describe("página", () => {
     const { container } = render(<App lang="pt" />);
     const cards = container.querySelectorAll<HTMLAnchorElement>(".services-grid .service");
     expect(cards).toHaveLength(6);
-    expect(cards[0]).toHaveAttribute("href", "/servicos/whatsapp");
-    expect(cards[0]).toHaveTextContent("Serviço principal");
+    expect(cards[0]).toHaveAttribute("href", "/produtos/whatsapp");
+    expect(cards[0]).toHaveTextContent("Produto principal");
     expect(cards[0]).toHaveTextContent("35.000 Kz");
     cards.forEach((c) => expect(c.querySelector(".service-img img")).not.toBeNull());
     Array.from(cards).slice(1).forEach((c) => {
@@ -98,7 +98,7 @@ describe("página", () => {
   it("o menu leva às páginas Serviços e Como funciona e aos setores e perguntas", () => {
     render(<App lang="pt" />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    expect(within(nav).getByRole("button", { name: "Serviços" })).toHaveAttribute("aria-expanded", "false");
+    expect(within(nav).getByRole("button", { name: "Produtos" })).toHaveAttribute("aria-expanded", "false");
     expect(within(nav).getByRole("link", { name: "Como funciona" })).toHaveAttribute("href", "/como-funciona");
     expect(within(nav).getByRole("link", { name: "Sectores" })).toHaveAttribute("href", "/#setores");
     expect(within(nav).getByRole("link", { name: "Perguntas" })).toHaveAttribute("href", "/#faq");
@@ -107,22 +107,22 @@ describe("página", () => {
   it("o botão Serviços tem seta e mostra todos os serviços", async () => {
     render(<App lang="pt" />);
     const nav = screen.getByRole("navigation", { name: "Principal" });
-    const btn = within(nav).getByRole("button", { name: "Serviços" });
+    const btn = within(nav).getByRole("button", { name: "Produtos" });
     expect(btn.querySelector(".chev")).not.toBeNull();
     await userEvent.click(btn);
     expect(btn).toHaveAttribute("aria-expanded", "true");
     const panel = document.getElementById("menu-servicos")!;
     expect(within(panel).getAllByRole("link")).toHaveLength(7);
-    expect(within(panel).getByRole("link", { name: /Agentes de voz/ })).toHaveAttribute("href", "/servicos/agentes-de-voz");
-    expect(within(panel).getByRole("link", { name: /Ver todos os serviços/ })).toHaveAttribute("href", "/servicos");
+    expect(within(panel).getByRole("link", { name: /Agentes de voz/ })).toHaveAttribute("href", "/produtos/agentes-de-voz");
+    expect(within(panel).getByRole("link", { name: /Ver todos os produtos/ })).toHaveAttribute("href", "/produtos");
   });
 
   it("clicar num serviço abre a página de detalhes, sem preços fora do WhatsApp", async () => {
-    const { container } = render(<App lang="pt" path="/servicos" />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Escolha o serviço");
-    await userEvent.click(container.querySelector('.services-grid a[href="/servicos/agentes-de-voz"]')!);
+    const { container } = render(<App lang="pt" path="/produtos" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Escolha o produto");
+    await userEvent.click(container.querySelector('.services-grid a[href="/produtos/agentes-de-voz"]')!);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Agentes de voz");
-    expect(screen.getByRole("note")).toHaveTextContent("Este serviço chega em breve.");
+    expect(screen.getByRole("note")).toHaveTextContent("Este produto chega em breve.");
     expect(screen.queryByText(/Kz/)).toBeNull();
     expect(screen.getByRole("heading", { name: "Orçamento à medida, sem compromisso." })).toBeInTheDocument();
     expect(document.querySelector(".page-photo img")).toHaveAttribute("src", "/img/servico-voz-1200.webp");
@@ -130,7 +130,7 @@ describe("página", () => {
   });
 
   it("um serviço disponível não mostra o aviso de produção", () => {
-    render(<App lang="pt" path="/servicos/sites-profissionais" />);
+    render(<App lang="pt" path="/produtos/sites-profissionais" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Sites profissionais");
     expect(screen.queryByRole("note")).toBeNull();
   });
@@ -196,7 +196,7 @@ describe("página", () => {
   });
 
   it("um endereço desconhecido mostra a página de não encontrado", () => {
-    render(<App lang="pt" path="/servicos/nao-existe" />);
+    render(<App lang="pt" path="/produtos/nao-existe" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Não encontrámos esta página.");
   });
 
@@ -204,5 +204,35 @@ describe("página", () => {
     render(<App lang="pt" />);
     const social = screen.getByRole("list", { name: "Redes sociais" });
     expect(within(social).getAllByRole("listitem")).toHaveLength(5);
+  });
+
+  it("o rodapé tem ligações discretas para Privacidade e Termos", () => {
+    render(<App lang="pt" />);
+    const base = document.querySelector(".footer-base")!;
+    expect(within(base as HTMLElement).getByRole("link", { name: "Privacidade" })).toHaveAttribute("href", "/privacidade");
+    expect(within(base as HTMLElement).getByRole("link", { name: "Termos de uso" })).toHaveAttribute("href", "/termos");
+    const nav = screen.getByRole("navigation", { name: "Principal" });
+    expect(within(nav).queryByRole("link", { name: "Privacidade" })).toBeNull();
+  });
+
+  it("a página de privacidade mostra a lei, os direitos e o contacto", () => {
+    render(<App lang="pt" path="/privacidade" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Política de Privacidade");
+    expect(screen.getByRole("heading", { name: "10. Os seus direitos" })).toBeInTheDocument();
+    expect(screen.getAllByText(/Lei n.º 22\/11/).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: "Contacto e dados da empresa" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute("href", "/termos");
+  });
+
+  it("os termos têm a suspensão por atraso e a revisão por câmbio", () => {
+    render(<App lang="pt" path="/termos" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Termos de Uso");
+    expect(screen.getByText(/há mais de 5 dias/)).toBeInTheDocument();
+    expect(screen.getByText(/mais de 10%/)).toBeInTheDocument();
+  });
+
+  it("noutro idioma, avisa que o texto legal vale em português", () => {
+    render(<App lang="en" path="/termos" />);
+    expect(screen.getByText(/only available in Portuguese/)).toBeInTheDocument();
   });
 });

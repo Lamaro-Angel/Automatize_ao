@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useI18n } from "../i18n";
-import { whatsappLink } from "../config";
+import { usdOf, withUsd } from "../lib/money";
+import { whatsappLink, USD_RATE } from "../config";
 import { Link } from "../router";
 import { Img } from "../components/Img";
 import { SERVICE_IMAGES } from "../serviceImages";
@@ -40,7 +41,7 @@ export function ServicePage({ slug }: { slug: string }) {
         <div className="wrap">
           <h1 className="display page-title">{u.detail.notFoundTitle}</h1>
           <p className="lead">{u.detail.notFoundText}</p>
-          <p><Link className="btn btn-accent btn-lg" to="/servicos">{u.detail.back}</Link></p>
+          <p><Link className="btn btn-accent btn-lg" to="/produtos">{u.detail.back}</Link></p>
         </div>
       </header>
     );
@@ -58,7 +59,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link to="/">{u.detail.breadcrumbHome}</Link><span>/</span>
-              <Link to="/servicos">{u.detail.breadcrumbServices}</Link><span>/</span>
+              <Link to="/produtos">{u.detail.breadcrumbServices}</Link><span>/</span>
               <span aria-current="page">{s.name}</span>
             </nav>
             <p className="eyebrow"><span className={`tag ${soon ? "tag-soon-dark" : ""}`}>{soon ? u.production : u.available}</span></p>
@@ -131,13 +132,14 @@ export function ServicePage({ slug }: { slug: string }) {
               {s.plans!.map((p) => (
                 <article key={p.name} className={`plan reveal ${p.highlight ? "highlight" : ""}`}>
                   <h3>{p.name}</h3>
-                  <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{p.unit}</small>}</p>
+                  <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{withUsd(p.unit, lang)}</small>}</p>
+                {usdOf(p.price, lang) && <p className="plan-usd">{usdOf(p.price, lang)} {p.unit?.split(" · ")[0]}</p>}
                   <ul>{p.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
                   <a className={`btn ${p.highlight ? "btn-accent" : "btn-primary"}`} href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
                 </article>
               ))}
             </div>
-            <p className="price-note">{u.priceNote}</p>
+            <p className="price-note">{u.priceNote.replace("{rate}", String(USD_RATE))}</p>
           </div>
         </section>
       ) : (
@@ -167,7 +169,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <ul className="others-list">
             {others.map((o) => (
               <li key={o.slug}>
-                <Link to={`/servicos/${o.slug}`}><span className="icon"><ServiceIcon slug={o.slug} size={22} /></span><span>{o.name}</span><Icon name="arrow" size={16} /></Link>
+                <Link to={`/produtos/${o.slug}`}><span className="icon"><ServiceIcon slug={o.slug} size={22} /></span><span>{o.name}</span><Icon name="arrow" size={16} /></Link>
               </li>
             ))}
           </ul>

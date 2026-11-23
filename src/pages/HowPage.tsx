@@ -64,7 +64,7 @@ export function HowPage() {
           </ul>
           <p className="how-actions reveal">
             <a className="btn btn-primary btn-lg" href={whatsappLink(t.hero.waMessage)} target="_blank" rel="noopener">{h.ctaButton}</a>
-            <Link className="btn btn-outline btn-lg" to="/servicos">{h.servicesButton}</Link>
+            <Link className="btn btn-outline btn-lg" to="/produtos">{h.servicesButton}</Link>
           </p>
         </div>
       </section>
