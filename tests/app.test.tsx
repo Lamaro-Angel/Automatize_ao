@@ -48,20 +48,20 @@ describe("página", () => {
     const cards = container.querySelectorAll<HTMLAnchorElement>(".services-grid .service");
     expect(cards).toHaveLength(6);
     expect(cards[0]).toHaveAttribute("href", "/servicos/whatsapp");
-    expect(cards[0]).toHaveTextContent("Principal produto");
+    expect(cards[0]).toHaveTextContent("Serviço principal");
     expect(cards[0]).toHaveTextContent("35.000 Kz");
     cards.forEach((c) => expect(c.querySelector(".service-img img")).not.toBeNull());
     Array.from(cards).slice(1).forEach((c) => {
       expect(c).not.toHaveTextContent("Kz");
       expect(c).toHaveTextContent("Orçamento à medida");
     });
-    expect(screen.getAllByText("Em produção")).toHaveLength(3);
+    expect(screen.getAllByText("Em breve")).toHaveLength(3);
   });
 
   it("os separadores por setor mudam o conteúdo e o pedido de WhatsApp", async () => {
     const user = userEvent.setup();
     render(<App lang="pt" />);
-    const tabs = within(screen.getByRole("tablist", { name: "Por setor" })).getAllByRole("tab");
+    const tabs = within(screen.getByRole("tablist", { name: "Por sector" })).getAllByRole("tab");
     expect(tabs).toHaveLength(6);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
     const panel = screen.getByRole("tabpanel");
@@ -76,7 +76,7 @@ describe("página", () => {
 
   it("o FAQ abre e fecha as respostas", async () => {
     render(<App lang="pt" />);
-    const q1 = screen.getByRole("button", { name: /número de WhatsApp/i });
+    const q1 = screen.getByRole("button", { name: /Posso usar o agente/i });
     const q2 = screen.getByRole("button", { name: /português de Angola/i });
     expect(q1).toHaveAttribute("aria-expanded", "true");
     expect(q2).toHaveAttribute("aria-expanded", "false");
@@ -100,7 +100,7 @@ describe("página", () => {
     const nav = screen.getByRole("navigation", { name: "Principal" });
     expect(within(nav).getByRole("button", { name: "Serviços" })).toHaveAttribute("aria-expanded", "false");
     expect(within(nav).getByRole("link", { name: "Como funciona" })).toHaveAttribute("href", "/como-funciona");
-    expect(within(nav).getByRole("link", { name: "Setores" })).toHaveAttribute("href", "/#setores");
+    expect(within(nav).getByRole("link", { name: "Sectores" })).toHaveAttribute("href", "/#setores");
     expect(within(nav).getByRole("link", { name: "Perguntas" })).toHaveAttribute("href", "/#faq");
   });
 
@@ -122,11 +122,11 @@ describe("página", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Escolha o serviço");
     await userEvent.click(container.querySelector('.services-grid a[href="/servicos/agentes-de-voz"]')!);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Agentes de voz");
-    expect(screen.getByRole("note")).toHaveTextContent("Este serviço está em produção.");
+    expect(screen.getByRole("note")).toHaveTextContent("Este serviço chega em breve.");
     expect(screen.queryByText(/Kz/)).toBeNull();
     expect(screen.getByRole("heading", { name: "Orçamento à medida, sem compromisso." })).toBeInTheDocument();
     expect(document.querySelector(".page-photo img")).toHaveAttribute("src", "/img/servico-voz-1200.webp");
-    expect(screen.getByText(/Marina Manuel · Margarida Matias/)).toBeInTheDocument();
+    expect(screen.getByText(/Yara Yaela · Marina Manuel · Arsénio Miguel/)).toBeInTheDocument();
   });
 
   it("um serviço disponível não mostra o aviso de produção", () => {
@@ -137,7 +137,7 @@ describe("página", () => {
 
   it("a página Como funciona tem os passos e a conversa de exemplo", () => {
     const { container } = render(<App lang="pt" path="/como-funciona" />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Do primeiro contacto ao lembrete");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("O que acontece quando um cliente lhe escreve.");
     expect(container.querySelectorAll(".timeline-step")).toHaveLength(4);
     expect(container.querySelector(".psim")).not.toBeNull();
   });

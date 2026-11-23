@@ -61,7 +61,7 @@ export const en: Dict = {
     text: "From WhatsApp to voice, from websites to apps: one partner in Angola, with the same brand and the same care in every service.",
     namesLabel: "Meet",
     voiceApi: {
-      tag: "In production",
+      tag: "Coming soon",
       eyebrow: "Featured",
       title: "Voice API",
       text: "For companies and developers who want to offer AI assistants with a natural voice to their own customers, without building everything from scratch.",
@@ -116,9 +116,9 @@ export const en: Dict = {
     eyebrow: "Who it's for",
     title: "From independent professionals to large companies.",
     items: [
-      { title: "Large companies", text: "Support at scale, integration with your systems and dedicated follow-up.", points: ["Integration with internal systems", "Multiple agents and teams", "Reports and control"] },
       { title: "SMEs", text: "The team that never sleeps: it answers, sells and books while you run the business.", points: ["Restaurants, clinics, shops, workshops", "Catalogue, prices and orders", "Ready in a few days"] },
-      { title: "Individuals", text: "For the professional who works alone and can't answer the phone all day.", points: ["Tutors, beauticians, lawyers", "Calendar and reminders", "Simple, affordable plan"] },
+      { title: "Independent professionals", text: "For people who work alone and can't answer the phone all day.", points: ["Tutors, beauticians, lawyers", "Calendar and reminders", "Essential plan, from 35,000 Kz a month"] },
+      { title: "Large companies", text: "Customer service at scale, connected to your systems, with dedicated follow-up.", points: ["Connection to internal systems", "Several agents, numbers and branches", "Reports and control"] },
     ],
   },
   faq: {
@@ -131,7 +131,7 @@ export const en: Dict = {
       { q: "What if the agent doesn't know the answer?", a: "It hands the conversation to you or your team, with a summary of what was said, and tells the customer." },
       { q: "How long does it take to be ready?", a: "It depends on the size of the business. A simple customer-service and booking agent can be running in a few days." },
       { q: "How much does it cost?", a: "The WhatsApp AI agent starts at 35,000 Kz a month. Our other services are quoted individually: tell us what you need and we'll send a written proposal, with no commitment." },
-      { q: "Do the services in production work already?", a: "Not yet. The ones in production, such as voice agents, the personal assistant and the voice API, already have all the details, and you can ask to be among the first to use them." },
+      { q: "Can my WhatsApp number get blocked?", a: "We only use the official WhatsApp API from Meta, never QR-code connections, which are the most common cause of bans. Your number works within the rules." },
     ],
   },
   cta: {

@@ -61,7 +61,7 @@ export const fr: Dict = {
     text: "De WhatsApp à la voix, du site à l'application : un seul partenaire en Angola, avec la même marque et le même soin dans chaque service.",
     namesLabel: "Découvrez",
     voiceApi: {
-      tag: "En production",
+      tag: "Bientôt",
       eyebrow: "À la une",
       title: "API vocale",
       text: "Pour les entreprises et les développeurs qui veulent proposer à leurs propres clients des assistants IA à la voix naturelle, sans tout construire de zéro.",
@@ -116,9 +116,9 @@ export const fr: Dict = {
     eyebrow: "Pour qui",
     title: "Du professionnel indépendant à la grande entreprise.",
     items: [
-      { title: "Grandes entreprises", text: "Service client à grande échelle, intégration à vos systèmes et suivi dédié.", points: ["Intégration aux systèmes internes", "Plusieurs agents et équipes", "Rapports et contrôle"] },
       { title: "PME", text: "L'équipe qui ne dort jamais : elle répond, vend et planifie pendant que vous gérez l'entreprise.", points: ["Restaurants, cliniques, boutiques, garages", "Catalogue, prix et commandes", "Prêt en quelques jours"] },
-      { title: "Particuliers", text: "Pour le professionnel qui travaille seul et ne peut pas décrocher son téléphone toute la journée.", points: ["Répétiteurs, esthéticiennes, avocats", "Agenda et rappels", "Offre simple et abordable"] },
+      { title: "Indépendants", text: "Pour ceux qui travaillent seuls et ne peuvent pas décrocher le téléphone toute la journée.", points: ["Répétiteurs, esthéticiennes, avocats", "Agenda et rappels", "Formule Essentiel, dès 35 000 Kz par mois"] },
+      { title: "Grandes entreprises", text: "Service client à grande échelle, relié à vos systèmes, avec un suivi dédié.", points: ["Liaison avec les systèmes internes", "Plusieurs agents, numéros et agences", "Rapports et contrôle"] },
     ],
   },
   faq: {
@@ -131,7 +131,7 @@ export const fr: Dict = {
       { q: "Et si l'agent ne sait pas répondre ?", a: "Il vous passe la conversation, à vous ou à votre équipe, avec un résumé de ce qui a été dit, et prévient le client." },
       { q: "Combien de temps faut-il pour être prêt ?", a: "Cela dépend de la taille de l'entreprise. Un agent simple de service client et de réservations peut fonctionner en quelques jours." },
       { q: "Combien ça coûte ?", a: "L'agent IA sur WhatsApp commence à 35 000 Kz par mois. Nos autres services font l'objet d'un devis sur mesure : dites-nous ce dont vous avez besoin et nous vous envoyons une proposition écrite, sans engagement." },
-      { q: "Les services en production fonctionnent-ils déjà ?", a: "Pas encore. Ceux en production, comme les agents vocaux, l'assistant personnel et l'API vocale, ont déjà tous les détails, et vous pouvez demander à être parmi les premiers à les utiliser." },
+      { q: "Mon numéro WhatsApp peut-il être bloqué ?", a: "Nous utilisons uniquement l'API officielle de WhatsApp, de Meta, et jamais de connexions par code QR, la cause la plus fréquente de blocages. Votre numéro fonctionne dans les règles." },
     ],
   },
   cta: {
