@@ -27,6 +27,11 @@ async function ask(messages: Msg[], lang: string): Promise<string> {
   return offlineReply(last);
 }
 
+/** Abre o assistente e faz-lhe uma pergunta (usado, por exemplo, no "Saber mais" do Imagine). */
+export function askAssistant(question: string) {
+  window.dispatchEvent(new CustomEvent<string>("automatize:ask", { detail: question }));
+}
+
 /** Assistente do site: botão flutuante que abre uma conversa com a IA da Automatize. */
 export function ChatWidget() {
   const { t, lang } = useI18n();
@@ -79,6 +84,16 @@ export function ChatWidget() {
   };
 
   const askTeaser = (q: string) => { setOpen(true); void send(q); };
+  const sendRef = useRef(send);
+  sendRef.current = send;
+  useEffect(() => {
+    const onAsk = (e: Event) => {
+      const q = (e as CustomEvent<string>).detail;
+      if (typeof q === "string" && q) { setOpen(true); void sendRef.current(q); }
+    };
+    window.addEventListener("automatize:ask", onAsk);
+    return () => window.removeEventListener("automatize:ask", onAsk);
+  }, []);
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); void send(text); };
 

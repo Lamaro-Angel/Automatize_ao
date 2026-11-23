@@ -125,12 +125,15 @@ describe("produtos, dólares, perguntas do assistente e Imagine", () => {
     expect(q()).toBe("O agente funciona no meu número?");
   });
 
-  it("a página Imagine tem os formatos, os temas e o botão de inscrição", () => {
-    render(<App lang="pt" path="/imagine" />);
+  it("a página Imagine só tem o fundo, os dois botões e o cronómetro", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const { container } = render(<App lang="pt" path="/imagine" />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Imagine");
-    expect(screen.getByRole("heading", { name: "Workshop" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Formação" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Agentes de IA no n8n" })).toBeInTheDocument();
-    expect(screen.getAllByRole("link", { name: "Quero participar" }).length).toBeGreaterThan(0);
+    expect(container.querySelector(".im-bg")).not.toBeNull();
+    expect(screen.getByRole("link", { name: "Quero participar" })).toBeInTheDocument();
+    expect(container.querySelector(".im-timer")).toHaveAttribute("role", "timer");
+    await userEvent.click(screen.getByRole("button", { name: "Saber mais" }));
+    const dlg = screen.getByRole("dialog", { name: "Assistente Automatize" });
+    expect(await within(dlg).findByText(/workshops e formações/)).toBeInTheDocument();
   });
 });
