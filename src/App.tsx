@@ -12,6 +12,9 @@ import { ServicesPage } from "./pages/ServicesPage";
 import { ServicePage } from "./pages/ServicePage";
 import { HowPage } from "./pages/HowPage";
 import { LegalPage } from "./pages/LegalPage";
+import { LaunchPage } from "./pages/LaunchPage";
+import { ImaginePage } from "./pages/ImaginePage";
+import { ChatWidget } from "./components/ChatWidget";
 
 function Home() {
   return (
@@ -29,11 +32,12 @@ function Home() {
 function Routes() {
   const { path } = useRouter();
   if (path === "/") return <Home />;
-  if (path === "/servicos") return <ServicesPage />;
+  if (path === "/produtos" || path === "/servicos") return <ServicesPage />;
   if (path === "/como-funciona") return <HowPage />;
+  if (path === "/imagine") return <ImaginePage />;
   if (path === "/privacidade") return <LegalPage slug="privacidade" />;
   if (path === "/termos") return <LegalPage slug="termos" />;
-  const m = path.match(/^\/servicos\/([a-z0-9-]+)$/);
+  const m = path.match(/^\/(?:produtos|servicos)\/([a-z0-9-]+)$/);
   if (m) return <ServicePage slug={m[1]} />;
   return <ServicePage slug="" />;
 }
@@ -42,6 +46,7 @@ function Page() {
   const { lang } = useI18n();
   const { path } = useRouter();
   useReveal(`${path}|${lang}`);
+  if (path === "/lancamento") return <LaunchPage />;
   return (
     <>
       <a className="skip" href="#conteudo">Saltar para o conteúdo</a>
@@ -50,6 +55,7 @@ function Page() {
         <Routes />
       </main>
       <Footer />
+      <ChatWidget />
     </>
   );
 }

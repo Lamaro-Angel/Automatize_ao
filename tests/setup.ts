@@ -13,3 +13,5 @@ window.matchMedia = window.matchMedia || ((q: string) => ({
   matches: false, media: q, onchange: null,
   addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false,
 }));
+// jsdom não tem canvas: devolve null (o logótipo 3D usa a versão plana).
+HTMLCanvasElement.prototype.getContext = (() => null) as never;

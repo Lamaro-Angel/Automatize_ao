@@ -51,6 +51,7 @@ export const privacy: LegalDoc = {
         "Conversas connosco: as mensagens e notas de voz que nos envia pelo WhatsApp ou por e-mail.",
         "Clientes: dados de contacto e de facturação, dados do negócio usados para preparar o agente (serviços, preços, horários e regras) e o registo dos pagamentos.",
         "Conversas tratadas pelos agentes: mensagens, notas de voz, chamadas, marcações e lembretes entre o negócio e os seus clientes.",
+        "Assistente do site: as perguntas que escreve no assistente são enviadas ao nosso servidor e ao modelo de IA só para gerar a resposta. Não guardamos estas conversas. Não escreva dados pessoais sensíveis no assistente.",
         "Dados técnicos: o servidor regista, por razões de segurança, o endereço IP, o navegador e a hora de cada pedido.",
         "No seu navegador guardamos apenas o idioma que escolheu. Não usamos cookies de publicidade nem ferramentas de seguimento de terceiros.",
       ],
