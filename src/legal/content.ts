@@ -204,7 +204,7 @@ export const terms: LegalDoc = {
       h: "2. Planos e preços",
       list: [
         "Os preços estão em kwanzas. Ao valor indicado acresce IVA, quando aplicável.",
-        "Cada plano do agente de WhatsApp tem uma instalação, paga uma vez, e uma mensalidade.",
+        "Os planos Essencial e Negócio do agente de WhatsApp pagam-se só com a mensalidade, sem taxa de instalação. No plano Empresa pode haver uma instalação, indicada na proposta.",
         "Cada plano tem um limite de conversas por mês. Uma conversa é o atendimento de um cliente num dia. Avisamos quando chegar a 80% do limite; acima dele, pode comprar pacotes extra.",
         "No plano anual paga 10 meses e usa 12.",
         "Sites e aplicações têm orçamento por escrito. Paga 50% no início e 50% na entrega. O domínio e o alojamento são cobrados à parte, salvo indicação na proposta.",
@@ -272,7 +272,7 @@ export const terms: LegalDoc = {
       h: "10. Duração e cancelamento",
       list: [
         "O plano mensal não tem fidelização: pode cancelar a qualquer momento, com efeito no fim do período já pago.",
-        "A instalação não é reembolsável depois de o agente estar configurado.",
+        "Quando existe (plano Empresa), a instalação não é reembolsável depois de o agente estar configurado.",
         "No plano anual, se cancelar, devolvemos os meses completos ainda não usados, descontando os meses já usados ao preço mensal normal.",
         "Podemos terminar o contrato se o cliente violar estes termos de forma grave ou repetida, depois de o avisarmos.",
       ],

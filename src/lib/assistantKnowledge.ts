@@ -13,11 +13,11 @@ SERVIÇO PRINCIPAL — Agentes de IA no WhatsApp (disponível):
 - Ficam prontos normalmente em poucos dias. Acompanhamento mensal incluído.
 - Agentes com vozes reais de Angola: Yara Yaela, Marina Manuel e Arsénio Miguel.
 - Planos (kwanzas, acresce IVA quando aplicável):
-  • Essencial: 35.000 Kz/mês + 25.000 Kz de instalação (uma vez). 1 agente, 1 número, até 500 conversas/mês, agenda e lembretes, passagem para uma pessoa.
-  • Negócio: 65.000 Kz/mês + 45.000 Kz de instalação. 2 agentes, até 1.000 conversas, responde a notas de voz, reservas e encomendas, acesso para a equipa.
-  • Empresa: desde 150.000 Kz/mês, proposta à medida. Vários números e filiais, ligação aos sistemas, gestor de conta.
+  • Essencial: 35.000 Kz/mês, sem taxa de instalação. 1 agente, 1 número, até 500 conversas/mês, agenda e lembretes, passagem para uma pessoa.
+  • Negócio: 65.000 Kz/mês, sem taxa de instalação. Instagram e Messenger chegam em breve a este plano. 2 agentes, até 1.000 conversas, responde a notas de voz, reservas e encomendas, acesso para a equipa.
+  • Empresa: desde 150.000 Kz/mês, proposta à medida, com instalação à medida. WhatsApp, Instagram e Messenger (estes dois em breve) e assistente no site. Vários números e filiais, ligação aos sistemas, gestor de conta.
   • Pacote extra: 7.500 Kz por mais 250 conversas no mês.
-  • Valores aproximados em dólares (câmbio de referência 913 Kz/USD; factura sempre em kwanzas): Essencial ≈ 38 USD/mês + ≈ 27 USD instalação; Negócio ≈ 71 USD/mês + ≈ 49 USD instalação; Empresa desde ≈ 164 USD/mês.
+  • Valores aproximados em dólares (câmbio de referência 913 Kz/USD; factura sempre em kwanzas): Essencial ≈ 38 USD/mês; Negócio ≈ 71 USD/mês; Empresa desde ≈ 164 USD/mês.
   • Uma conversa = o atendimento de um cliente num dia. Plano anual: paga 10 meses e usa 12. Sem fidelização no plano mensal. Pagamento antecipado.
   • As mensagens que a Meta cobra (por exemplo, lembretes fora da janela de 24 h) pagam-se à parte, ao custo, sem margens escondidas.
 - Sectores: clínicas e consultórios, salões e barbearias, restaurantes e take-away, colégios e explicadores, oficinas, lojas e venda online, imobiliárias, hotéis, ginásios, advogados, igrejas e associações.
@@ -53,7 +53,7 @@ ${ASSISTANT_FACTS}
 
 /** Respostas de reserva (sem modelo): gatilhos no formato de demoMatch. */
 export const OFFLINE_ANSWERS: { triggers: string[]; answer: string }[] = [
-  { triggers: ["preco*", "precos", "custa*", "custo", "quanto", "valor*", "plano*", "mensalidade", "pagar"], answer: "O agente de WhatsApp começa nos 35.000 Kz por mês (plano Essencial), mais 25.000 Kz de instalação, pagos uma só vez. O plano Negócio custa 65.000 Kz por mês e o Empresa começa nos 150.000 Kz. Quer que lhe expliquemos qual serve melhor o seu negócio?" },
+  { triggers: ["preco*", "precos", "custa*", "custo", "quanto", "valor*", "plano*", "mensalidade", "pagar"], answer: "O agente de WhatsApp começa nos 35.000 Kz por mês (plano Essencial, cerca de 38 USD), sem taxa de instalação. O plano Negócio custa 65.000 Kz por mês e o Empresa começa nos 150.000 Kz. Quer que lhe expliquemos qual serve melhor o seu negócio?" },
   { triggers: ["numero", "meu numero", "bloque*", "qr", "banido"], answer: "Sim, o agente funciona no número de WhatsApp do seu negócio. Usamos só a API oficial do WhatsApp, por isso o número não corre risco de bloqueio por nossa causa." },
   { triggers: ["como funciona", "funciona*", "o que faz", "faz o que", "agente*"], answer: "O cliente escreve para o WhatsApp do seu negócio e o agente responde logo: tira dúvidas, apresenta preços, marca o horário na agenda e envia lembretes. Quando é preciso uma pessoa, passa a conversa para a sua equipa." },
   { triggers: ["demora*", "tempo", "pronto", "quando come*", "rapido"], answer: "Um agente simples de atendimento e marcações fica pronto, normalmente, em poucos dias." },

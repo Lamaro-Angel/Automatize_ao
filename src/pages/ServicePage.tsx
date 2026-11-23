@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useI18n } from "../i18n";
-import { usdOf, withUsd } from "../lib/money";
+import { PlanCards, PlanTable } from "../components/Pricing";
 import { whatsappLink, USD_RATE } from "../config";
 import { Link } from "../router";
 import { Img } from "../components/Img";
@@ -128,18 +128,9 @@ export function ServicePage({ slug }: { slug: string }) {
           <div className="wrap">
             <h2 id="plans-title" className="h2 reveal">{u.detail.plans}</h2>
             <p className="lead reveal">{u.detail.plansText}</p>
-            <div className="plans">
-              {s.plans!.map((p) => (
-                <article key={p.name} className={`plan reveal ${p.highlight ? "highlight" : ""}`}>
-                  <h3>{p.name}</h3>
-                  <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{withUsd(p.unit, lang)}</small>}</p>
-                {usdOf(p.price, lang) && <p className="plan-usd">{usdOf(p.price, lang)} {p.unit?.split(" · ")[0]}</p>}
-                  <ul>{p.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
-                  <a className={`btn ${p.highlight ? "btn-accent" : "btn-primary"}`} href={whatsappLink(s.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
-                </article>
-              ))}
-            </div>
+            <PlanCards plans={s.plans!} waMessage={s.waMessage} quote={u.detail.quote} />
             <p className="price-note">{u.priceNote.replace("{rate}", String(USD_RATE))}</p>
+            <PlanTable plans={s.plans!} />
           </div>
         </section>
       ) : (

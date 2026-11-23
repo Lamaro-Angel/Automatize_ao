@@ -161,8 +161,15 @@ function whenIdle(cb: () => void): () => void {
   return () => { cancelled = true; window.clearTimeout(timer); };
 }
 
-export default function HeroLogo3D() {
+/** Ligação de cada ícone em órbita, pela ordem: WhatsApp, Messenger, Instagram, telefone, site. */
+export interface IconLink { href: string; label: string }
+
+export default function HeroLogo3D({ links = [], onOpen }: { links?: (IconLink | null)[]; onOpen?: (link: IconLink) => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const linksRef = useRef(links);
+  linksRef.current = links;
+  const onOpenRef = useRef(onOpen);
+  onOpenRef.current = onOpen;
   const [fallback, setFallback] = useState(false);
   const [live, setLive] = useState(false);
 
@@ -258,6 +265,32 @@ export default function HeroLogo3D() {
       });
     };
 
+    // Ícones clicáveis: o cursor muda, o ícone cresce e a órbita abranda por cima dele.
+    const ray = new THREE.Raycaster();
+    const ndc = new THREE.Vector2();
+    let hovered: THREE.Sprite | null = null;
+    const pick = (e: MouseEvent): number | null => {
+      const r = renderer.domElement.getBoundingClientRect();
+      ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObjects(icons, false)[0];
+      if (!hit) return null;
+      const idx = icons.indexOf(hit.object as THREE.Sprite);
+      return linksRef.current[idx] ? idx : null;
+    };
+    const onHover = (e: PointerEvent) => {
+      const idx = pick(e);
+      hovered = idx == null ? null : icons[idx];
+      renderer.domElement.style.cursor = idx == null ? "" : "pointer";
+      renderer.domElement.title = idx == null ? "" : linksRef.current[idx]!.label;
+    };
+    const onClick = (e: MouseEvent) => {
+      const idx = pick(e);
+      if (idx != null) onOpenRef.current?.(linksRef.current[idx]!);
+    };
+    renderer.domElement.addEventListener("pointermove", onHover);
+    renderer.domElement.addEventListener("click", onClick);
+
     const resize = () => {
       const w = host.clientWidth || 1;
       const h = host.clientHeight || 1;
@@ -279,16 +312,26 @@ export default function HeroLogo3D() {
     let raf = 0;
     let visible = true;
     const clock = new THREE.Clock();
+    let lastT = 0;
+    let orbitT = 0;
     const frame = () => {
       raf = 0;
       if (!visible || document.hidden) return;
       const t = clock.getElapsedTime();
+      const dt = Math.min(0.05, t - lastT);
+      lastT = t;
+      orbitT += dt * (hovered ? 0.12 : 1);
+      icons.forEach((sp) => {
+        const want = sp === hovered ? 0.46 : 0.36;
+        sp.scale.x += (want - sp.scale.x) * 0.2;
+        sp.scale.y = sp.scale.x;
+      });
       const wantY = target.x * 1.25 + Math.sin(t * 0.45) * 0.55;
       const wantX = target.y * 0.7 + Math.sin(t * 0.3) * 0.12;
       tilt.rotation.y += (wantY - tilt.rotation.y) * 0.06;
       tilt.rotation.x += (wantX - tilt.rotation.x) * 0.06;
       tilt.position.y = Math.sin(t * 0.9) * 0.06;
-      placeIcons(t);
+      placeIcons(orbitT);
       renderer.render(scene, camera);
       raf = requestAnimationFrame(frame);
     };
@@ -310,6 +353,8 @@ export default function HeroLogo3D() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("pointermove", onMove);
+      renderer.domElement.removeEventListener("pointermove", onHover);
+      renderer.domElement.removeEventListener("click", onClick);
       document.removeEventListener("visibilitychange", onVis);
       ro.disconnect();
       io.disconnect();

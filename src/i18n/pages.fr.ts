@@ -15,7 +15,7 @@ export const pagesFr: Pages = {
       text: "WhatsApp est notre produit principal, mais Automatize fait plus : la voix, un assistant personnel, des sites, des applications et une API vocale pour d'autres entreprises.",
       pricingEyebrow: "Prix",
       pricingTitle: "Les prix de l'agent WhatsApp.",
-      pricingText: "Vous payez l'installation une fois, puis l'abonnement, sans engagement. Avec la formule annuelle, vous payez 10 mois et utilisez 12.",
+      pricingText: "Sans frais d'installation pour les formules Essentiel et Affaires, et sans engagement. Avec la formule annuelle, vous payez 10 mois et utilisez 12.",
       othersNote: "Nos autres produits font l'objet d'un devis sur mesure, après un échange sur votre activité.",
     },
     detail: {
@@ -96,9 +96,9 @@ export const pagesFr: Pages = {
       priceFrom: "35 000 Kz",
       priceUnit: "par mois",
       plans: [
-        { name: "Essentiel", price: "35 000 Kz", unit: "par mois · installation 25 000 Kz", features: ["1 agent et 1 numéro WhatsApp", "Jusqu'à 500 conversations par mois", "Agenda et rappels automatiques", "Passage à une personne"] },
-        { name: "Affaires", price: "65 000 Kz", unit: "par mois · installation 45 000 Kz", features: ["Tout l'Essentiel", "2 agents et jusqu'à 1 000 conversations", "Répond aux notes vocales", "Réservations et commandes", "Accès pour l'équipe"], highlight: true },
-        { name: "Entreprise", price: "Dès 150 000 Kz", unit: "par mois · devis sur mesure", features: ["Plusieurs numéros et agences", "Liaison avec vos systèmes", "Chargé de compte et rapports"] },
+        { name: "Essentiel", price: "35 000 Kz", unit: "par mois", features: ["1 agent et 1 numéro WhatsApp", "Jusqu'à 500 conversations par mois", "Agenda, rendez-vous et rappels", "Passe la main à une personne si besoin", "Suivi mensuel", "Sans frais d'installation"] },
+        { name: "Affaires", price: "65 000 Kz", unit: "par mois", features: ["Tout l'Essentiel", "2 agents et jusqu'à 1 000 conversations", "Instagram et Messenger (bientôt)", "Répond aux notes vocales", "Réservations, commandes et catalogue", "Accès pour l'équipe", "Support prioritaire", "Sans frais d'installation"], highlight: true },
+        { name: "Entreprise", price: "Dès 150 000 Kz", unit: "par mois · devis sur mesure", features: ["Tout Affaires", "Plusieurs numéros et agences", "WhatsApp, Instagram, Messenger et site", "Liaison avec vos systèmes", "Chargé de compte et rapports", "Installation sur mesure"] },
       ],
       faq: [
         { q: "L'agent utilise-t-il mon numéro WhatsApp ?", a: "Oui. Nous configurons l'agent sur le numéro de votre entreprise, pour que les clients continuent de vous parler au même endroit." },

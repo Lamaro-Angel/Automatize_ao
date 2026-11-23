@@ -110,7 +110,9 @@ describe("produtos, dólares, perguntas do assistente e Imagine", () => {
     expect(usdOf("65,000 Kz", "en", 913)).toBe("≈ 71 USD");
     const { container } = render(<App lang="pt" path="/produtos" />);
     expect(container.querySelector(".plans")).toHaveTextContent("≈ 38 USD");
-    expect(container.querySelector(".plans")).toHaveTextContent("instalação 25.000 Kz (≈ 27 USD)");
+    expect(container.querySelector(".plans")).not.toHaveTextContent("instalação 25.000");
+    expect(container.querySelector(".plans")).not.toHaveTextContent("instalação 45.000");
+    expect(container.querySelector(".plans")).toHaveTextContent("Instalação à medida");
   });
 
   it("o assistente é só um ícone e mostra uma pergunta diferente a cada 5 segundos", async () => {
@@ -135,5 +137,22 @@ describe("produtos, dólares, perguntas do assistente e Imagine", () => {
     await userEvent.click(screen.getByRole("button", { name: "Saber mais" }));
     const dlg = screen.getByRole("dialog", { name: "Assistente Automatize" });
     expect(await within(dlg).findByText(/workshops e formações/)).toBeInTheDocument();
+  });
+
+  it("a tabela compara os planos e destaca Instagram e Messenger (em breve)", () => {
+    render(<App lang="pt" path="/produtos" />);
+    const table = screen.getByRole("table");
+    expect(within(table).getByRole("rowheader", { name: "Messenger (Facebook)" })).toBeInTheDocument();
+    expect(within(table).getByRole("rowheader", { name: "Instagram (mensagens directas)" })).toBeInTheDocument();
+    expect(within(table).getAllByText("em breve").length).toBeGreaterThanOrEqual(4);
+    expect(within(table).getByRole("rowheader", { name: "Taxa de instalação" }).parentElement).toHaveTextContent("Sem taxaSem taxaÀ medida");
+    expect(within(table).getAllByText(/7\.500 Kz \(≈ 8 USD\)/).length).toBe(2);
+    expect(screen.getAllByLabelText("Canais")).toHaveLength(3);
+  });
+
+  it("os ícones do hero têm ligações acessíveis", () => {
+    render(<App lang="pt" />);
+    const list = screen.getByRole("list", { name: "Fale connosco" });
+    expect(within(list).getByRole("link", { name: "Ver sites profissionais" })).toHaveAttribute("href", "/produtos/sites-profissionais");
   });
 });

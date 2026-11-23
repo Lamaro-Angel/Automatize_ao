@@ -33,3 +33,6 @@ export const ASSISTANT_AVATAR: string = (import.meta.env.VITE_ASSISTANT_AVATAR ?
 /** Câmbio de referência para mostrar os preços em dólares (Kz por 1 USD).
  *  Fonte: Modelo de Negócio, 13/11/2026. Actualize aqui ou em VITE_USD_RATE. A facturação é sempre em kwanzas. */
 export const USD_RATE: number = Number(import.meta.env.VITE_USD_RATE) || 913;
+
+/** Messenger da página de Facebook (ex.: https://m.me/automatize.ao). Defina VITE_MESSENGER_URL; sem ele usa a página de Facebook. */
+export const MESSENGER_URL: string = (import.meta.env.VITE_MESSENGER_URL ?? "").trim() || (import.meta.env.VITE_FACEBOOK_URL ?? "").trim();

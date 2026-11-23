@@ -1,13 +1,12 @@
 import { useI18n } from "../i18n";
-import { usdOf, withUsd } from "../lib/money";
-import { whatsappLink, USD_RATE } from "../config";
+import { PlanCards, PlanTable } from "../components/Pricing";
+import { USD_RATE } from "../config";
 import { Link } from "../router";
 import { Services } from "../components/Services";
 import { Cta } from "../components/CtaFooter";
-import { Icon } from "../components/icons";
 
 export function ServicesPage() {
-  const { t, lang } = useI18n();
+  const { t } = useI18n();
   const u = t.pages.ui;
   const wa = t.pages.services.find((x) => x.slug === "whatsapp")!;
   return (
@@ -26,19 +25,10 @@ export function ServicesPage() {
           <p className="eyebrow reveal">{u.services.pricingEyebrow}</p>
           <h2 id="pricing-title" className="h2 reveal">{u.services.pricingTitle}</h2>
           <p className="lead reveal">{u.services.pricingText}</p>
-          <div className="plans">
-            {wa.plans!.map((p) => (
-              <article key={p.name} className={`plan reveal ${p.highlight ? "highlight" : ""}`}>
-                <h3>{p.name}</h3>
-                <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{withUsd(p.unit, lang)}</small>}</p>
-                {usdOf(p.price, lang) && <p className="plan-usd">{usdOf(p.price, lang)} {p.unit?.split(" · ")[0]}</p>}
-                <ul>{p.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
-                <a className={`btn ${p.highlight ? "btn-accent" : "btn-primary"}`} href={whatsappLink(wa.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
-              </article>
-            ))}
-          </div>
+          <PlanCards plans={wa.plans!} waMessage={wa.waMessage} quote={u.detail.quote} />
           <p className="price-others reveal">{u.services.othersNote}</p>
           <p className="price-note">{u.priceNote.replace("{rate}", String(USD_RATE))}</p>
+            <PlanTable plans={wa.plans!} />
         </div>
       </section>
       <Cta />
