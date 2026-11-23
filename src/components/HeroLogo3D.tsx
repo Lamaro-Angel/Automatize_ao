@@ -84,7 +84,7 @@ function buildLogo(material: THREE.Material): THREE.Group {
     const style = (p.userData?.style ?? {}) as { fill?: string; stroke?: string };
     if (style.fill && style.fill !== "none") {
       const shapes = SVGLoader.createShapes(p);
-      const geo = new THREE.ExtrudeGeometry(shapes, { depth: 36, bevelEnabled: true, bevelThickness: 12, bevelSize: 9, bevelSegments: 5, curveSegments: 28 });
+      const geo = new THREE.ExtrudeGeometry(shapes, { depth: 36, bevelEnabled: true, bevelThickness: 12, bevelSize: 9, bevelSegments: 3, curveSegments: 18 });
       // Rodar 180° em X (y e z invertidos) mantém as faces viradas para fora.
       geo.scale(1, -1, -1);
       group.add(new THREE.Mesh(geo, material));
@@ -92,9 +92,9 @@ function buildLogo(material: THREE.Material): THREE.Group {
     if (style.stroke && style.stroke !== "none") {
       // O contorno da cabeça vira um tubo: arestas redondas que apanham a luz.
       for (const sub of p.subPaths) {
-        const pts = sub.getSpacedPoints(240).map((v) => toV3(v.x, v.y));
+        const pts = sub.getSpacedPoints(160).map((v) => toV3(v.x, v.y));
         const curve = new THREE.CatmullRomCurve3(pts, true);
-        const geo = new THREE.TubeGeometry(curve, 360, 28, 24, true);
+        const geo = new THREE.TubeGeometry(curve, 220, 28, 16, true);
         group.add(new THREE.Mesh(geo, material));
       }
     }
@@ -112,23 +112,59 @@ function buildLogo(material: THREE.Material): THREE.Group {
   return group;
 }
 
-function hasWebGL(): boolean {
+/** WebGL com placa gráfica a sério. Renderizadores por software (SwiftShader, llvmpipe)
+ *  bloqueiam o processador: nesses casos fica o logótipo plano. */
+function hasFastWebGL(): boolean {
   try {
     const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") || c.getContext("webgl"));
+    const gl = (c.getContext("webgl2") || c.getContext("webgl")) as WebGLRenderingContext | null;
+    if (!gl) return false;
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    const name = ext ? String(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)) : "";
+    gl.getExtension("WEBGL_lose_context")?.loseContext();
+    return !/swiftshader|llvmpipe|software|basic render/i.test(name);
   } catch {
     return false;
   }
 }
 
+/** Espera que a entrada com o logótipo termine e o navegador fique livre. */
+function whenIdle(cb: () => void): () => void {
+  let cancelled = false;
+  let timer = 0;
+  const go = () => {
+    if (cancelled) return;
+    const ric = (window as Window & { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    if (ric) ric(() => { if (!cancelled) cb(); }, { timeout: 1200 });
+    else timer = window.setTimeout(() => { if (!cancelled) cb(); }, 200);
+  };
+  const wait = () => {
+    if (cancelled) return;
+    if (document.getElementById("intro")) timer = window.setTimeout(wait, 250);
+    else go();
+  };
+  wait();
+  return () => { cancelled = true; window.clearTimeout(timer); };
+}
+
 export default function HeroLogo3D() {
   const ref = useRef<HTMLDivElement>(null);
   const [fallback, setFallback] = useState(false);
+  const [live, setLive] = useState(false);
 
   useEffect(() => {
     const host = ref.current;
     if (!host) return;
-    if (!hasWebGL()) { setFallback(true); return; }
+    let cleanup: (() => void) | undefined;
+    const cancelWait = whenIdle(() => {
+      if (!hasFastWebGL()) { setFallback(true); return; }
+      cleanup = mount(host);
+      if (cleanup) setLive(true);
+    });
+    return () => { cancelWait(); cleanup?.(); };
+  }, []);
+
+  function mount(host: HTMLDivElement): (() => void) | undefined {
 
     const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
     const light = window.innerWidth < 720 || (navigator.hardwareConcurrency ?? 8) <= 4;
@@ -138,7 +174,7 @@ export default function HeroLogo3D() {
       renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "high-performance" });
     } catch {
       setFallback(true);
-      return;
+      return undefined;
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, light ? 1.5 : 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -275,11 +311,11 @@ export default function HeroLogo3D() {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, []);
+  }
 
   return (
     <div ref={ref} className="hero-3d-canvas" aria-hidden="true">
-      {fallback && <img className="hero-3d-flat" src="/brand/automatize-simbolo-lima.svg" alt="" width="420" height="310" />}
+      {(fallback || !live) && <img className="hero-3d-flat" src="/brand/automatize-simbolo-lima.svg" alt="" width="420" height="310" />}
     </div>
   );
 }
