@@ -11,7 +11,7 @@ import { siInstagram, siMessenger, siWhatsapp } from "simple-icons";
  */
 
 const LIME = 0xd0f41b;
-const FOREST = 0x014f2a;
+const BLACK = 0x000000;
 
 // Símbolo do robô (o mesmo de /brand/automatize-simbolo-lima.svg), sem metadados.
 const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="350 170 840 620">
@@ -28,14 +28,18 @@ const LOGO_SVG = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="350 170 840 6
 // Ícone genérico de telefone (24×24).
 const PHONE_PATH = "M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z";
 
-const CHANNELS = [
+// Ícone genérico de site (globo), desenhado com traço (24×24).
+const GLOBE_PATH = "M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c-2.6 2.6-3.8 5.6-3.8 9s1.2 6.4 3.8 9M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M4.5 7.5h15M4.5 16.5h15";
+
+const CHANNELS: { path: string; bg: string; fg?: string; stroke?: boolean }[] = [
   { path: siWhatsapp.path, bg: `#${siWhatsapp.hex}` },
   { path: siMessenger.path, bg: `#${siMessenger.hex}` },
   { path: siInstagram.path, bg: `#${siInstagram.hex}` },
   { path: PHONE_PATH, bg: "#7651D6" },
+  { path: GLOBE_PATH, bg: "#D0F41B", fg: "#014F2A", stroke: true },
 ];
 
-function iconTexture(path: string, bg: string): THREE.Texture {
+function iconTexture(path: string, bg: string, fg = "#ffffff", stroke = false): THREE.Texture {
   const size = 256;
   const c = document.createElement("canvas");
   c.width = c.height = size;
@@ -51,8 +55,16 @@ function iconTexture(path: string, bg: string): THREE.Texture {
   const s = 5.4; // 24 unidades → ~130 px
   g.translate(size / 2 - 12 * s, size / 2 - 12 * s);
   g.scale(s, s);
-  g.fillStyle = "#ffffff";
-  g.fill(new Path2D(path));
+  if (stroke) {
+    g.strokeStyle = fg;
+    g.lineWidth = 1.9;
+    g.lineCap = "round";
+    g.lineJoin = "round";
+    g.stroke(new Path2D(path));
+  } else {
+    g.fillStyle = fg;
+    g.fill(new Path2D(path));
+  }
   g.restore();
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -66,9 +78,11 @@ function glowTexture(): THREE.Texture {
   c.width = c.height = size;
   const g = c.getContext("2d")!;
   const grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-  grd.addColorStop(0, "rgba(208,244,27,0.55)");
-  grd.addColorStop(0.45, "rgba(208,244,27,0.16)");
-  grd.addColorStop(1, "rgba(208,244,27,0)");
+  grd.addColorStop(0, "rgba(208,244,27,0.95)");
+  grd.addColorStop(0.22, "rgba(90,200,60,0.75)");
+  grd.addColorStop(0.5, "rgba(1,120,60,0.45)");
+  grd.addColorStop(0.78, "rgba(1,79,42,0.15)");
+  grd.addColorStop(1, "rgba(1,79,42,0)");
   g.fillStyle = grd;
   g.fillRect(0, 0, size, size);
   const tex = new THREE.CanvasTexture(c);
@@ -183,7 +197,7 @@ export default function HeroLogo3D() {
     host.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(FOREST);
+    scene.background = new THREE.Color(BLACK);
     const pmrem = new THREE.PMREMGenerator(renderer);
     const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
     scene.environment = envTex;
@@ -200,8 +214,8 @@ export default function HeroLogo3D() {
 
     // Brilho lima atrás do vidro: dá-lhe algo para refractar.
     const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), depthWrite: false, transparent: true }));
-    glow.scale.set(5.2, 5.2, 1);
-    glow.position.z = -1.6;
+    glow.scale.set(4.4, 4.4, 1);
+    glow.position.z = -1.3;
     scene.add(glow);
 
     const glass = light
@@ -230,8 +244,8 @@ export default function HeroLogo3D() {
     ring.rotation.x = Math.PI / 2;
     orbit.add(ring);
     const icons = CHANNELS.map((ch, i) => {
-      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: iconTexture(ch.path, ch.bg), alphaTest: 0.5, transparent: false }));
-      sp.scale.set(0.56, 0.56, 1);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: iconTexture(ch.path, ch.bg, ch.fg, ch.stroke), alphaTest: 0.5, transparent: false }));
+      sp.scale.set(0.36, 0.36, 1);
       sp.userData.phase = (i / CHANNELS.length) * Math.PI * 2;
       orbit.add(sp);
       return sp;
@@ -269,8 +283,8 @@ export default function HeroLogo3D() {
       raf = 0;
       if (!visible || document.hidden) return;
       const t = clock.getElapsedTime();
-      const wantY = target.x * 0.7 + Math.sin(t * 0.45) * 0.28;
-      const wantX = target.y * 0.38 + Math.sin(t * 0.3) * 0.06;
+      const wantY = target.x * 1.25 + Math.sin(t * 0.45) * 0.55;
+      const wantX = target.y * 0.7 + Math.sin(t * 0.3) * 0.12;
       tilt.rotation.y += (wantY - tilt.rotation.y) * 0.06;
       tilt.rotation.x += (wantX - tilt.rotation.x) * 0.06;
       tilt.position.y = Math.sin(t * 0.9) * 0.06;
@@ -282,7 +296,7 @@ export default function HeroLogo3D() {
 
     if (reduced) {
       placeIcons(0.8);
-      tilt.rotation.set(0.08, -0.35, 0);
+      tilt.rotation.set(0.15, -0.6, 0);
       renderer.render(scene, camera);
     } else {
       window.addEventListener("pointermove", onMove, { passive: true });

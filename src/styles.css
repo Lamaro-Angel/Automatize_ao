@@ -1024,3 +1024,40 @@ h3 { letter-spacing: -0.02em; }
 .launch-unit { display: flex; flex-direction: column; align-items: center; gap: 8px; min-width: clamp(70px, 15vw, 150px); padding: clamp(14px, 2.6vw, 28px) clamp(10px, 2vw, 22px); border-radius: clamp(16px, 2vw, 26px); background: rgba(255, 255, 255, 0.08); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
 .launch-num { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 8vw, 6rem); line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .launch-lbl { font-size: clamp(0.66rem, 1.2vw, 0.85rem); text-transform: uppercase; letter-spacing: 0.18em; opacity: 0.8; }
+
+/* Hero preto, com o verde por trás do logótipo */
+.hero { background: radial-gradient(38% 46% at 74% 46%, rgba(1, 110, 56, 0.55), rgba(1, 79, 42, 0.18) 55%, transparent 75%), #000; }
+.hero::before { opacity: 0.6; }
+@media (max-width: 959px) { .hero { background: radial-gradient(60% 34% at 50% 78%, rgba(1, 110, 56, 0.5), transparent 75%), #000; } }
+.plan-usd { margin: -6px 0 14px; font-size: 0.92rem; font-weight: 600; opacity: 0.7; }
+
+/* Assistente: só o ícone + pergunta que muda a cada 5 s */
+.aw-fab { padding: 0; width: 62px; height: 62px; justify-content: center; border-radius: 50%; }
+.aw.is-open .aw-fab { padding: 0; }
+.aw-fab .aw-avatar { width: 54px; height: 54px; }
+.aw-dot { left: auto; right: 4px; top: 4px; }
+.aw-tip { position: relative; max-width: min(260px, calc(100vw - 100px)); margin-right: 6px; }
+.aw-tip-q { display: block; text-align: left; border: 0; cursor: pointer; padding: 11px 30px 11px 14px; border-radius: 18px 18px 4px 18px; background: #fff; color: var(--black); font: 500 0.92rem/1.35 var(--font-body); box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(1, 79, 42, 0.12); animation: aw-tip-in 0.45s var(--ease) both; }
+.aw-tip-q:hover { box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.5), 0 0 0 2px var(--lime); }
+.aw-tip-x { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; border: 0; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.06); color: #444; cursor: pointer; }
+@keyframes aw-tip-in { from { opacity: 0; transform: translateY(8px) scale(0.97); } }
+@media (prefers-reduced-motion: reduce) { .aw-tip-q { animation: none; } }
+
+/* ===== Imagine ===== */
+.im-title { font-size: clamp(3.4rem, 9vw, 7rem); letter-spacing: -0.04em; background: linear-gradient(100deg, var(--white) 20%, var(--lime) 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.im-formats { display: grid; gap: 18px; margin-top: 40px; }
+@media (min-width: 820px) { .im-formats { grid-template-columns: 1fr 1fr; } }
+.im-format { min-height: 360px; }
+.im-format .tag { align-self: flex-start; background: var(--lime); color: var(--forest); }
+.im-format:nth-child(2) { background: var(--black); }
+@media (min-width: 760px) and (max-width: 1099px) { .im-topics { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1100px) { .im-topics { grid-template-columns: repeat(3, 1fr); } }
+.im-aud-grid { display: grid; gap: 40px; align-items: center; }
+@media (min-width: 900px) { .im-aud-grid { grid-template-columns: 1fr 1fr; } }
+.im-aud-list { display: grid; gap: 12px; }
+.im-aud-list li { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-radius: 18px; background: rgba(255, 255, 255, 0.07); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12); font-size: 1.08rem; font-weight: 500; }
+.im-aud-list svg { color: var(--lime); flex: none; }
+.im-final { padding: clamp(80px, 12vw, 140px) 0; background: radial-gradient(50% 70% at 50% 100%, rgba(208, 244, 27, 0.18), transparent 70%), #000; color: var(--white); text-align: center; }
+.im-final-inner { display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.im-final .display { font-size: clamp(2.2rem, 5vw, 3.8rem); max-width: 18ch; }
+.im-final .lead { color: #d9e8de; }

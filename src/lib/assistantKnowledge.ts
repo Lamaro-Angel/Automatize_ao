@@ -17,6 +17,7 @@ SERVIÇO PRINCIPAL — Agentes de IA no WhatsApp (disponível):
   • Negócio: 65.000 Kz/mês + 45.000 Kz de instalação. 2 agentes, até 1.000 conversas, responde a notas de voz, reservas e encomendas, acesso para a equipa.
   • Empresa: desde 150.000 Kz/mês, proposta à medida. Vários números e filiais, ligação aos sistemas, gestor de conta.
   • Pacote extra: 7.500 Kz por mais 250 conversas no mês.
+  • Valores aproximados em dólares (câmbio de referência 913 Kz/USD; factura sempre em kwanzas): Essencial ≈ 38 USD/mês + ≈ 27 USD instalação; Negócio ≈ 71 USD/mês + ≈ 49 USD instalação; Empresa desde ≈ 164 USD/mês.
   • Uma conversa = o atendimento de um cliente num dia. Plano anual: paga 10 meses e usa 12. Sem fidelização no plano mensal. Pagamento antecipado.
   • As mensagens que a Meta cobra (por exemplo, lembretes fora da janela de 24 h) pagam-se à parte, ao custo, sem margens escondidas.
 - Sectores: clínicas e consultórios, salões e barbearias, restaurantes e take-away, colégios e explicadores, oficinas, lojas e venda online, imobiliárias, hotéis, ginásios, advogados, igrejas e associações.
@@ -29,7 +30,7 @@ EM BREVE (ainda não disponíveis; pode inscrever-se para ser dos primeiros):
 - Agentes de voz que atendem chamadas e marcam horários.
 - Assistente pessoal Jasper (voz masculina) e Jasmin (voz feminina): um chefe de gabinete digital para empresários, que trata do e-mail, da agenda e dos lembretes por voz. Começa no Android e na web, com contas Google.
 - API de voz para outras empresas, paga com créditos pré-pagos.
-- Imagine: programa de workshops e formações em que ensinamos a montar agentes de IA no n8n, agentes de voz, usar IA para estudar, instalar assistentes pessoais simples e outras automações.
+- Imagine: programa de workshops e formações em que ensinamos a montar agentes de IA no n8n, agentes de voz, usar IA para estudar, instalar assistentes pessoais simples e outras automações. Página: /imagine. Datas e preços ainda por anunciar.
 
 CONTACTO: pelo botão "Falar no WhatsApp" do site, ou pelo formulário "Peça o seu agente". Privacidade em /privacidade e termos em /termos.
 `.trim();
@@ -61,7 +62,7 @@ export const OFFLINE_ANSWERS: { triggers: string[]; answer: string }[] = [
   { triggers: ["aplica*", "app", "sistema*", "software"], answer: "Criamos aplicações web à medida para gerir clientes, marcações, stock e pedidos. Construímos por fases e o orçamento depende do projecto." },
   { triggers: ["voz", "chamada*", "telefone", "ligar", "liga*"], answer: "Os agentes de voz, que atendem chamadas e marcam horários, chegam em breve. Já se pode inscrever pelo WhatsApp para ser dos primeiros." },
   { triggers: ["jasper", "jasmin", "assistente pessoal"], answer: "O Jasper e a Jasmin são assistentes pessoais para empresários, que tratam do e-mail, da agenda e dos lembretes por voz. Chegam em breve, primeiro no Android e na web." },
-  { triggers: ["imagine", "formac*", "workshop*", "curso*", "aprender", "ensina*", "n8n"], answer: "O Imagine é o nosso programa de workshops e formações: ensinamos a montar agentes de IA no n8n, agentes de voz, a usar IA para estudar e outras automações simples. As datas serão anunciadas em breve." },
+  { triggers: ["imagine", "formac*", "workshop*", "curso*", "aprender", "ensina*", "n8n"], answer: "O Imagine é o nosso programa de workshops e formações: ensinamos a montar agentes de IA no n8n, agentes de voz, a usar IA para estudar e outras automações simples. As datas serão anunciadas em breve. Veja os temas em /imagine." },
   { triggers: ["lingua*", "ingles", "frances", "portugues", "idioma*"], answer: "O agente fala português de Angola e também responde em inglês e em francês, se o cliente escrever nessas línguas." },
   { triggers: ["robo", "humano", "pessoa", "ia", "inteligencia"], answer: "Sou um assistente de inteligência artificial da Automatize. Se preferir falar com uma pessoa da equipa, use o botão do WhatsApp." },
   { triggers: ["ola", "bom dia", "boa tarde", "boa noite", "oi", "hello", "bonjour"], answer: "Olá! Sou o assistente da Automatize. Posso explicar como funcionam os agentes de WhatsApp, os preços ou os outros serviços. Em que posso ajudar?" },

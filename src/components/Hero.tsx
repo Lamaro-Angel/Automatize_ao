@@ -37,7 +37,7 @@ export function Hero() {
           <p className="lead hero-fade">{t.hero.text}</p>
           <div className="actions hero-fade">
             <a className="btn btn-accent btn-lg" href="#reservar">{t.hero.primary}</a>
-            <Link className="btn btn-ghost btn-lg" to="/servicos">{t.hero.secondary}</Link>
+            <Link className="btn btn-ghost btn-lg" to="/produtos">{t.hero.secondary}</Link>
           </div>
           <ul className="checks hero-fade">
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}

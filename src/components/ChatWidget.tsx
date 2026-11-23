@@ -35,6 +35,10 @@ export function ChatWidget() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
+  const [tip, setTip] = useState(0);
+  const [tipsOff, setTipsOff] = useState(() => {
+    try { return sessionStorage.getItem("automatize.tips") === "off"; } catch { return false; }
+  });
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -44,6 +48,18 @@ export function ChatWidget() {
     if (open) window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+
+  // Uma pergunta diferente a cada 5 segundos, enquanto a conversa está fechada.
+  useEffect(() => {
+    if (open || tipsOff) return;
+    const id = window.setInterval(() => setTip((i) => (i + 1) % a.teasers.length), 5000);
+    return () => window.clearInterval(id);
+  }, [open, tipsOff, a.teasers.length]);
+
+  const hideTips = () => {
+    setTipsOff(true);
+    try { sessionStorage.setItem("automatize.tips", "off"); } catch { /* sem armazenamento */ }
+  };
 
   useEffect(() => {
     const el = listRef.current;
@@ -61,6 +77,8 @@ export function ChatWidget() {
     setMsgs((m) => [...m, { role: "assistant", content: reply }]);
     setBusy(false);
   };
+
+  const askTeaser = (q: string) => { setOpen(true); void send(q); };
 
   const onSubmit = (e: FormEvent) => { e.preventDefault(); void send(text); };
 
@@ -108,9 +126,16 @@ export function ChatWidget() {
           </footer>
         </section>
       )}
-      <button type="button" className="aw-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? a.close : a.open}>
-        <span className="aw-avatar"><img src={ASSISTANT_AVATAR} alt="" width="44" height="44" /></span>
-        {!open && <span className="aw-fab-label">{a.cta}</span>}
+      {!open && !tipsOff && (
+        <div className="aw-tip">
+          <button type="button" key={tip} className="aw-tip-q" onClick={() => askTeaser(a.teasers[tip])}>{a.teasers[tip]}</button>
+          <button type="button" className="aw-tip-x" onClick={hideTips} aria-label={a.dismiss}>
+            <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" /></svg>
+          </button>
+        </div>
+      )}
+      <button type="button" className="aw-fab" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-label={open ? a.close : a.open} title={a.cta}>
+        <span className="aw-avatar"><img src={ASSISTANT_AVATAR} alt="" width="56" height="56" /></span>
         <span className="aw-dot" aria-hidden="true" />
       </button>
     </div>

@@ -29,3 +29,7 @@ export const COMPANY = {
 /** Foto do assistente do site. Por agora o logótipo; para trocar, ponha a foto em
  *  public/img/assistente.webp e mude este caminho (ou defina VITE_ASSISTANT_AVATAR). */
 export const ASSISTANT_AVATAR: string = (import.meta.env.VITE_ASSISTANT_AVATAR ?? "").trim() || "/brand/automatize-simbolo-lima.svg";
+
+/** Câmbio de referência para mostrar os preços em dólares (Kz por 1 USD).
+ *  Fonte: Modelo de Negócio, 13/11/2026. Actualize aqui ou em VITE_USD_RATE. A facturação é sempre em kwanzas. */
+export const USD_RATE: number = Number(import.meta.env.VITE_USD_RATE) || 913;

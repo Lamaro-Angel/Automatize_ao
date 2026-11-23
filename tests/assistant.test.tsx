@@ -91,3 +91,46 @@ describe("hero e lançamento", () => {
     expect(screen.queryByRole("heading")).toBeNull();
   });
 });
+
+describe("produtos, dólares, perguntas do assistente e Imagine", () => {
+  afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
+
+  it("o menu diz Produtos e leva a /produtos; /servicos continua a funcionar", () => {
+    render(<App lang="pt" path="/servicos" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Escolha o produto");
+    const nav = screen.getByRole("navigation", { name: "Principal" });
+    expect(within(nav).getByRole("link", { name: "Imagine" })).toHaveAttribute("href", "/imagine");
+  });
+
+  it("os preços mostram o valor aproximado em dólares", async () => {
+    const { usdOf, withUsd } = await import("../src/lib/money");
+    expect(usdOf("35.000 Kz", "pt", 913)).toBe("≈ 38 USD");
+    expect(withUsd("por mês · instalação 25.000 Kz", "pt", 913)).toBe("por mês · instalação 25.000 Kz (≈ 27 USD)");
+    expect(usdOf("Desde 150.000 Kz", "pt", 913)).toBe("≈ 164 USD");
+    expect(usdOf("65,000 Kz", "en", 913)).toBe("≈ 71 USD");
+    const { container } = render(<App lang="pt" path="/produtos" />);
+    expect(container.querySelector(".plans")).toHaveTextContent("≈ 38 USD");
+    expect(container.querySelector(".plans")).toHaveTextContent("instalação 25.000 Kz (≈ 27 USD)");
+  });
+
+  it("o assistente é só um ícone e mostra uma pergunta diferente a cada 5 segundos", async () => {
+    vi.useFakeTimers();
+    const { container } = render(<App lang="pt" />);
+    const fab = screen.getByRole("button", { name: "Abrir o assistente" });
+    expect(fab).not.toHaveTextContent(/\w/);
+    const q = () => container.querySelector(".aw-tip-q")!.textContent;
+    expect(q()).toBe("Quanto custa um agente de WhatsApp?");
+    const { act } = await import("@testing-library/react");
+    act(() => { vi.advanceTimersByTime(5000); });
+    expect(q()).toBe("O agente funciona no meu número?");
+  });
+
+  it("a página Imagine tem os formatos, os temas e o botão de inscrição", () => {
+    render(<App lang="pt" path="/imagine" />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Imagine");
+    expect(screen.getByRole("heading", { name: "Workshop" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Formação" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Agentes de IA no n8n" })).toBeInTheDocument();
+    expect(screen.getAllByRole("link", { name: "Quero participar" }).length).toBeGreaterThan(0);
+  });
+});

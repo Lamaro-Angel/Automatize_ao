@@ -39,10 +39,10 @@ function ServicesMenu({ active }: { active: boolean }) {
       <div id="menu-servicos" className={`nav-panel ${open ? "open" : ""}`} hidden={!open}>
         <ul>
           {t.pages.services.map((sv) => (
-            <li key={sv.slug}><Link to={`/servicos/${sv.slug}`} className="nav-svc">{sv.name}</Link></li>
+            <li key={sv.slug}><Link to={`/produtos/${sv.slug}`} className="nav-svc">{sv.name}</Link></li>
           ))}
         </ul>
-        <Link to="/servicos" className="nav-panel-all">{t.pages.ui.detail.back} →</Link>
+        <Link to="/produtos" className="nav-panel-all">{t.pages.ui.detail.back} →</Link>
       </div>
     </li>
   );
@@ -125,8 +125,9 @@ export function Nav() {
 
   const links = [
     { to: "/", label: t.nav.home },
-    { to: "/servicos", label: t.nav.services },
+    { to: "/produtos", label: t.nav.services },
     { to: "/como-funciona", label: t.nav.how },
+    { to: "/imagine", label: t.nav.imagine },
     { to: "/#setores", label: t.nav.sectors },
     { to: "/#faq", label: t.nav.faq },
   ];
@@ -139,7 +140,7 @@ export function Nav() {
           <img src="/brand/automatize-horizontal-verde.svg" alt="Automatize" width="164" height="40" />
         </Link>
         <ul className="nav-links">
-          {links.map((l) => l.to === "/servicos"
+          {links.map((l) => l.to === "/produtos"
             ? <ServicesMenu key={l.to} active={isActive(l.to)} />
             : <li key={l.to}><Link to={l.to} aria-current={isActive(l.to) ? "page" : undefined}>{l.label}</Link></li>)}
         </ul>
@@ -161,16 +162,16 @@ export function Nav() {
         </div>
       </nav>
       <div id="menu-mobile" className={`menu-mobile ${open ? "open" : ""}`} hidden={!open}>
-        {links.map((l) => l.to === "/servicos" ? (
+        {links.map((l) => l.to === "/produtos" ? (
           <div key={l.to} className={`menu-svc ${svcOpen ? "open" : ""}`}>
             <button type="button" className="menu-svc-btn" aria-expanded={svcOpen} aria-controls="menu-svc-list" onClick={() => setSvcOpen((o) => !o)}>
               {l.label} <Chevron />
             </button>
             <div id="menu-svc-list" className="menu-svc-list" hidden={!svcOpen}>
               {t.pages.services.map((sv) => (
-                <Link key={sv.slug} to={`/servicos/${sv.slug}`} onClick={() => setOpen(false)}>{sv.name}</Link>
+                <Link key={sv.slug} to={`/produtos/${sv.slug}`} onClick={() => setOpen(false)}>{sv.name}</Link>
               ))}
-              <Link to="/servicos" className="menu-svc-all" onClick={() => setOpen(false)}>{t.pages.ui.detail.back} →</Link>
+              <Link to="/produtos" className="menu-svc-all" onClick={() => setOpen(false)}>{t.pages.ui.detail.back} →</Link>
             </div>
           </div>
         ) : (

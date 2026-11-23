@@ -1,12 +1,13 @@
 import { useI18n } from "../i18n";
-import { whatsappLink } from "../config";
+import { usdOf, withUsd } from "../lib/money";
+import { whatsappLink, USD_RATE } from "../config";
 import { Link } from "../router";
 import { Services } from "../components/Services";
 import { Cta } from "../components/CtaFooter";
 import { Icon } from "../components/icons";
 
 export function ServicesPage() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
   const u = t.pages.ui;
   const wa = t.pages.services.find((x) => x.slug === "whatsapp")!;
   return (
@@ -29,14 +30,15 @@ export function ServicesPage() {
             {wa.plans!.map((p) => (
               <article key={p.name} className={`plan reveal ${p.highlight ? "highlight" : ""}`}>
                 <h3>{p.name}</h3>
-                <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{p.unit}</small>}</p>
+                <p className="plan-price"><b>{p.price}</b> {p.unit && <small>{withUsd(p.unit, lang)}</small>}</p>
+                {usdOf(p.price, lang) && <p className="plan-usd">{usdOf(p.price, lang)} {p.unit?.split(" · ")[0]}</p>}
                 <ul>{p.features.map((f) => <li key={f}><Icon name="check" size={18} />{f}</li>)}</ul>
                 <a className={`btn ${p.highlight ? "btn-accent" : "btn-primary"}`} href={whatsappLink(wa.waMessage)} target="_blank" rel="noopener">{u.detail.quote}</a>
               </article>
             ))}
           </div>
           <p className="price-others reveal">{u.services.othersNote}</p>
-          <p className="price-note">{u.priceNote}</p>
+          <p className="price-note">{u.priceNote.replace("{rate}", String(USD_RATE))}</p>
         </div>
       </section>
       <Cta />

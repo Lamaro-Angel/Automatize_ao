@@ -37,14 +37,14 @@ test("a página inicial mostra o topo, os serviços, os setores, as perguntas e 
 test("Serviços leva à lista e cada serviço tem a sua página (também ao abrir o endereço direto)", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Principal" }).getByRole("button", { name: "Serviços" }).click();
-  await page.locator("#menu-servicos").getByRole("link", { name: /Ver todos os serviços/ }).click();
-  await expect(page).toHaveURL(/\/servicos$/);
-  await page.locator('.services-grid a[href="/servicos/api-de-voz"]').click();
+  await page.getByRole("navigation", { name: "Principal" }).getByRole("button", { name: "Produtos" }).click();
+  await page.locator("#menu-servicos").getByRole("link", { name: /Ver todos os produtos/ }).click();
+  await expect(page).toHaveURL(/\/produtos$/);
+  await page.locator('.services-grid a[href="/produtos/api-de-voz"]').click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("API de voz");
   await expect(page.getByRole("note")).toContainText("chega em breve");
   await page.goBack();
-  await expect(page).toHaveURL(/\/servicos$/);
+  await expect(page).toHaveURL(/\/produtos$/);
   await page.goto("/servicos/whatsapp");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Agentes de IA no WhatsApp");
   await page.goto("/como-funciona");

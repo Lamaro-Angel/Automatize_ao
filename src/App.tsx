@@ -13,6 +13,7 @@ import { ServicePage } from "./pages/ServicePage";
 import { HowPage } from "./pages/HowPage";
 import { LegalPage } from "./pages/LegalPage";
 import { LaunchPage } from "./pages/LaunchPage";
+import { ImaginePage } from "./pages/ImaginePage";
 import { ChatWidget } from "./components/ChatWidget";
 
 function Home() {
@@ -31,11 +32,12 @@ function Home() {
 function Routes() {
   const { path } = useRouter();
   if (path === "/") return <Home />;
-  if (path === "/servicos") return <ServicesPage />;
+  if (path === "/produtos" || path === "/servicos") return <ServicesPage />;
   if (path === "/como-funciona") return <HowPage />;
+  if (path === "/imagine") return <ImaginePage />;
   if (path === "/privacidade") return <LegalPage slug="privacidade" />;
   if (path === "/termos") return <LegalPage slug="termos" />;
-  const m = path.match(/^\/servicos\/([a-z0-9-]+)$/);
+  const m = path.match(/^\/(?:produtos|servicos)\/([a-z0-9-]+)$/);
   if (m) return <ServicePage slug={m[1]} />;
   return <ServicePage slug="" />;
 }
