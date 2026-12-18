@@ -8,6 +8,7 @@ import { SERVICE_IMAGES } from "../serviceImages";
 import { ServiceIcon } from "../components/serviceIcons";
 import { Icon } from "../components/icons";
 import { Cta } from "../components/CtaFooter";
+import { FULL_SITE } from "../siteMode";
 
 function MiniFaq({ items }: { items: { q: string; a: string }[] }) {
   const [open, setOpen] = useState<number | null>(0);
@@ -41,14 +42,14 @@ export function ServicePage({ slug }: { slug: string }) {
         <div className="wrap">
           <h1 className="display page-title">{u.detail.notFoundTitle}</h1>
           <p className="lead">{u.detail.notFoundText}</p>
-          <p><Link className="btn btn-accent btn-lg" to="/produtos">{u.detail.back}</Link></p>
+          <p><Link className="btn btn-accent btn-lg" to={FULL_SITE ? "/produtos" : "/"}>{FULL_SITE ? u.detail.back : u.detail.breadcrumbHome}</Link></p>
         </div>
       </header>
     );
   }
 
   const soon = s.status === "production";
-  const others = t.pages.services.filter((x) => x.slug !== s.slug);
+  const others = FULL_SITE ? t.pages.services.filter((x) => x.slug !== s.slug) : [];
   const pic = SERVICE_IMAGES[s.slug];
   const hasPlans = !!s.plans?.length;
 
@@ -59,7 +60,7 @@ export function ServicePage({ slug }: { slug: string }) {
           <div>
             <nav className="crumbs" aria-label="Breadcrumb">
               <Link to="/">{u.detail.breadcrumbHome}</Link><span>/</span>
-              <Link to="/produtos">{u.detail.breadcrumbServices}</Link><span>/</span>
+              {FULL_SITE && <><Link to="/produtos">{u.detail.breadcrumbServices}</Link><span>/</span></>}
               <span aria-current="page">{s.name}</span>
             </nav>
             <p className="eyebrow"><span className={`tag ${soon ? "tag-soon-dark" : ""}`}>{soon ? u.production : u.available}</span></p>

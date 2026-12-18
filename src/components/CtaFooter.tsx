@@ -1,6 +1,7 @@
 import { useI18n } from "../i18n";
 import { SOCIAL_LINKS, WHATSAPP_NUMBER, whatsappLink } from "../config";
 import { Link } from "../router";
+import { FULL_SITE, PRODUCTS_PATH, VISIBLE_SERVICES } from "../siteMode";
 import { SocialIcon } from "./serviceIcons";
 
 export function Cta() {
@@ -51,8 +52,8 @@ export function Footer() {
           <h4>{t.footer.nav}</h4>
           <ul>
             <li><Link to="/">{t.nav.home}</Link></li>
-            <li><Link to="/produtos">{t.nav.services}</Link></li>
-            <li><Link to="/como-funciona">{t.nav.how}</Link></li>
+            <li><Link to={PRODUCTS_PATH}>{FULL_SITE ? t.nav.services : t.pages.services.find((x) => x.slug === "whatsapp")?.name}</Link></li>
+            {FULL_SITE && <li><Link to="/como-funciona">{t.nav.how}</Link></li>}
             <li><Link to="/imagine">{t.nav.imagine}</Link></li>
             <li><Link to="/#setores">{t.nav.sectors}</Link></li>
             <li><Link to="/#faq">{t.nav.faq}</Link></li>
@@ -61,7 +62,7 @@ export function Footer() {
         </div>
         <div>
           <h4>{t.footer.services}</h4>
-          <ul>{t.pages.services.map((sv) => <li key={sv.slug}><Link to={`/produtos/${sv.slug}`}>{sv.name}</Link></li>)}</ul>
+          <ul>{t.pages.services.filter((sv) => FULL_SITE || VISIBLE_SERVICES.includes(sv.slug)).map((sv) => <li key={sv.slug}><Link to={`/produtos/${sv.slug}`}>{sv.name}</Link></li>)}</ul>
         </div>
       </div>
       <div className="wrap footer-base">

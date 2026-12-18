@@ -9,7 +9,7 @@ export default defineConfig({
     locale: "pt-PT",
   },
   webServer: {
-    command: "npm run build && npm run preview -- --port 4173",
+    command: "VITE_FULL_SITE=1 npm run build && npm run preview -- --port 4173",
     port: 4173,
     reuseExistingServer: true,
     timeout: 120_000,

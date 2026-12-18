@@ -1,3 +1,4 @@
+import { PRODUCTS_PATH } from "../siteMode";
 import { useI18n } from "../i18n";
 import { Link } from "../router";
 import { lazy, Suspense } from "react";
@@ -37,7 +38,7 @@ export function Hero() {
           <p className="lead hero-fade">{t.hero.text}</p>
           <div className="actions hero-fade">
             <a className="btn btn-accent btn-lg" href="#reservar">{t.hero.primary}</a>
-            <Link className="btn btn-ghost btn-lg" to="/produtos">{t.hero.secondary}</Link>
+            <Link className="btn btn-ghost btn-lg" to={PRODUCTS_PATH}>{t.hero.secondary}</Link>
           </div>
           <ul className="checks hero-fade">
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { LANGS, useI18n } from "../i18n";
 import { whatsappLink } from "../config";
 import { Link, useRouter } from "../router";
+import { FULL_SITE, PRODUCTS_PATH } from "../siteMode";
 
 const Chevron = () => (
   <svg className="chev" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
@@ -123,10 +124,11 @@ export function Nav() {
     return () => document.body.classList.remove("menu-open");
   }, [open]);
 
+  const wa = t.pages.services.find((x) => x.slug === "whatsapp");
   const links = [
     { to: "/", label: t.nav.home },
-    { to: "/produtos", label: t.nav.services },
-    { to: "/como-funciona", label: t.nav.how },
+    FULL_SITE ? { to: "/produtos", label: t.nav.services } : { to: PRODUCTS_PATH, label: wa?.name ?? t.nav.services },
+    ...(FULL_SITE ? [{ to: "/como-funciona", label: t.nav.how }] : []),
     { to: "/imagine", label: t.nav.imagine },
     { to: "/#setores", label: t.nav.sectors },
     { to: "/#faq", label: t.nav.faq },

@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type AnchorHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 
 /** Roteador mínimo (sem bibliotecas): caminhos limpos com a History API. */
-interface Ctx { path: string; navigate: (to: string) => void }
+interface Ctx { path: string; navigate: (to: string, replace?: boolean) => void }
 const RouterCtx = createContext<Ctx>({ path: "/", navigate: () => {} });
 
 function clean(p: string): string {
@@ -28,10 +28,10 @@ export function RouterProvider({ children, initial }: { children: ReactNode; ini
     return () => window.removeEventListener("popstate", onPop);
   }, []);
 
-  const navigate = useCallback((to: string) => {
+  const navigate = useCallback((to: string, replace = false) => {
     const [rawPath, hash = ""] = to.split("#");
     const next = clean(rawPath || window.location.pathname);
-    if (next !== clean(window.location.pathname)) window.history.pushState(null, "", to);
+    if (next !== clean(window.location.pathname)) (replace ? window.history.replaceState : window.history.pushState).call(window.history, null, "", to);
     else if (hash) window.history.replaceState(null, "", to);
     setPath(next);
     scrollToHash(hash ? `#${hash}` : "");
