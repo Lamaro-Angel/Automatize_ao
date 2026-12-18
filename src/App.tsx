@@ -1,3 +1,5 @@
+import { isVisiblePath, FULL_SITE } from "./siteMode";
+import { useEffect } from "react";
 import { I18nProvider, type Lang, useI18n } from "./i18n";
 import { RouterProvider, useRouter } from "./router";
 import { useReveal } from "./hooks/useReveal";
@@ -20,7 +22,7 @@ function Home() {
   return (
     <>
       <Hero />
-      <Services />
+      {FULL_SITE && <Services />}
       <Sectors />
       <Lead />
       <Faq />
@@ -30,8 +32,10 @@ function Home() {
 }
 
 function Routes() {
-  const { path } = useRouter();
-  if (path === "/") return <Home />;
+  const { path, navigate } = useRouter();
+  const visible = isVisiblePath(path);
+  useEffect(() => { if (!visible) navigate("/", true); }, [visible, navigate]);
+  if (path === "/" || !visible) return <Home />;
   if (path === "/produtos" || path === "/servicos") return <ServicesPage />;
   if (path === "/como-funciona") return <HowPage />;
   if (path === "/imagine") return <ImaginePage />;
@@ -46,7 +50,7 @@ function Page() {
   const { lang } = useI18n();
   const { path } = useRouter();
   useReveal(`${path}|${lang}`);
-  if (path === "/lancamento") return <LaunchPage />;
+  if (path === "/lancamento" && FULL_SITE) return <LaunchPage />;
   return (
     <>
       <a className="skip" href="#conteudo">Saltar para o conteúdo</a>
