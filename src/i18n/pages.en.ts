@@ -15,7 +15,7 @@ export const pagesEn: Pages = {
       text: "WhatsApp is our main product, but Automatize does more: voice, a personal assistant, websites, applications and a voice API for other companies.",
       pricingEyebrow: "Prices",
       pricingTitle: "WhatsApp agent pricing.",
-      pricingText: "Pay the setup once, then the monthly fee, with no lock-in. On the annual plan you pay 10 months and use 12.",
+      pricingText: "You only pay the monthly fee, with no setup fee and no lock-in. On the annual plan you pay 10 months and use 12.",
       othersNote: "Our other products are quoted individually, after a conversation about your business.",
     },
     detail: {
@@ -96,8 +96,8 @@ export const pagesEn: Pages = {
       priceFrom: "35,000 Kz",
       priceUnit: "per month",
       plans: [
-        { name: "Essential", price: "35,000 Kz", unit: "per month · setup 25,000 Kz", features: ["1 agent and 1 WhatsApp number", "Up to 500 conversations a month", "Calendar and automatic reminders", "Handover to a person"] },
-        { name: "Business", price: "65,000 Kz", unit: "per month · setup 45,000 Kz", features: ["Everything in Essential", "2 agents and up to 1,000 conversations", "Answers voice notes", "Reservations and orders", "Team access"], highlight: true },
+        { name: "Essential", price: "35,000 Kz", unit: "per month · no setup fee", features: ["1 agent and 1 WhatsApp number", "Up to 500 conversations a month", "Calendar and automatic reminders", "Handover to a person"] },
+        { name: "Business", price: "65,000 Kz", unit: "per month · no setup fee", features: ["Everything in Essential", "2 agents and up to 1,000 conversations", "Answers voice notes", "Reservations and orders", "Team access"], highlight: true },
         { name: "Enterprise", price: "From 150,000 Kz", unit: "per month · tailored quote", features: ["Several numbers and branches", "Connection to your systems", "Account manager and reports"] },
       ],
       faq: [

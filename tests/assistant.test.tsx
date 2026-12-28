@@ -110,7 +110,8 @@ describe("produtos, dólares, perguntas do assistente e Imagine", () => {
     expect(usdOf("65,000 Kz", "en", 913)).toBe("≈ 71 USD");
     const { container } = render(<App lang="pt" path="/produtos" />);
     expect(container.querySelector(".plans")).toHaveTextContent("≈ 38 USD");
-    expect(container.querySelector(".plans")).toHaveTextContent("instalação 25.000 Kz (≈ 27 USD)");
+    expect(container.querySelector(".plans")).toHaveTextContent("sem taxa de instalação");
+    expect(container.querySelector(".plans")).not.toHaveTextContent("25.000 Kz");
   });
 
   it("o assistente é só um ícone e mostra uma pergunta diferente a cada 5 segundos", async () => {

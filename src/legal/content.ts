@@ -19,6 +19,7 @@ export interface LegalDoc {
 }
 
 const UPDATED = "Última actualização: 23 de Novembro de 2026";
+const TERMS_UPDATED = "Última actualização: 28 de Dezembro de 2026";
 
 export const privacy: LegalDoc = {
   slug: "privacidade",
@@ -186,7 +187,7 @@ export const privacy: LegalDoc = {
 export const terms: LegalDoc = {
   slug: "termos",
   title: "Termos de Uso",
-  updated: UPDATED,
+  updated: TERMS_UPDATED,
   intro:
     "Estes termos regulam a utilização do site da Automatize e a contratação dos nossos serviços. Ao usar o site ou contratar um serviço, aceita-os. A proposta escrita que lhe enviamos pode completar estes termos; se houver diferenças, prevalece a proposta assinada.",
   sections: [
@@ -204,7 +205,7 @@ export const terms: LegalDoc = {
       h: "2. Planos e preços",
       list: [
         "Os preços estão em kwanzas. Ao valor indicado acresce IVA, quando aplicável.",
-        "Cada plano do agente de WhatsApp tem uma instalação, paga uma vez, e uma mensalidade.",
+        "Os planos Essencial e Negócio do agente de WhatsApp pagam só a mensalidade, sem taxa de instalação. No plano Empresa e nos projectos à medida, o custo da instalação, se houver, vem indicado na proposta.",
         "Cada plano tem um limite de conversas por mês. Uma conversa é o atendimento de um cliente num dia. Avisamos quando chegar a 80% do limite; acima dele, pode comprar pacotes extra.",
         "No plano anual paga 10 meses e usa 12.",
         "Sites e aplicações têm orçamento por escrito. Paga 50% no início e 50% na entrega. O domínio e o alojamento são cobrados à parte, salvo indicação na proposta.",
@@ -214,7 +215,7 @@ export const terms: LegalDoc = {
       id: "meta",
       h: "3. Mensagens cobradas pela Meta",
       p: [
-        "A Meta cobra algumas mensagens do WhatsApp (por exemplo, lembretes enviados fora da janela de 24 horas). Estes valores não estão incluídos na mensalidade. Pode pagá-los directamente à Meta, com o seu cartão; se preferir, a Automatize paga e cobra-lhe o custo mais 10% na factura seguinte, sempre discriminado.",
+        "A Meta cobra algumas mensagens do WhatsApp (por exemplo, lembretes enviados fora da janela de 24 horas). Estes valores não estão incluídos na mensalidade. Pode pagá-los directamente à Meta, com o seu cartão; se preferir, a Automatize paga e cobra-lhe o mesmo valor, ao custo, na factura seguinte, sempre discriminado. Só nas campanhas de WhatsApp acresce 10% ao custo das mensagens.",
       ],
     },
     {
@@ -272,7 +273,7 @@ export const terms: LegalDoc = {
       h: "10. Duração e cancelamento",
       list: [
         "O plano mensal não tem fidelização: pode cancelar a qualquer momento, com efeito no fim do período já pago.",
-        "A instalação não é reembolsável depois de o agente estar configurado.",
+        "Se a sua proposta incluir um custo de instalação, este não é reembolsável depois de o agente estar configurado.",
         "No plano anual, se cancelar, devolvemos os meses completos ainda não usados, descontando os meses já usados ao preço mensal normal.",
         "Podemos terminar o contrato se o cliente violar estes termos de forma grave ou repetida, depois de o avisarmos.",
       ],

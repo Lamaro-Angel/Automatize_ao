@@ -130,7 +130,7 @@ export const pt = {
       { q: "O agente fala português de Angola?", a: "Fala. Preparamo-lo com o vocabulário, os serviços e o tom do seu negócio. Se um cliente escrever em inglês ou em francês, também responde." },
       { q: "E se o agente não souber responder?", a: "Não inventa. Passa a conversa para si ou para a sua equipa, com o resumo do que foi dito, e avisa o cliente." },
       { q: "Quanto tempo demora a ficar pronto?", a: "Depende do tamanho do negócio. Um agente simples de atendimento e marcações pode estar a funcionar em poucos dias." },
-      { q: "Quanto custa?", a: "O agente de WhatsApp começa nos 35.000 Kz por mês, mais 25.000 Kz de instalação, pagos uma só vez. As mensagens que a Meta cobra à parte, como alguns lembretes, aparecem na factura e nunca ficam escondidas na mensalidade. Os sites e as aplicações têm orçamento à medida, por escrito e sem compromisso." },
+      { q: "Quanto custa?", a: "O agente de WhatsApp começa nos 35.000 Kz por mês, sem taxa de instalação. As mensagens que a Meta cobra à parte, como alguns lembretes, aparecem na factura e nunca ficam escondidas na mensalidade. Os sites e as aplicações têm orçamento à medida, por escrito e sem compromisso." },
       { q: "O meu número de WhatsApp pode ser bloqueado?", a: "Usamos só a API oficial do WhatsApp, da Meta, e nunca ligações por código QR, que são a causa mais comum de bloqueios. O seu número trabalha dentro das regras." },
     ],
   },

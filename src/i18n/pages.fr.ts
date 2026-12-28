@@ -15,7 +15,7 @@ export const pagesFr: Pages = {
       text: "WhatsApp est notre produit principal, mais Automatize fait plus : la voix, un assistant personnel, des sites, des applications et une API vocale pour d'autres entreprises.",
       pricingEyebrow: "Prix",
       pricingTitle: "Les prix de l'agent WhatsApp.",
-      pricingText: "Vous payez l'installation une fois, puis l'abonnement, sans engagement. Avec la formule annuelle, vous payez 10 mois et utilisez 12.",
+      pricingText: "Vous ne payez que l'abonnement, sans frais d'installation ni engagement. Avec la formule annuelle, vous payez 10 mois et utilisez 12.",
       othersNote: "Nos autres produits font l'objet d'un devis sur mesure, après un échange sur votre activité.",
     },
     detail: {
@@ -96,8 +96,8 @@ export const pagesFr: Pages = {
       priceFrom: "35 000 Kz",
       priceUnit: "par mois",
       plans: [
-        { name: "Essentiel", price: "35 000 Kz", unit: "par mois · installation 25 000 Kz", features: ["1 agent et 1 numéro WhatsApp", "Jusqu'à 500 conversations par mois", "Agenda et rappels automatiques", "Passage à une personne"] },
-        { name: "Affaires", price: "65 000 Kz", unit: "par mois · installation 45 000 Kz", features: ["Tout l'Essentiel", "2 agents et jusqu'à 1 000 conversations", "Répond aux notes vocales", "Réservations et commandes", "Accès pour l'équipe"], highlight: true },
+        { name: "Essentiel", price: "35 000 Kz", unit: "par mois · sans frais d'installation", features: ["1 agent et 1 numéro WhatsApp", "Jusqu'à 500 conversations par mois", "Agenda et rappels automatiques", "Passage à une personne"] },
+        { name: "Affaires", price: "65 000 Kz", unit: "par mois · sans frais d'installation", features: ["Tout l'Essentiel", "2 agents et jusqu'à 1 000 conversations", "Répond aux notes vocales", "Réservations et commandes", "Accès pour l'équipe"], highlight: true },
         { name: "Entreprise", price: "Dès 150 000 Kz", unit: "par mois · devis sur mesure", features: ["Plusieurs numéros et agences", "Liaison avec vos systèmes", "Chargé de compte et rapports"] },
       ],
       faq: [
