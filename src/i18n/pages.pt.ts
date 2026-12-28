@@ -15,7 +15,7 @@ export const pagesPt: Pages = {
       text: "O WhatsApp é o nosso produto principal, mas fazemos mais: sites, aplicações web e, em breve, agentes de voz, assistente pessoal e uma API de voz para outras empresas.",
       pricingEyebrow: "Preços",
       pricingTitle: "Preços do agente de WhatsApp.",
-      pricingText: "Paga a instalação uma vez e depois a mensalidade, sem fidelização. No plano anual paga 10 meses e usa 12.",
+      pricingText: "Paga só a mensalidade, sem taxa de instalação e sem fidelização. No plano anual paga 10 meses e usa 12.",
       othersNote: "Os outros produtos são orçamentados à medida, depois de uma conversa sobre o seu negócio.",
     },
     detail: {
@@ -96,8 +96,8 @@ export const pagesPt: Pages = {
       priceFrom: "35.000 Kz",
       priceUnit: "por mês",
       plans: [
-        { name: "Essencial", price: "35.000 Kz", unit: "por mês · instalação 25.000 Kz", features: ["1 agente e 1 número de WhatsApp", "Até 500 conversas por mês", "Agenda e lembretes automáticos", "Passagem para uma pessoa"] },
-        { name: "Negócio", price: "65.000 Kz", unit: "por mês · instalação 45.000 Kz", features: ["Tudo do Essencial", "2 agentes e até 1.000 conversas", "Responde a notas de voz", "Reservas e encomendas", "Acesso para a equipa"], highlight: true },
+        { name: "Essencial", price: "35.000 Kz", unit: "por mês · sem taxa de instalação", features: ["1 agente e 1 número de WhatsApp", "Até 500 conversas por mês", "Agenda e lembretes automáticos", "Passagem para uma pessoa"] },
+        { name: "Negócio", price: "65.000 Kz", unit: "por mês · sem taxa de instalação", features: ["Tudo do Essencial", "2 agentes e até 1.000 conversas", "Responde a notas de voz", "Reservas e encomendas", "Acesso para a equipa"], highlight: true },
         { name: "Empresa", price: "Desde 150.000 Kz", unit: "por mês · proposta à medida", features: ["Vários números e filiais", "Ligação aos seus sistemas", "Gestor de conta e relatórios"] },
       ],
       faq: [

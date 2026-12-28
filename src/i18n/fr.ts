@@ -131,7 +131,7 @@ export const fr: Dict = {
       { q: "L'agent parle-t-il le portugais d'Angola ?", a: "Oui. Il est formé avec votre vocabulaire, vos services et votre ton, et répond aussi en anglais et en français si besoin." },
       { q: "Et si l'agent ne sait pas répondre ?", a: "Il vous passe la conversation, à vous ou à votre équipe, avec un résumé de ce qui a été dit, et prévient le client." },
       { q: "Combien de temps faut-il pour être prêt ?", a: "Cela dépend de la taille de l'entreprise. Un agent simple de service client et de réservations peut fonctionner en quelques jours." },
-      { q: "Combien ça coûte ?", a: "L'agent IA sur WhatsApp commence à 35 000 Kz par mois. Nos autres services font l'objet d'un devis sur mesure : dites-nous ce dont vous avez besoin et nous vous envoyons une proposition écrite, sans engagement." },
+      { q: "Combien ça coûte ?", a: "L'agent IA sur WhatsApp commence à 35 000 Kz par mois, sans frais d'installation. Nos autres services font l'objet d'un devis sur mesure : dites-nous ce dont vous avez besoin et nous vous envoyons une proposition écrite, sans engagement." },
       { q: "Mon numéro WhatsApp peut-il être bloqué ?", a: "Nous utilisons uniquement l'API officielle de WhatsApp, de Meta, et jamais de connexions par code QR, la cause la plus fréquente de blocages. Votre numéro fonctionne dans les règles." },
     ],
   },

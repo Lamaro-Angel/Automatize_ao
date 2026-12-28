@@ -131,7 +131,7 @@ export const en: Dict = {
       { q: "Does the agent speak Angolan Portuguese?", a: "Yes. It is trained with your vocabulary, your services and your tone of voice, and it also answers in English and French if needed." },
       { q: "What if the agent doesn't know the answer?", a: "It hands the conversation to you or your team, with a summary of what was said, and tells the customer." },
       { q: "How long does it take to be ready?", a: "It depends on the size of the business. A simple customer-service and booking agent can be running in a few days." },
-      { q: "How much does it cost?", a: "The WhatsApp AI agent starts at 35,000 Kz a month. Our other services are quoted individually: tell us what you need and we'll send a written proposal, with no commitment." },
+      { q: "How much does it cost?", a: "The WhatsApp AI agent starts at 35,000 Kz a month, with no setup fee. Our other services are quoted individually: tell us what you need and we'll send a written proposal, with no commitment." },
       { q: "Can my WhatsApp number get blocked?", a: "We only use the official WhatsApp API from Meta, never QR-code connections, which are the most common cause of bans. Your number works within the rules." },
     ],
   },
