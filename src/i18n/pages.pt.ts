@@ -15,7 +15,7 @@ export const pagesPt: Pages = {
       text: "O WhatsApp é o nosso produto principal, mas fazemos mais: sites, aplicações web e, em breve, agentes de voz, assistente pessoal e uma API de voz para outras empresas.",
       pricingEyebrow: "Preços",
       pricingTitle: "Preços do agente de WhatsApp.",
-      pricingText: "Paga a instalação uma vez e depois a mensalidade, sem fidelização. No plano anual paga 10 meses e usa 12.",
+      pricingText: "Sem taxa de instalação nos planos Essencial e Negócio e sem fidelização. No plano anual paga 10 meses e usa 12.",
       othersNote: "Os outros produtos são orçamentados à medida, depois de uma conversa sobre o seu negócio.",
     },
     detail: {
@@ -96,9 +96,9 @@ export const pagesPt: Pages = {
       priceFrom: "35.000 Kz",
       priceUnit: "por mês",
       plans: [
-        { name: "Essencial", price: "35.000 Kz", unit: "por mês · instalação 25.000 Kz", features: ["1 agente e 1 número de WhatsApp", "Até 500 conversas por mês", "Agenda e lembretes automáticos", "Passagem para uma pessoa"] },
-        { name: "Negócio", price: "65.000 Kz", unit: "por mês · instalação 45.000 Kz", features: ["Tudo do Essencial", "2 agentes e até 1.000 conversas", "Responde a notas de voz", "Reservas e encomendas", "Acesso para a equipa"], highlight: true },
-        { name: "Empresa", price: "Desde 150.000 Kz", unit: "por mês · proposta à medida", features: ["Vários números e filiais", "Ligação aos seus sistemas", "Gestor de conta e relatórios"] },
+        { name: "Essencial", price: "35.000 Kz", unit: "por mês", features: ["1 agente e 1 número de WhatsApp", "Até 500 conversas por mês", "Agenda, marcações e lembretes", "Passa para uma pessoa quando é preciso", "Acompanhamento mensal", "Sem taxa de instalação"] },
+        { name: "Negócio", price: "65.000 Kz", unit: "por mês", features: ["Tudo do Essencial", "2 agentes e até 1.000 conversas", "Instagram e Messenger (em breve)", "Responde a notas de voz", "Reservas, encomendas e catálogo", "Acesso para a equipa", "Suporte prioritário", "Sem taxa de instalação"], highlight: true },
+        { name: "Empresa", price: "Desde 150.000 Kz", unit: "por mês · proposta à medida", features: ["Tudo do Negócio", "Vários números e filiais", "WhatsApp, Instagram, Messenger e site", "Ligação aos seus sistemas", "Gestor de conta e relatórios", "Instalação à medida"] },
       ],
       faq: [
         { q: "O agente usa o meu número de WhatsApp?", a: "Sim. Configuramos o agente no número do seu negócio, para os clientes continuarem a falar consigo no mesmo lugar." },

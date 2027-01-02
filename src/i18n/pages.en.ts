@@ -15,7 +15,7 @@ export const pagesEn: Pages = {
       text: "WhatsApp is our main product, but Automatize does more: voice, a personal assistant, websites, applications and a voice API for other companies.",
       pricingEyebrow: "Prices",
       pricingTitle: "WhatsApp agent pricing.",
-      pricingText: "Pay the setup once, then the monthly fee, with no lock-in. On the annual plan you pay 10 months and use 12.",
+      pricingText: "No setup fee on the Essential and Business plans, and no lock-in. On the annual plan you pay 10 months and use 12.",
       othersNote: "Our other products are quoted individually, after a conversation about your business.",
     },
     detail: {
@@ -96,9 +96,9 @@ export const pagesEn: Pages = {
       priceFrom: "35,000 Kz",
       priceUnit: "per month",
       plans: [
-        { name: "Essential", price: "35,000 Kz", unit: "per month · setup 25,000 Kz", features: ["1 agent and 1 WhatsApp number", "Up to 500 conversations a month", "Calendar and automatic reminders", "Handover to a person"] },
-        { name: "Business", price: "65,000 Kz", unit: "per month · setup 45,000 Kz", features: ["Everything in Essential", "2 agents and up to 1,000 conversations", "Answers voice notes", "Reservations and orders", "Team access"], highlight: true },
-        { name: "Enterprise", price: "From 150,000 Kz", unit: "per month · tailored quote", features: ["Several numbers and branches", "Connection to your systems", "Account manager and reports"] },
+        { name: "Essential", price: "35,000 Kz", unit: "per month", features: ["1 agent and 1 WhatsApp number", "Up to 500 conversations a month", "Calendar, bookings and reminders", "Hands over to a person when needed", "Monthly review", "No setup fee"] },
+        { name: "Business", price: "65,000 Kz", unit: "per month", features: ["Everything in Essential", "2 agents and up to 1,000 conversations", "Instagram and Messenger (coming soon)", "Replies to voice notes", "Reservations, orders and catalogue", "Team access", "Priority support", "No setup fee"], highlight: true },
+        { name: "Enterprise", price: "From 150,000 Kz", unit: "per month · tailored quote", features: ["Everything in Business", "Several numbers and branches", "WhatsApp, Instagram, Messenger and website", "Connection to your systems", "Account manager and reports", "Tailored setup"] },
       ],
       faq: [
         { q: "Does the agent use my WhatsApp number?", a: "Yes. We set up the agent on your business number, so customers keep talking to you in the same place." },

@@ -1,6 +1,8 @@
 import { PRODUCTS_PATH } from "../siteMode";
 import { useI18n } from "../i18n";
-import { Link } from "../router";
+import { Link, useRouter } from "../router";
+import { MESSENGER_URL, SOCIAL_LINKS, WHATSAPP_NUMBER, whatsappLink } from "../config";
+import type { IconLink } from "./HeroLogo3D";
 import { lazy, Suspense } from "react";
 
 const HeroLogo3D = lazy(() => import("./HeroLogo3D"));
@@ -21,6 +23,23 @@ const TRUST_ICONS = [
 
 export function Hero() {
   const { t } = useI18n();
+  const { navigate } = useRouter();
+  const ch = t.hero.channels;
+  const insta = SOCIAL_LINKS.find((l) => l.name === "instagram")?.url ?? "";
+  const wa = whatsappLink(t.hero.waMessage);
+  // Pela ordem dos ícones em órbita: WhatsApp, Messenger, Instagram, telefone, site.
+  const links: (IconLink | null)[] = [
+    wa.startsWith("http") ? { href: wa, label: ch.whatsapp } : null,
+    MESSENGER_URL ? { href: MESSENGER_URL, label: ch.messenger } : null,
+    insta ? { href: insta, label: ch.instagram } : null,
+    WHATSAPP_NUMBER ? { href: `tel:+${WHATSAPP_NUMBER}`, label: ch.phone } : null,
+    { href: "/produtos/sites-profissionais", label: ch.site },
+  ];
+  const open = (l: IconLink) => {
+    if (l.href.startsWith("/")) navigate(l.href);
+    else if (l.href.startsWith("tel:")) window.location.href = l.href;
+    else window.open(l.href, "_blank", "noopener");
+  };
   return (
     <section id="topo" className="hero" data-theme="dark">
       <div className="wrap hero-inner">
@@ -44,10 +63,15 @@ export function Hero() {
             {t.hero.checks.map((x) => <li key={x}><Check />{x}</li>)}
           </ul>
         </div>
-        <div className="hero-visual hero-3d" aria-hidden="true">
+        <div className="hero-visual hero-3d">
           <Suspense fallback={<FlatLogo />}>
-            <HeroLogo3D />
+            <HeroLogo3D links={links} onOpen={open} />
           </Suspense>
+          <ul className="sr-only" aria-label={ch.title}>
+            {links.filter((l): l is IconLink => !!l).map((l) => (
+              <li key={l.href}>{l.href.startsWith("/") ? <Link to={l.href}>{l.label}</Link> : <a href={l.href} target={l.href.startsWith("tel:") ? undefined : "_blank"} rel="noopener">{l.label}</a>}</li>
+            ))}
+          </ul>
         </div>
       </div>
       <div className="wrap trust-wrap">
